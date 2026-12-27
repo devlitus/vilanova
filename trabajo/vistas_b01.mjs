@@ -8,6 +8,7 @@ import {Streets} from '../explora/src/rutas.js'
 
 const file = name=>new URL('../'+name,import.meta.url)
 const read = name=>JSON.parse(readFileSync(file(name),'utf8').replace(/^\uFEFF/,''))
+const oblique=process.argv.includes('--oblicuas')
 const fronts=read('explora/datos/frentes.json')
 const paths=read('explora/pruebas/accesos-b01.json')
 const atlas=read('atlas/datos/atlas.json')
@@ -41,7 +42,7 @@ const axis=(f,t)=>[f.x-f.dy*t,f.y+f.dx*t]
 
 // Proyección horizontal. Rechazar cualquier otro segmento de fachada
 // que corte el rayo y comprobar la máscara hasta el margen de la pared.
-function visible(eye,target,near) {
+function visible(eye,target,near,margin=.8) {
   const [x,y]=eye, [u,v]=target, a=u-x,b=v-y
   for(const g of near) {
     const den=a*g.dx+b*g.dy
@@ -50,7 +51,7 @@ function visible(eye,target,near) {
     if(t>0 && t<.99999 && Math.abs((x+a*t-g.x)*g.dy-(y+b*t-g.y)*g.dx)<=g.w/2)return false
   }
   const len=distance(eye,target)
-  for(let s=0;s<len-.8;s+=.05)if(!streets.free(x+s*a/len,y+s*b/len))return false
+  for(let s=0;s<len-margin;s+=.05)if(!streets.free(x+s*a/len,y+s*b/len))return false
   return true
 }
 function poses(r) {
@@ -156,9 +157,53 @@ function municipal(r) {
   assert(streets.free(x,y)&&inside(x,y))
   return {x,y,yaw:Math.atan2(objetivo[0]-x,y-objetivo[1]),pitch:Math.atan2(7,distancia),objetivo,distancia}
 }
+// Para la esquina se exigen dos visuales sobre cada uno de los dos
+// módulos que se tocan, ambas desde el lado exterior de cada pared.
+function angles(r,numbers,side) {
+  const family=fronts.filter(f=>f.ref===r.ref)
+  const faces=numbers.map(n=>family[n-1])
+  const f=faces[0],corner=faces.length===2,bolet=r.fichas.includes('A-72')
+  const others=faces.map(f=>fronts.filter(g=>g!==f&&Math.hypot(g.x-f.x,g.y-f.y)<g.w/2+f.w/2+15))
+  const out=[]
+  const objetivo=corner?axis(f,.5*f.w):axis(f,0)
+  if(corner)assert(distance(objetivo,axis(faces[1],-.5*faces[1].w))<.001,'Esquina desajustada')
+  for(let j=-44;j<=44;j++)for(let k=-44;k<=44;k++){
+    const x=Math.round(objetivo[0]*4+j)/4,y=Math.round(objetivo[1]*4+k)/4,eye=[x,y]
+    if(!streets.free(x,y)||!inside(x,y)||!streets.pav[index(x,y)])continue
+    const d=distance(eye,objetivo)
+    if(d<2.6||d>10)continue
+    const normal=faces.map(g=>(x-g.x)*g.dx+(y-g.y)*g.dy)
+    if(normal.some(v=>v<1.15 || v/d<.24))continue
+    const tangent=-(x-objetivo[0])*f.dy+(y-objetivo[1])*f.dx
+    if(!corner && Math.sign(tangent)!==side)continue
+    const angle=Math.atan2(Math.abs(tangent),normal[0])*180/Math.PI
+    if(!corner && (angle<25 || angle>75))continue
+    const rays=faces.map((g,i)=>corner
+      ?[.55,1.8].map(t=>axis(g,(i===0?1:-1)*(g.w/2-t)))
+      :[-1,0,1].map(t=>axis(g,t*Math.min(1,g.w*.15))))
+    if(!rays.every((set,i)=>set.every(q=>visible(eye,q,others[i],Math.min(2.6,.8*distance(eye,q)/normal[i])))))continue
+    const yaw=Math.atan2(objetivo[0]-x,y-objetivo[1])
+    const pitch=Math.min(.91,Math.atan2(bolet?3.5:4.7,d))
+    const score=bolet?Math.abs(d-5)+2*(2-normal[0]):Math.abs(d-7)+Math.abs(angle-45)*.085
+    out.push({ref:r.ref,lote:r.lote,x,y,yaw,pitch,frente:numbers[0],frentes:numbers,
+      objetivo,distancia:d,normal:normal[0],normales:normal,angulo:angle,rayos:rays.flat(),viario:true,score})
+  }
+  return out.sort((a,b)=>a.score-b.score)
+}
 const result=[]
-for(const id of ['A-23','A-47','A-68','A-72']){
+for(const id of oblique?['A-23','A-72']:['A-23','A-47','A-68','A-72']){
   const r=paths.find(p=>p.fichas.includes(id))
+  if(oblique) {
+    const sets=id==='A-23'?[[[4,5],0],[[1,2],0],[[3],1],[[1],-1]]:[[[1],1],[[1],-1]]
+    for(const [i,[numbers,side]] of sets.entries()) {
+      const options=angles(r,numbers,side)
+      const best=connect(r,options,true)
+      assert(best,'Sin encuadre con ida y vuelta para '+id+'-'+(i+1))
+      console.log(id,i+1,numbers,options.length,best.x,best.y,best.distancia,best.angulo,best.prueba.ida)
+      result.push({...best,id:id+'-'+(i+1)})
+    }
+    continue
+  }
   const options=poses(r)
   assert(options.length,'Sin encuadre '+id)
   const approach=id==='A-68'?{...r,destino:r.ida[2],ida:r.ida.slice(0,3)}:r
@@ -167,8 +212,7 @@ for(const id of ['A-23','A-47','A-68','A-72']){
   console.log(id,options.length,best.frente,best.x,best.y,best.distancia,best.enlace,best.prueba?.ida,best.municipal)
   result.push(best)
 }
-// Contraste independiente con los polígonos catastrales del atlas, incluso
-// dentro de los últimos 80 cm que la rejilla reserva a la pared.
+// Contraste con los polígonos catastrales, incluido el margen junto a la pared.
 const shapes=JSON.parse(execFileSync('python',['-X','utf8','-c',`
 import sys,json
 sys.path.insert(0,'app/proyecto/geodatos/lib')
@@ -207,4 +251,4 @@ for(const [i,r] of result.entries()) {
     assert(Math.abs(d-h.longitud)<.25)
   }
 }
-writeFileSync(file('explora/pruebas/observacion-b01.json'),JSON.stringify(result)+'\n')
+writeFileSync(file('explora/pruebas/'+(oblique?'oblicuas':'observacion')+'-b01.json'),JSON.stringify(result)+'\n')

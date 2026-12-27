@@ -1,6 +1,7 @@
 /** Regresión local de Explora. No edita los archivos de la entrega.
  * Ejecutar con node app/proyecto/pruebas/marcha-chrome-b01.mjs
  * --vila captura el Ayuntamiento. --observacion incorpora las vistas de vistas_b01.mjs.
+ * --oblicuas usa las seis perspectivas de vistas_b01.mjs --oblicuas.
  * Para reproducir las rutas del patrimonio añadir --patrimonio.
  */
 import {chromium} from 'playwright-core'
@@ -87,12 +88,18 @@ try {
  save('comparacion',{tests,changes})
  console.log('Pruebas',tests.length,'diferencias',changes.length,changes.slice(0,2))
  assert.equal(changes.length,0)
- if(process.argv.includes('--observacion') || process.argv.includes('--vila')){
-   const points=[{id:'Vila',x:-3,y:9,yaw:.09,pitch:.23}]
-   if(process.argv.includes('--observacion')){
-     const items=json('observacion')
-     assert.deepEqual(items.map(p=>p.id).sort(),['A-23','A-47','A-68','A-72'])
-     points.push(...items,{id:'Ayuntamiento',...items.find(r=>r.id==='A-68').municipal})
+ const views=[]
+ if(process.argv.includes('--vila'))views.push('vila')
+ if(process.argv.includes('--observacion'))views.push('observacion')
+ if(process.argv.includes('--oblicuas'))views.push('oblicuas')
+ for(const mode of views){
+   const points=mode==='oblicuas'?[]:[{id:'Vila',x:-3,y:9,yaw:.09,pitch:.23}]
+   if(mode!=='vila'){
+     const items=json(mode)
+     const ids=mode==='oblicuas'?['A-23-1','A-23-2','A-23-3','A-23-4','A-72-1','A-72-2']:['A-23','A-47','A-68','A-72']
+     assert.deepEqual(items.map(p=>p.id).sort(),ids)
+     points.push(...items)
+     if(mode==='observacion')points.push({id:'Ayuntamiento',...items.find(r=>r.id==='A-68').municipal})
      for(const r of items){
        assert.deepEqual(r.ida[0],[-3,9])
        assert.deepEqual(r.ida.at(-1),[r.x,r.y])
@@ -126,7 +133,7 @@ try {
      result.push(record)
    }
    assert.deepEqual(errors,[])
-   save(points.length===1?'vila':'observacion', {result})
+   save(mode,{result})
  }
  const heritage={}
  if(process.argv.includes('--patrimonio')){
