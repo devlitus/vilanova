@@ -54,7 +54,7 @@ La cobertura se comprueba por identificadores además de por totales, para detec
   - [ ] Verificar ida y vuelta por tramo, accesos al patrimonio, rasantes y colisiones. [Simulación en los 702 tramos](Marcha-B01.md). Quedan por contrastar ocho conexiones, los accesos y la marcha desde los lanzadores.
   - [x] Registrar cruces de límite, barreras e itinerarios alternativos. [Registro de 89 cortes, 70 conexiones internas, dos bolardos y 34 restricciones](Barreras-B01.md). Quedan por validar permisos y pasos sin alternativa. [Encuentros de Cotxes, Santa Eulàlia y Sant Antoni](Encuentros-B01.md).
   - [ ] Comprobar fluidez, capturas y regresiones desde ambos lanzadores. [Prueba de Blender](Fluidez-B01.md) y [regresiones web](Verificacion-Centrevila.md). Falta verificar el inicio interactivo desde el CMD y la cobertura completa.
-  - [ ] Conciliar la cobertura por identificador con el acta, la guía y el seguimiento por lote.
+  - [x] Conciliar la cobertura por identificador con el acta, la guía y el seguimiento por lote. [Balance de los 13 lotes por versión](Cobertura-B01.md).
 - [ ] **Verificación final del entregable.** Validar la versión entregada contra las cinco tareas comunes, revisar todas las subtareas y adjuntar el acta de cierre.
 
 ### Fase 02 · Nucli Antic (B02)

@@ -4,6 +4,8 @@ Abre [Vilanova.html](../app/Vilanova.html) con doble clic. El archivo incluye la
 
 La copia local de trabajo incluye además [Explorar.html](../explora/Explorar.html). Pulsa **B** para abrir los paseos de Centrevila. Se han probado los puntos de llegada de sus 13 lotes y seis plazas. Consulta el [acta de verificación](Verificacion-Centrevila.md) para conocer los límites del recorrido. Esta versión requiere la carpeta local `explora`, excluida del repositorio público.
 
+**Cobertura de Centrevila por versión.** De los 702 tramos del inventario, el recorte central contiene 350 completos, 16 parciales y deja 336 fuera. Explora tiene llegadas en los 13 lotes. La simulación en ambos sentidos completó 673 tramos por el eje y 21 por un desvío entre los mismos extremos. En ocho falta acreditar la conexión individual. El [Pont del Nin](Sant-Antoni-B01.md) sigue cerrado en la versión jugable. Consulta la [tabla por lote](Cobertura-B01.md) para distinguir la cobertura geométrica del paso comprobado.
+
 Empiezas delante del Ayuntamiento, en la Plaça de la Vila. Abre **Mapa y destinos** y elige una de las seis plazas. **Ruta a pie** gira la cámara hacia el primer tramo y dibuja círculos dorados. Al desviarte, la ruta se vuelve a calcular. **Ir ahora** te lleva al destino. Las distancias pertenecen al modelo virtual.
 
 | Control | Acción |

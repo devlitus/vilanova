@@ -51,3 +51,9 @@ Para contrastar estas dos versiones con los cuatro lanzadores de Windows, ver el
 ## Regresión de los controles · 27 de diciembre de 2026
 
 La repetición de `pruebas/rutas.mjs` y `pruebas/navegador.mjs` en la aplicación central confirmó 30 rutas, controles laterales y diagonales, colisión frontal, mapa, marcha de 75 a 73 m restantes, cámaras, luz, viaje, historia, ayuda y vista táctil simulada. En Explora, `taller/test-b01.mjs` abrió la guía hacia Sant Josep, el mapa, Caputxins y los 13 puntos de llegada y volvió a abrir los paseos a 390 × 844. Las capturas son de llegadas por salto. La [simulación por eje](Marcha-B01.md) prueba la marcha por separado. En Blender se midió la [fluidez en las seis plazas](Fluidez-B01.md).
+
+## Conciliación de la entrega por identificador · 27 de diciembre de 2026
+
+La [tabla de cobertura](Cobertura-B01.md), la [guía](Juego-web.md) y las 13 filas B01 del seguimiento local distinguen el recorte central de Explora. El control por identificador concilia 953 referencias, 2.074 frentes, 59 fichas históricas contrastadas, 66 incidencias de la revisión inicial, 702 tramos y 209 cruces. En el recorte común del escritorio y la web central caben 350 ejes completos, 16 parcialmente y 336 quedan fuera. Explora permite seleccionar los 13 puntos de lote. El resultado de marcha individual deja ocho tramos sin conexión acreditada entre sus extremos.
+
+Se completaron [148 pruebas de continuidad](Barreras-B01.md) en el controlador web sin recolocar al jugador entre segmentos. El [Pont del Nin](Sant-Antoni-B01.md) solo se atravesó en una prueba aislada que cambió la rejilla en memoria. Siguen pendientes la validación física de los pasos, los accesos patrimoniales, las dimensiones libres y la verificación completa del entregable. No se ha aprobado ni enlazado ningún lote.
