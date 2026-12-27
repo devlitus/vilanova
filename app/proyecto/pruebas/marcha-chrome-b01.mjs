@@ -2,6 +2,7 @@
  * Ejecutar con node app/proyecto/pruebas/marcha-chrome-b01.mjs
  * --vila captura el Ayuntamiento. --observacion incorpora las vistas de vistas_b01.mjs.
  * --oblicuas usa las seis perspectivas de vistas_b01.mjs --oblicuas.
+ * --continuidad contrasta enlaces y rodeos generados por continuidad_b01.mjs.
  * Para reproducir las rutas del patrimonio añadir --patrimonio.
  */
 import {chromium} from 'playwright-core'
@@ -88,6 +89,25 @@ try {
  save('comparacion',{tests,changes})
  console.log('Pruebas',tests.length,'diferencias',changes.length,changes.slice(0,2))
  assert.equal(changes.length,0)
+ let diana
+ if(process.argv.includes('--continuidad')){
+   const routes=json('continuidad')
+   assert.equal(routes.length,74)
+   assert.equal(new Set(routes.map(r=>r.type+'|'+r.id)).size,routes.length)
+   const runs=await page.evaluate(routes=>routes.flatMap(({type,id,xy})=>
+     [false,true].map(reverse=>window.runB01({tipo:type,id,xy},reverse))),routes)
+   assert.equal(runs.length,148)
+   for(const t of runs){
+     const route=routes.find(r=>r.id===t.id && r.type===t.tipo)
+     const expected=t.sense==='Ida'?route.a:route.b
+     assert.equal(t.state,'Directo')
+     assert.equal(t.steps,expected.steps)
+     assert(Math.abs(t.metres-expected.metres)<1e-6 && Math.abs(t.jump-expected.jump)<1e-6)
+   }
+   diana=routes.find(r=>r.id.includes('699239568-02')).xy
+   save('continuidad',{runs})
+   console.log('Continuidad',runs.length,runs.reduce((n,r)=>n+r.metres,0))
+ }
  const views=[]
  if(process.argv.includes('--vila'))views.push('vila')
  if(process.argv.includes('--observacion'))views.push('observacion')
@@ -191,6 +211,7 @@ try {
  const tr=id=>tramos.find(r=>r.id==='B01-T2011-'+id).xy
  const tunnel=[...tr('151043682-02'),...tr('802728494-01').slice(1),...tr('802728495-01').slice(1)]
  const samples={cotxes:json('encuentros').ensayos[0].xy,santantoni:tunnel,...heritage}
+ if(diana)samples.diana=diana
  const rendered=[]
  for(const [name,route] of Object.entries(samples))for(const reverse of [false,true]){
    const line=reverse?route.toReversed():route

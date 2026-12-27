@@ -55,3 +55,9 @@ El [ensayo de continuidad](../trabajo/continuidad_b01.mjs) reproduce las rutas c
 | Alternativas a cadenas | 7 | 2.270,91 | 3,09 mm |
 
 Se completaron los 148 recorridos simulados. Las distancias incluyen segmentos compartidos. Las siete cadenas conectan sus extremos exteriores y no justifican dar por accesibles los puntos intermedios. Para repetir el control, ejecutar `node trabajo/continuidad_b01.mjs` después del script de barreras. Los resultados desglosados quedan en `explora/pruebas/continuidad-b01.json`.
+
+## Continuidad en el juego compilado
+
+El 27 de diciembre de 2026 se reprodujeron en Chrome los 65 enlaces, dos alternativas individuales y siete rodeos de cadenas. Ejecutar `node trabajo/continuidad_b01.mjs` y después `node app/proyecto/pruebas/marcha-chrome-b01.mjs --continuidad`. El primer script conserva los vértices ensayados en el registro local. El segundo comprueba cada sentido en el controlador compilado de Explora. Los 148 trayectos terminaron sin colisiones y coincidieron con Node en pasos, distancias y máximos cambios de cota. Se acumularon 175.306 pasos y 8.752,93 m, con tramos repetidos.
+
+El rodeo exterior de Diana se comprobó también en primera persona con W, giro automático y tiempo de simulación controlado. Se recorrieron 112,078 m y 626 fotogramas por sentido. Las capturas locales `diana-ida.jpg` y `diana-vuelta.jpg` en `explora/pruebas/chrome-b01/` confirman las llegadas a Rambla Principal y Carrer dels Escolapis. El control comprueba el rodeo del juego. La posibilidad de atravesar la galería sigue pendiente de verificación.

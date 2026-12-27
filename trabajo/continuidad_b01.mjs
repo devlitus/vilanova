@@ -64,7 +64,7 @@ const results=[]
 function test(type,id,line){
   const a=run(line),b=run(line.toReversed())
   assert(Math.abs(a.metres-b.metres)<1e-6)
-  results.push({type,id,a,b})
+  results.push({type,id,a,b,xy:line})
 }
 for(const row of rows('limites').filter(n=>n.Estado==='enlace candidato')){
   const ids=row.Tramos.split(',')
