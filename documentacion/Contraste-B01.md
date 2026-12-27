@@ -4,9 +4,15 @@
 
 ## Muro del Camí del Mas de l’Artís
 
-El muro `801981620` mide **52,00 m** en la malla exportada. Su eje queda como mínimo a **1,26 m** de los ejes de calle. La [auditoría](../fachadas/Auditoria-muros.csv) registra tres tramos y 71,05 m en total. Al prolongar el tercero 19,05 m en línea recta, la distancia mínima al encuentro con Hospital baja a 0,495 m, por debajo de los 0,69 m que exige [encuentros.py](../explora/taller/encuentros.py). La prolongación es una hipótesis. Esa distancia al eje tampoco mide la anchura transitable. Conservar el corte hasta medir el extremo, los accesos y el paso libre en calle.
+El muro `801981620` mide **52,00 m** en la malla exportada. Su eje queda como mínimo a **1,26 m** de los ejes de calle. La [auditoría](../fachadas/Auditoria-muros.csv) registra tres tramos y 71,05 m en total. Al prolongar el tercero 19,05 m en línea recta, la distancia mínima al encuentro con Hospital baja a 0,495 m, por debajo de los 0,69 m que exige [encuentros.py](../explora/taller/encuentros.py). Este primer cálculo extrapolaba el último tramo. La comprobación siguiente recupera la geometría original. Esa distancia al eje tampoco mide la anchura transitable. Conservar el corte hasta medir el extremo, los accesos y el paso libre en calle.
 
 Para repetir la medición, decodificar el paquete Base64 y gzip de `explora/datos/barrio.js` según `taller/paquete.py`. En las bandas de color `ad9982`, tomar los puntos medios de los lados cortos y descontar 4 cm de solape por extremo. La polilínea obtenida en XY local pasa por (−147,9001, 491,1127), (−160,7195, 504,2068), (−180,4893, 523,7980) y (−184,7981, 527,7439). Calcular la distancia mínima a las líneas con nombre de `explora/datos/ejes.json`. La copia local carece de `explora/taller/cache/b01-026.osm` para cotejar el extremo original.
+
+### Comprobación de la línea original · 27 de diciembre de 2026
+
+El [muro de OpenStreetMap](https://www.openstreetmap.org/way/801981620) conserva su versión 1 del 9 de mayo de 2020. En el [extracto con los cuatro nodos](https://api.openstreetmap.org/api/0.6/way/801981620/full), el extremo final corresponde al nodo 5762102005. Se proyectó la polilínea completa de 71,055 m al sistema local. Su distancia mínima al eje de Hospital es de **0,492 m** según la geometría de la red 151043673 y **0,495 m** con el eje redondeado de Explora. El punto de máxima proximidad se sitúa antes del extremo. Los dos resultados provienen de cartografía de OpenStreetMap, no de mediciones independientes en calle.
+
+El [control reproducible](../trabajo/huellas_b01.py) lee la respuesta XML local en `explora/pruebas/muro-801981620.osm` y guarda los puntos más próximos en `separacion-muro-b01.json`. La distancia entre ejes queda por debajo del umbral de generación de 0,69 m. El ancho de 4,5 m de Hospital se asignó por tipo de calle. Falta medir la cara del muro, el paso libre y los accesos antes de prolongar la malla de 52 m.
 
 ## 26 cuerpos catastrales
 
