@@ -50,7 +50,7 @@ La cobertura se comprueba por identificadores además de por totales, para detec
   - [x] Verificar qué recursos del barrio carga cada lanzador de escritorio y web. [Escritorio](Escritorio-B01.md) y [web](Verificacion-Centrevila.md). El escritorio central alcanza ocho de los trece lotes.
 - [ ] **Validar el recorrido de los 13 lotes** desde los lanzadores de la entrega. Anotar por tramo y por versión el resultado de la marcha en ambos sentidos, los accesos, las colisiones y los cambios de cota. Cerrar B01 cuando el acta acredite la cobertura completa y los criterios de las cinco tareas comunes. Registrar los cruces hacia barrios futuros para probarlos al incorporar el otro lado.
   - [x] Cruzar los 355 elementos viarios del juego con los límites de los 13 lotes. [Inventario y límites de la prueba](Verificacion-Centrevila.md)
-  - [ ] Identificar tramos y cruces por lote, diferenciando acceso peatonal y restringido.
+  - [x] Identificar tramos y cruces por lote, diferenciando acceso peatonal y restringido. [702 tramos y 209 cruces](Red-B01.md). Las restricciones se clasifican según las fuentes disponibles.
   - [ ] Verificar ida y vuelta por tramo, accesos al patrimonio, rasantes y colisiones.
   - [ ] Registrar cruces de límite, barreras e itinerarios alternativos.
   - [ ] Comprobar fluidez, capturas y regresiones desde ambos lanzadores.
