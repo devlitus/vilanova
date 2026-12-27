@@ -35,7 +35,7 @@ Ejecutar `python trabajo/barreras_b01.py` desde la raíz después de generar [la
 
 El [script](../trabajo/barreras_b01.py) coteja los 1.404 extremos de los 702 tramos con los 596 nodos. Para aceptar un eje o su desvío exige los dos extremos originales libres, llegada a cada uno en el sentido correspondiente y cero colisiones. Excluye aproximaciones, tramos restringidos y tramos que tocan un bolardo. Busca primero el camino más corto entre los 367 ejes peatonales admisibles. Si falla, amplía la búsqueda a 661 ejes contando los de acceso estimado. Comprueba las secuencias en ambos sentidos. Una segunda búsqueda por anchura confirmó la conectividad de los 47 casos de tramos, cadenas y bolardos.
 
-La evidencia local queda en `explora/pruebas/`. Los identificadores de cada ruta aparecen en orden de marcha. Las distancias se miden sobre las polilíneas locales ensayadas, incluidos los desvíos. Quedan pendientes el recorrido continuo, la comprobación en calle y el permiso efectivo de paso.
+La evidencia local queda en `explora/pruebas/`. Los identificadores de cada ruta aparecen en orden de marcha. Las distancias se miden sobre las polilíneas locales ensayadas, incluidos los desvíos. El ensayo siguiente comprueba la continuidad de las propuestas en la simulación. Quedan pendientes la comprobación en calle y el permiso efectivo de paso.
 
 | Archivo | Contenido |
 |---|---|
@@ -43,3 +43,15 @@ La evidencia local queda en `explora/pruebas/`. Los identificadores de cada ruta
 | `restricciones-b01.csv` | 34 tramos con sus extremos, etiqueta, marcha, alternativa y motivo cuando falta. |
 | `rodeos-cadenas-b01.csv` | 11 cadenas con extremos exteriores y alternativas. |
 | `rodeos-bolardos-b01.csv` | Dos comprobaciones entre los extremos opuestos de los tramos adyacentes a cada bolardo. |
+
+## Marcha continua por enlaces y rodeos
+
+El [ensayo de continuidad](../trabajo/continuidad_b01.mjs) reproduce las rutas con `walk` y la rejilla de Explora. Concatena los ejes o sus desvíos por los extremos exactos, sin recolocar al jugador al cambiar de tramo. Prueba cada sentido desde su extremo y exige posiciones libres, pasos de hasta 5 cm sin recortes por colisión y cotas finitas.
+
+| Prueba | Itinerarios | Metros acumulados de ida y vuelta | Mayor cambio de cota por paso |
+| --- | ---: | ---: | ---: |
+| Enlaces de lote candidatos | 65 | 6.225,18 | 9,43 mm |
+| Alternativas a tramos individuales | 2 | 256,85 | 3,57 mm |
+| Alternativas a cadenas | 7 | 2.270,91 | 3,09 mm |
+
+Se completaron los 148 recorridos simulados. Las distancias incluyen segmentos compartidos. Las siete cadenas conectan sus extremos exteriores y no justifican dar por accesibles los puntos intermedios. Para repetir el control, ejecutar `node trabajo/continuidad_b01.mjs` después del script de barreras. Los resultados desglosados quedan en `explora/pruebas/continuidad-b01.json`.
