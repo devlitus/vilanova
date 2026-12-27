@@ -1,6 +1,6 @@
 # Centrevila · Verificación de B01
 
-**27 de diciembre de 2026.** El responsable del proyecto confirma que B01 está implementado. El inventario da cuenta de las 953 referencias del atlas. Queda por identificar y probar la versión jugable que reúne el barrio completo.
+**27 de diciembre de 2026.** El responsable del proyecto confirma que B01 está implementado. El inventario da cuenta de las 953 referencias del atlas. Se ha recuperado y probado la versión web de trabajo. La revisión de campo sigue abierta.
 
 ## Inventario y modelos
 
@@ -15,7 +15,16 @@
 
 `Pasear.cmd` abre `Vilanova - Paseo.blend` y ejecuta `trabajo/iniciar.py`. En segundo plano, la escena cargó 1.268 objetos sin bibliotecas enlazadas. Las seis plazas están conectadas por celdas transitables contiguas en la rejilla de 25 cm. En cada plaza, el controlador avanzó 45 cm en cada dirección de W, A, S y D al simular diez pasos de 25 ms por tecla. La prueba excluyó la interfaz y el rendimiento visual.
 
-El paseo central y `app/Vilanova.html` cubren 500 × 500 m. El inventario histórico registra `Explorar.html` hasta la entrega 02.6, pero falta `explora/Explorar.html` en la copia revisada. Para cerrar la verificación de B01 hay que localizar la distribución completa, confirmar qué modelos carga y recorrer sus calles y accesos desde el lanzador correspondiente.
+El paseo central y `app/Vilanova.html` cubren 500 × 500 m. La comprobación de escritorio no acredita la presencia de toda la ampliación de B01.
+
+## Centrevila recuperada el 27 de diciembre de 2026
+
+La carpeta histórica de trabajo contenía una revisión posterior al ZIP 02.6. Se recuperaron 235 archivos con comprobación SHA-256, sin sustituir el paseo central. En la copia local, abrir [Explorar.html](../explora/Explorar.html) y pulsar **B**. El ZIP de prueba local de 57 archivos superó la revisión de integridad. Tras extraerlo en una carpeta temporal, Chrome abrió el paseo y mostró la ruta de 599 m a Sant Josep.
+
+- Los 2.074 frentes de los datos web coinciden con la tabla de fachadas. Las 302 ubicaciones comerciales tienen ruta hasta la Vila. La prueba en vista móvil desde El Rebost a la Biblioteca pasó. Las ubicaciones reales requieren contraste independiente.
+- Chrome abrió las 14 vistas de llegada, incluidos los 13 lotes. La prueba de navegación calculó 60 rutas. El [circuito](../explora/pruebas/marcha-b01.csv) simuló la marcha en 21 pares de ida y vuelta con el controlador del juego. Completó 11.853,97 m sin bloqueos. Hubo 22 pasos con deslizamiento en 13 trayectos. El mayor cambio de cota del modelo por paso fue 1,12 cm. La distancia final al destino fue como máximo 23,35 cm por el redondeo de la rejilla.
+- Para reproducir las comprobaciones desde `explora`, ejecutar con Node los scripts de `taller` en orden, `rutas.mjs`, `verificar-centrevila.mjs`, `control-locales.mjs`, `marcha-b01.mjs`, `test-b01.mjs` y `test-locales.mjs Biblioteca Rebost`. El circuito cubre los puntos de llegada y no certifica cada calle.
+- Siguen pendientes los umbrales de la Vila, el encuentro del muro de Mas de l’Artís con Hospital, 26 cuerpos y 39 ubicaciones comerciales del [registro de incidencias](../explora/Pendientes-B01.csv). Hace falta evidencia para contrastar la realidad a pie de calle. El barrio continúa en verificación.
 
 ## Pruebas web del centro
 

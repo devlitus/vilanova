@@ -30,6 +30,7 @@ La cobertura se comprueba por identificadores además de por totales, para detec
 
 - [x] **Implementación completada** según confirmación del responsable del proyecto.
 - [x] **Inventario de fachadas contrastado con el atlas.** Los [2.074 frentes](../fachadas/Frentes.csv) corresponden a 948 referencias distintas. Las [cinco restantes](../fachadas/SinModulo.csv) tienen [dictamen individual](../fachadas/Revision.csv). Los dos grupos cubren las 953 referencias de B01.
+- [x] **Recuperar y probar la versión web de trabajo.** Comprobados los 13 puntos de llegada, las 302 rutas de locales, los 42 trayectos del circuito y la reapertura del paquete de prueba. [Resultados y límites](Verificacion-Centrevila.md)
 - [ ] **Verificar la entrega** y registrar el resultado en el [acta de Centrevila](Verificacion-Centrevila.md). Identificar las versiones de escritorio y web que contienen B01 y comprobar en ellas las fachadas, los [locales](../locales/anclajes027.csv) y las [incidencias anteriores](Pendientes.csv). La [auditoría del centro](Estado-del-juego.md) acredita pruebas sobre seis plazas y un recorte web de 500 × 500 m.
 - [ ] **Validar el recorrido de los 13 lotes** desde los lanzadores de la entrega. Anotar por tramo y por versión el resultado de la marcha en ambos sentidos, los accesos, las colisiones y los cambios de cota. Cerrar B01 cuando el acta acredite la cobertura completa y los criterios de las cinco tareas comunes. Registrar los cruces hacia barrios futuros para probarlos al incorporar el otro lado.
 

@@ -2,6 +2,8 @@
 
 Abre [Vilanova.html](../app/Vilanova.html) con doble clic. El archivo incluye la aplicación Three.js, los modelos, el callejero y el mapa. Puedes copiarlo solo. Necesita un navegador moderno con WebGL 2 y aceleración gráfica. El paseo funciona sin internet. Solo los enlaces de las fuentes llevan a páginas externas.
 
+La copia local de trabajo incluye además [Explorar.html](../explora/Explorar.html). Pulsa **B** para abrir los paseos de Centrevila. Se han probado los puntos de llegada de sus 13 lotes y seis plazas. Consulta el [acta de verificación](Verificacion-Centrevila.md) para conocer los límites del recorrido. Esta versión requiere la carpeta local `explora`, excluida del repositorio público.
+
 Empiezas delante del Ayuntamiento, en la Plaça de la Vila. Abre **Mapa y destinos** y elige una de las seis plazas. **Ruta a pie** gira la cámara hacia el primer tramo y dibuja círculos dorados. Al desviarte, la ruta se vuelve a calcular. **Ir ahora** te lleva al destino. Las distancias pertenecen al modelo virtual.
 
 | Control | Acción |
