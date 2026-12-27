@@ -3,6 +3,7 @@
  * --vila captura el Ayuntamiento. --observacion incorpora las vistas de vistas_b01.mjs.
  * --oblicuas usa las seis perspectivas de vistas_b01.mjs --oblicuas.
  * --continuidad contrasta enlaces y rodeos generados por continuidad_b01.mjs.
+ * --diana recorre el rodeo ampliado de diana_b01.py entre ambas bocas.
  * Para reproducir las rutas del patrimonio añadir --patrimonio.
  */
 import {chromium} from 'playwright-core'
@@ -212,6 +213,19 @@ try {
  const tunnel=[...tr('151043682-02'),...tr('802728494-01').slice(1),...tr('802728495-01').slice(1)]
  const samples={cotxes:json('encuentros').ensayos[0].xy,santantoni:tunnel,...heritage}
  if(diana)samples.diana=diana
+ if(process.argv.includes('--diana')){
+   const {xy,exterior}=json('diana').rodeo
+   const runs=await page.evaluate(xy=>[false,true].map(reverse=>
+     window.runB01({id:'Diana',tipo:'Exterior',xy},reverse)),xy)
+   for(const t of runs){
+     const ref=exterior[t.sense.toLowerCase()]
+     assert.equal(t.state,'Directo')
+     assert.equal(t.steps,ref.pasos)
+     assert(Math.abs(t.metres-ref.metros)<1e-6 && Math.abs(t.jump-ref.salto)<1e-6)
+   }
+   samples['diana-bocas']=xy
+   save('diana-bocas',{runs})
+ }
  const rendered=[]
  for(const [name,route] of Object.entries(samples))for(const reverse of [false,true]){
    const line=reverse?route.toReversed():route
