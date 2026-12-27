@@ -23,4 +23,4 @@ En las cuatro escenas, la rejilla `Mapa` descomprimida coincide con `trabajo/wal
 
 ## Alcance visual
 
-Se generaron seis vistas locales de las plazas con el controlador central y Workbench a 960 × 540 en `explora/pruebas/lanzadores/escritorio-centro-1.png` a `-6.png`. Equipo con GeForce RTX 4070 y controlador 621.47. El primer render tardó 4,55 s y los demás entre 0,31 y 0,35 s cada uno. Quedan pendientes el arranque interactivo desde los archivos CMD, la legibilidad del mapa y la marcha por todo B01. Se midió después la [fluidez en seis plazas](Fluidez-B01.md). No se guardaron cambios en las escenas.
+Se generaron seis vistas locales de las plazas con el controlador central y Workbench a 960 × 540 en `explora/pruebas/lanzadores/escritorio-centro-1.png` a `-6.png`. Equipo con GeForce RTX 4070 y controlador 621.47. El primer render tardó 4,55 s y los demás entre 0,31 y 0,35 s cada uno. El [ensayo desde Pasear.cmd](Inicio-CMD-B01.md) confirmó el inicio y la ampliación del mapa con eventos simulados. Quedan pendientes el teclado físico y la marcha por todo B01. Se midió después la [fluidez en seis plazas](Fluidez-B01.md). No se guardaron cambios en las escenas.
