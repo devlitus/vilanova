@@ -29,3 +29,9 @@ La carpeta histórica de trabajo contenía una revisión posterior al ZIP 02.6. 
 ## Pruebas web del centro
 
 Las 30 rutas dirigidas entre las seis plazas superaron la prueba de transitabilidad. También pasaron los controles de movimiento diagonal, desplazamiento lateral y colisión frontal. En Chrome se comprobó el inicio de una ruta a pie, las cámaras, la luz, el viaje entre destinos, la información histórica, el mapa, la ayuda y los controles en vista táctil simulada. La compilación reprodujo el HTML probado. Quedan fuera de esta prueba el recorrido íntegro de cada ruta en el navegador y la comprobación en un teléfono físico.
+
+## Inventario viario por lote · 27 de diciembre de 2026
+
+El [control de intersecciones](../trabajo/inventario_red_b01.py) cruzó los 355 identificadores de la tabla local `explora/taller/calles-B01.csv` con los 13 polígonos del atlas en EPSG 25831. Los 355 aparecen en el resultado. Una vía puede pasar por varios lotes. De las 462 relaciones registradas, 331 corresponden a ejes, 69 a áreas peatonales y 62 a contactos del ancho modelado sin longitud de eje interior. El detalle local queda en `explora/pruebas/red-lotes-B01.csv`.
+
+Las etiquetas proceden de los extractos locales de [OpenStreetMap](https://www.openstreetmap.org/copyright) y se conservan sin inferir permisos. En 436 relaciones faltan tanto `foot` como `access`. Las otras 26 incluyen una etiqueta general de acceso. Queda por subdividir los recorridos en los cruces, contrastar las restricciones y comprobar la marcha. El recuento cubre la tabla del juego y por sí solo no acredita todas las vías reales.
