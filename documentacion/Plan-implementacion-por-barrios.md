@@ -51,7 +51,7 @@ La cobertura se comprueba por identificadores además de por totales, para detec
 - [ ] **Validar el recorrido de los 13 lotes** desde los lanzadores de la entrega. Anotar por tramo y por versión el resultado de la marcha en ambos sentidos, los accesos, las colisiones y los cambios de cota. Cerrar B01 cuando el acta acredite la cobertura completa y los criterios de las cinco tareas comunes. Registrar los cruces hacia barrios futuros para probarlos al incorporar el otro lado.
   - [x] Cruzar los 355 elementos viarios del juego con los límites de los 13 lotes. [Inventario y límites de la prueba](Verificacion-Centrevila.md)
   - [x] Identificar tramos y cruces por lote, diferenciando acceso peatonal y restringido. [702 tramos y 209 cruces](Red-B01.md). Las restricciones se clasifican según las fuentes disponibles.
-  - [ ] Verificar ida y vuelta por tramo, accesos al patrimonio, rasantes y colisiones.
+  - [ ] Verificar ida y vuelta por tramo, accesos al patrimonio, rasantes y colisiones. [Simulación en los 702 tramos](Marcha-B01.md). Quedan por contrastar ocho conexiones, los accesos y la marcha desde los lanzadores.
   - [ ] Registrar cruces de límite, barreras e itinerarios alternativos.
   - [ ] Comprobar fluidez, capturas y regresiones desde ambos lanzadores.
   - [ ] Conciliar la cobertura por identificador con el acta, la guía y el seguimiento por lote.
