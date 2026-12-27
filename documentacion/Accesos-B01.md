@@ -50,3 +50,15 @@ En `explora/pruebas/`, `accesos-b01.csv` conserva las 75 consultas, los lotes de
 Al ejecutar `node app/proyecto/pruebas/marcha-chrome-b01.mjs --patrimonio` el controlador del juego compilado reprodujo los 96 trayectos sin choques. Coincidieron con Node los pasos, las colisiones, las distancias y el salto máximo por trayecto. Cada sentido se inició por separado.
 
 Se renderizaron además dos idas y sus regresos en primera persona con W, giro automático y tiempo de simulación controlado. A-51 recorrió 44,61 m por sentido y A-54 recorrió 48,46 m. Ambos regresos terminaron en (−3, 9). Las capturas locales de llegada en `explora/pruebas/chrome-b01/` muestran una calle en perspectiva en A-51 y un escaparate muy próximo en A-54. Ninguna permite identificar por sí sola el inmueble completo.
+
+## Vistas a pie de calle
+
+Con `--patrimonio --vistas` el mismo ensayo genera `vistas.json` y 47 capturas locales numeradas por el orden de las 48 fincas. A-51 carece de módulo y se omite. La cámara se sitúa en una posición libre de los primeros 12 m del regreso y mira al punto del módulo más cercano a la llegada. El criterio de selección minimiza la diferencia con una distancia de 6 m. Esta prueba coloca la cámara por separado y no comprueba la línea de visión.
+
+En 44 vistas la distancia al punto elegido quedó a menos de 5,1 cm de los 6 m. En A-47 quedó a 33,6 m, en A-68 a 26,4 m y en A-72 a 12,6 m. La inspección de las imágenes revela tres problemas concretos para el contraste de los exteriores.
+
+- A-68 (40) muestra una superficie lisa que ocupa el campo de visión. A-47 (26) muestra una pared sin huecos a la derecha de la calle. En A-72 (43) domina un escaparate próximo.
+- En A-23 (08) un escaparate azul tapa casi toda la perspectiva aunque la distancia al objetivo sea de 6 m.
+- En las vistas 16 y 18 se repite el esquema de portal central y dos toldos a rayas. En la 46 se lee «Círcol Catòlic». Los rótulos y patrones visibles sirven para localizar qué revisar frente a fotografías fechadas por finca.
+
+Estos resultados describen la representación en Explora. Siguen pendientes la identificación de los inmuebles y el contraste de puertas, plantas altas y anchuras reales.

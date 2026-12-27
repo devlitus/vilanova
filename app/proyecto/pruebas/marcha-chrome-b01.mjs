@@ -103,6 +103,40 @@ try {
      assert(Math.abs(t.metres-ref.metros)<1e-6 && Math.abs(t.jump-ref.salto)<1e-6)
    }
    save('patrimonio',{runs})
+   if(process.argv.includes('--vistas')){
+     const views=[]
+     for(const [i,r] of paths.entries()){
+       if(!r.frente)continue
+       const view=await page.evaluate(({vuelta,frente})=>{
+         const {player:p,streets,locate,redraw}=window.probe
+         // Elegir un punto del camino ya ensayado, buscando 6 m de perspectiva.
+         let best=null,travel=0
+         for(let j=1;j<vuelta.length && travel<12;j++){
+           const [a,b]=vuelta[j-1],dx=vuelta[j][0]-a,dy=vuelta[j][1]-b
+           const len=Math.hypot(dx,dy)
+           if(!len)continue
+           for(let d=0;d<len && travel+d<=12;d+=.1){
+             const x=a+dx*d/len,y=b+dy*d/len
+             const u=frente.xy[0]-x,v=frente.xy[1]-y
+             const distance=Math.hypot(u,v)
+             if(!streets.free(x,y) || (best && Math.abs(distance-6)>=Math.abs(best.distance-6)))continue
+             best={x,y,distance,yaw:Math.atan2(u,-v)}
+           }
+           travel+=len
+         }
+         if(!best)throw Error('Sin punto libre')
+         Object.assign(p,{x:best.x,y:best.y,yaw:best.yaw,pitch:.16,first:true,fwd:0,side:0})
+         locate();redraw()
+         return best
+       },r)
+       await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))))
+       const file='frente-'+String(i+1).padStart(2,'0')+'.jpg'
+       await page.screenshot({path:path(dir+file),quality:88})
+       views.push({file,fichas:r.fichas,ref:r.ref,...view})
+     }
+     save('vistas',{views})
+     console.log('Vistas',views.length)
+   }
    console.log('Patrimonio',runs.length,'directos',runs.filter(r=>r.state==='Directo').length)
  }
  const tr=id=>tramos.find(r=>r.id==='B01-T2011-'+id).xy
