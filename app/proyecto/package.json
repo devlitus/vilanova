@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.0",
+    "three": "^0.180.0"
+  },
+  "name": "paseo-vilanova",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node herramientas/compilar.mjs",
+    "test": "node pruebas/rutas.mjs",
+    "test:web": "node pruebas/navegador.mjs"
+  }
+}
