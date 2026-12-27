@@ -86,16 +86,28 @@ try {
  save('comparacion',{tests,changes})
  console.log('Pruebas',tests.length,'diferencias',changes.length,changes.slice(0,2))
  assert.equal(changes.length,0)
+ const heritage={}
  if(process.argv.includes('--patrimonio')){
-   const paths=json('accesos').filter(r=>r.ida?.length && r.vuelta?.length)
-   assert(paths.length>0)
-   const runs=await page.evaluate(paths=>paths.flatMap(r=>[window.runB01({id:r.ref,tipo:'ida',xy:r.ida},false),window.runB01({id:r.ref,tipo:'vuelta',xy:r.vuelta},false)]),paths)
+   const paths=json('accesos')
+   assert.equal(paths.length,48)
+   assert.equal(new Set(paths.map(r=>r.ref)).size,paths.length)
+   for(const r of paths)assert.deepEqual(r.vuelta,r.ida.toReversed())
+   for(const id of ['A-51','A-54'])heritage[id]=paths.find(r=>r.fichas.includes(id)).ida
+   const runs=await page.evaluate(paths=>paths.flatMap(r=>[false,true].map(reverse=>
+     window.runB01({id:r.ref,tipo:'Patrimonio',xy:r.ida},reverse))),paths)
+   for(const t of runs){
+     const ref=paths.find(r=>r.ref===t.id).prueba[t.sense.toLowerCase()]
+     assert.equal(t.state,'Directo')
+     assert.equal(t.steps,ref.pasos)
+     assert.equal(t.hits,ref.choques)
+     assert(Math.abs(t.metres-ref.metros)<1e-6 && Math.abs(t.jump-ref.salto)<1e-6)
+   }
    save('patrimonio',{runs})
    console.log('Patrimonio',runs.length,'directos',runs.filter(r=>r.state==='Directo').length)
  }
  const tr=id=>tramos.find(r=>r.id==='B01-T2011-'+id).xy
  const tunnel=[...tr('151043682-02'),...tr('802728494-01').slice(1),...tr('802728495-01').slice(1)]
- const samples={cotxes:json('encuentros').ensayos[0].xy,santantoni:tunnel}
+ const samples={cotxes:json('encuentros').ensayos[0].xy,santantoni:tunnel,...heritage}
  const rendered=[]
  for(const [name,route] of Object.entries(samples))for(const reverse of [false,true]){
    const line=reverse?route.toReversed():route
@@ -130,7 +142,7 @@ try {
    console.log(label,result)
    rendered.push({label,...result})
    await page.screenshot({path:path(dir+label+'.jpg'),quality:90})
-   assert.equal(result.complete,name==='cotxes')
+   assert.equal(result.complete,name!=='santantoni')
    assert(result.frames>1 && result.frames<=1500)
  }
  assert.deepEqual(errors,[])
