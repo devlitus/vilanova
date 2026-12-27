@@ -1,0 +1,34 @@
+# Centrevila · Contraste de las 66 incidencias de B01
+
+**27 de diciembre de 2026.** El [registro de pendientes](../explora/Pendientes-B01.csv) coincide por identificador, estado, lugar, lote, acción y fuente con los 66 casos abiertos del [dictamen de 83 casos](../explora/Dictamen-B01.csv). Las copias locales permiten comprobar medidas y descartar asignaciones erróneas. **Ninguna de las 66 incidencias tiene evidencia suficiente para cambiar el modelo o cerrar su revisión de campo.** Los umbrales de la Vila se revisan aparte en el [acta](Verificacion-Centrevila.md).
+
+## Muro del Camí del Mas de l’Artís
+
+El muro `801981620` mide **52,00 m** en la malla exportada. Su eje queda como mínimo a **1,26 m** de los ejes de calle. La [auditoría](../fachadas/Auditoria-muros.csv) registra tres tramos y 71,05 m en total. Al prolongar el tercero 19,05 m en línea recta, la distancia mínima al encuentro con Hospital baja a 0,495 m, por debajo de los 0,69 m que exige [encuentros.py](../explora/taller/encuentros.py). La prolongación es una hipótesis. Esa distancia al eje tampoco mide la anchura transitable. Conservar el corte hasta medir el extremo, los accesos y el paso libre en calle.
+
+Para repetir la medición, decodificar el paquete Base64 y gzip de `explora/datos/barrio.js` según `taller/paquete.py`. En las bandas de color `ad9982`, tomar los puntos medios de los lados cortos y descontar 4 cm de solape por extremo. La polilínea obtenida en XY local pasa por (−147,9001, 491,1127), (−160,7195, 504,2068), (−180,4893, 523,7980) y (−184,7981, 527,7439). Calcular la distancia mínima a las líneas con nombre de `explora/datos/ejes.json`. La copia local carece de `explora/taller/cache/b01-026.osm` para cotejar el extremo original.
+
+## 26 cuerpos catastrales
+
+Los 26 figuran con cero plantas en el atlas. Suman **596,37 m²**. Al recalcular superficie, distancia al eje y mediana de altura con **474 muestras**, coinciden las 26 filas de la [auditoría](../fachadas/Auditoria-cuerpos.csv) a la precisión publicada. En 14 casos, `centro.osm` permite reproducir también el porcentaje de solape de la huella. Los otros 12 requieren el extracto más amplio.
+
+| Casos | Evidencia necesaria antes de modificar el paso |
+| ---: | --- |
+| 8 | La mediana es inferior a 2,50 m. Confirmar si existe volumen sobre el terreno. |
+| 10 | Cubierta baja. Comprobar si se trata de un porche, un voladizo o un recinto cerrado. |
+| 4 | Entre una y tres muestras interiores. Obtener una sección de cubierta de mayor resolución. |
+| 2 | Aigua 19. Documentar el patio y la continuidad del paso bajo cubierta. |
+| 1 | Josep Llanza 11. Verificar el lindero donde el solape es del 98,9 %. |
+| 1 | Soler i Carbonell 18. Comprobar la planta baja. La mediana de 17,075 m y las seis plantas de OSM no aclaran si hay paso bajo el edificio. |
+
+Para reproducir el cálculo, cruzar `Cuerpo` con `id` de `atlas/datos/cuerpos.geojson` y la referencia con `atlas/datos/edificios.csv`. Proyectar a EPSG:25831 y aplicar el origen y la matriz inversa de `atlas.json` para medir en el plano local. En coordenadas UTM, muestrear centros de píxel de 1 m a más de 25 cm del borde interior. Calibrar el primer canal de cada TIFF de `global/fuentes/mds*` con los cinco primeros pares de su JSON. Restar el terreno interpolado bilinealmente de `global/taller/cache/nivel.npy` más 14,1 m y tomar la mediana, según [auditoria026.py](../explora/taller/auditoria026.py).
+
+## 39 ubicaciones comerciales
+
+Los 39 identificadores constan en [pendientes de locales](../locales/pendientes.csv) y en `app/proyecto/geodatos/centro.osm`. Coinciden los nombres y direcciones al unir calle y número, que en 12 filas ya viene incluido en la calle. Ninguno figura por ese identificador entre los 302 destinos activos. **21 de los 39 nodos tienen como tramo más próximo uno ocupado**, incluidos 14 conflictos explícitos, cuatro casos de galería, dos quioscos y un conflicto adicional.
+
+- **Rambla Principal 59**. El nodo `11020624519` se proyecta sobre el 61, ocupado por `11020624530`. El 59 corresponde a otra finca, también ocupada por `11020624528`. Verificar los dos escaparates antes de sustituir o compartir un frente.
+- **Rambla Principal 33**. La dirección del nodo `11020624525` coincide con la finca `3246014CF9634N`, con un único tramo libre. El 31 es otra finca, ocupada por `11020624529`. Es posible distinguir los dos portales en el atlas. Falta confirmar el comercio y su entrada con una fuente fechada.
+- **Galerías y quioscos**. Los cinco nodos de Col·legi 29 tienen como frente más cercano otra finca. La finca real del 29 carece de frente modular. Los cinco de Rambla 55 coinciden con la finca. Solicitar planos de unidades y accesos de ambas galerías. Los dos quioscos requieren huella y orientación independientes.
+
+Para repetir el cruce, transformar los nodos de [OpenStreetMap](https://www.openstreetmap.org/copyright) al plano local. Medir su distancia al segmento de cada frente de `explora/datos/frentes.json` con centro a menos de 45 m en cada eje, normal `(dx,dy)` y ancho `w`. Elegir el primero con distancia mínima redondeada al centímetro según [revision027.py](../explora/taller/revision027.py). Se reproducen las 39 referencias, lotes y distancias. Comprobar la ocupación por `(ref,x,y)` en `explora/datos/negocios.js` y la numeración en `atlas/datos/direcciones.csv`. Las fechas de edición de los nodos van de agosto de 2019 a noviembre de 2025 y no acreditan actividad actual.
