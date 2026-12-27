@@ -1,0 +1,138 @@
+/** Regresión local de Explora. No edita los archivos de la entrega.
+ * Ejecutar con node app/proyecto/pruebas/marcha-chrome-b01.mjs
+ * Para reproducir las rutas del patrimonio añadir --patrimonio.
+ */
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
+import {createHash} from 'node:crypto'
+
+const base=new URL('../../../explora/',import.meta.url)
+const path=name=>fileURLToPath(new URL(name,base))
+const read=name=>readFileSync(path(name),'utf8').replace(/^\uFEFF/,'')
+const json=name=>JSON.parse(read('pruebas/'+name+'-b01.json'))
+const dir='pruebas/chrome-b01/'
+mkdirSync(path(dir),{recursive:true})
+const bundle=read('juego.js')
+const sha256=createHash('sha256').update(bundle).digest('hex')
+const anchor='let a0=location.hash.slice(1)'
+const frame='requestAnimationFrame(s0);let J=Math.min(.09,(b-j)/1e3);'
+for(const fragment of [anchor,frame,'xi(a,$0,$0.yaw,$0.fwd,$0.side,J*($0.run?5.8:2))']){
+  assert.equal(bundle.split(fragment).length,2,'Revisar el punto de instrumentación de juego.js: '+fragment)
+}
+// Solo en la respuesta interceptada, exponer controlador y reloj de la prueba.
+// Las funciones de marcha, dibujo y colisión siguen siendo las del paquete.
+const probe=bundle.replace(anchor,'window.probe={streets:a,player:$0,walk:xi,locate:u,redraw:()=>{d3=he=true}};'+anchor)
+ .replace(frame,frame+'if(window.tickB01)J=window.tickB01();')
+const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']})
+try {
+ const page=await browser.newPage({viewport:{width:960,height:540}})
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ page.on('requestfailed',r=>errors.push(r.url()))
+ // Origen ficticio. Playwright resuelve todas las peticiones en memoria.
+ await page.route('**/*',async r=>{
+   const url=new URL(r.request().url()), name=url.pathname.slice(1)
+   if(url.origin!=='http://127.0.0.1' || !/^(?:Explorar\.html|juego\.js|src\/style\.css|datos\/[\w-]+\.(?:png|js|jpg))$/.test(name))
+     return r.abort()
+   if(name==='juego.js')return r.fulfill({contentType:'text/javascript',body:probe})
+   return r.fulfill({path:path(name)})
+ })
+ await page.goto('http://127.0.0.1/Explorar.html')
+ await page.waitForFunction(()=>window.probe && document.querySelector('#hud')?.hidden===false)
+ const tramos=json('tramos'),alts=json('alternativas')
+ const cases=[...tramos.map(r=>({...r,tipo:'Eje'})),...alts]
+ const tests=await page.evaluate(routes=>{
+   const {walk,streets}=window.probe
+   function test({id,tipo,xy},reverse){
+     const line=reverse?xy.toReversed():xy
+     const p={x:line[0][0],y:line[0][1]}
+     let steps=0,hits=0,metres=0,jump=0
+     const finish=state=>({id,tipo,sense:reverse?'Vuelta':'Ida',state,steps,hits,metres,jump})
+     if(!streets.free(p.x,p.y))return finish('Origen ocupado')
+     let z=streets.height(p.x,p.y)
+     for(const [x,y] of line.slice(1)){
+       while(Math.hypot(x-p.x,y-p.y)>1e-8){
+         const step=Math.min(.05,Math.hypot(x-p.x,y-p.y))
+         const moved=walk(streets,p,Math.atan2(x-p.x,p.y-y),1,0,step)
+         if(++steps>100000 || !streets.free(p.x,p.y))throw Error(id)
+         const next=streets.height(p.x,p.y)
+         if(!Number.isFinite(next))throw Error('Cota '+id)
+         jump=Math.max(jump,Math.abs(next-z));z=next
+         metres+=moved
+         if(moved<step-1e-10)hits++
+         if(moved<1e-10)return finish('Bloqueado')
+       }
+     }
+     return finish(hits?'Deslizamiento':'Directo')
+   }
+   window.runB01=test
+   return routes.flatMap(r=>[test(r,false),test(r,true)])
+ },cases)
+ const reference=read('pruebas/marcha-tramos-b01.csv').trimEnd().split(/\r?\n/).slice(1).map(l=>l.split(';'))
+ assert.equal(tests.length,reference.length)
+ const key=parts=>JSON.stringify(parts)
+ const index=new Map(reference.map(r=>[key([r[0],r[5],r[4]]),r]))
+ assert.equal(index.size,tests.length)
+ const changes=tests.filter(t=>{
+   const id=key([t.id,t.tipo,t.sense])
+   const r=index.get(id)
+   assert(index.delete(id),id)
+   assert.deepEqual([t.id,t.tipo,t.sense],[r[0],r[5],r[4]])
+   return t.state!==r[6] || t.steps!==+r[10] || t.hits!==+r[11] || Math.abs(t.metres-r[12])>1e-6 || Math.abs(t.jump-r[19])>1e-6
+ })
+ const save=(file,data)=>writeFileSync(path(dir+file+'.json'),JSON.stringify({sha256,chrome:browser.version(),...data},null,2))
+ save('comparacion',{tests,changes})
+ console.log('Pruebas',tests.length,'diferencias',changes.length,changes.slice(0,2))
+ assert.equal(changes.length,0)
+ if(process.argv.includes('--patrimonio')){
+   const paths=json('accesos').filter(r=>r.ida?.length && r.vuelta?.length)
+   assert(paths.length>0)
+   const runs=await page.evaluate(paths=>paths.flatMap(r=>[window.runB01({id:r.ref,tipo:'ida',xy:r.ida},false),window.runB01({id:r.ref,tipo:'vuelta',xy:r.vuelta},false)]),paths)
+   save('patrimonio',{runs})
+   console.log('Patrimonio',runs.length,'directos',runs.filter(r=>r.state==='Directo').length)
+ }
+ const tr=id=>tramos.find(r=>r.id==='B01-T2011-'+id).xy
+ const tunnel=[...tr('151043682-02'),...tr('802728494-01').slice(1),...tr('802728495-01').slice(1)]
+ const samples={cotxes:json('encuentros').ensayos[0].xy,santantoni:tunnel}
+ const rendered=[]
+ for(const [name,route] of Object.entries(samples))for(const reverse of [false,true]){
+   const line=reverse?route.toReversed():route
+   const label=name+(reverse?'-vuelta':'-ida')
+   await page.evaluate(line=>{
+     const {player:p,streets,locate,redraw}=window.probe
+     if(!streets.free(...line[0]))throw Error('Inicio ocupado')
+     Object.assign(p,{x:line[0][0],y:line[0][1],pitch:.05,first:true,fwd:0,side:0})
+     locate();redraw()
+     let i=1,frames=0,prev=null,metres=0
+     window.tickB01=()=>{
+       if(!window.goB01 || window.resultB01)return 0
+       const moved=prev?Math.hypot(p.x-prev[0],p.y-prev[1]):0
+       metres+=moved
+       if(i<line.length && Math.hypot(p.x-line[i][0],p.y-line[i][1])<1e-7)i++
+       if(i===line.length || (prev && moved<1e-10) || frames>1500){
+         window.resultB01={complete:i===line.length,frames,metres,x:p.x,y:p.y,street:document.querySelector('#where').textContent}
+         return 0
+       }
+       const [x,y]=line[i]
+       p.yaw=Math.atan2(x-p.x,p.y-y)
+       prev=[p.x,p.y];frames++
+       return Math.min(.09,Math.hypot(x-p.x,y-p.y)/2)
+     }
+     window.goB01=false;window.resultB01=null
+   },line)
+   await page.keyboard.down('w')
+   await page.evaluate(()=>{window.goB01=true})
+   await page.waitForFunction(()=>window.resultB01,null,{timeout:60000})
+   await page.keyboard.up('w')
+   const result=await page.evaluate(()=>window.resultB01)
+   console.log(label,result)
+   rendered.push({label,...result})
+   await page.screenshot({path:path(dir+label+'.jpg'),quality:90})
+   assert.equal(result.complete,name==='cotxes')
+   assert(result.frames>1 && result.frames<=1500)
+ }
+ assert.deepEqual(errors,[])
+ save('recorridos',{rendered})
+}finally{await browser.close()}
