@@ -1,5 +1,6 @@
 /** Regresión local de Explora. No edita los archivos de la entrega.
  * Ejecutar con node app/proyecto/pruebas/marcha-chrome-b01.mjs
+ * --vila captura el Ayuntamiento. --observacion incorpora las vistas de vistas_b01.mjs.
  * Para reproducir las rutas del patrimonio añadir --patrimonio.
  */
 import {chromium} from 'playwright-core'
@@ -86,6 +87,47 @@ try {
  save('comparacion',{tests,changes})
  console.log('Pruebas',tests.length,'diferencias',changes.length,changes.slice(0,2))
  assert.equal(changes.length,0)
+ if(process.argv.includes('--observacion') || process.argv.includes('--vila')){
+   const points=[{id:'Vila',x:-3,y:9,yaw:.09,pitch:.23}]
+   if(process.argv.includes('--observacion')){
+     const items=json('observacion')
+     assert.deepEqual(items.map(p=>p.id).sort(),['A-23','A-47','A-68','A-72'])
+     points.push(...items,{id:'Ayuntamiento',...items.find(r=>r.id==='A-68').municipal})
+     for(const r of items){
+       assert.deepEqual(r.ida[0],[-3,9])
+       assert.deepEqual(r.ida.at(-1),[r.x,r.y])
+       assert.deepEqual(r.vuelta,r.ida.toReversed())
+       points.push({id:r.id+'-alto',x:r.x,y:r.y,yaw:r.yaw,pitch:1.04})
+     }
+   }
+   const result=[]
+   for(const point of points){
+     const record=await page.evaluate(r=>{
+       const {player:p,streets,locate,redraw}=window.probe
+       const {id,x,y,yaw,pitch}=r
+       if(![x,y,yaw,pitch].every(Number.isFinite) || !streets.free(x,y))throw Error(id)
+       const runs=[]
+       if(r.ida && r.vuelta){
+         for(const reverse of [false,true])runs.push(window.runB01({id,tipo:reverse?'vuelta':'ida',xy:r.ida},reverse))
+       }
+       Object.assign(p,{x,y,yaw,pitch,first:true,fwd:0,side:0})
+       locate();redraw()
+       return {id,x,y,yaw,pitch,runs}
+     },point)
+     await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))))
+     await page.screenshot({path:path(dir+'vista-'+point.id+'.jpg'),quality:92})
+     for(const run of record.runs){
+       const expected=point.prueba[run.tipo]
+       assert.equal(run.state,'Directo')
+       assert.equal(run.steps,expected.pasos)
+       assert(Math.abs(run.metres-expected.metros)<1e-6 && Math.abs(run.jump-expected.salto)<1e-6)
+     }
+     console.log(point.id,record.runs.map(r=>[r.state,r.metres]))
+     result.push(record)
+   }
+   assert.deepEqual(errors,[])
+   save(points.length===1?'vila':'observacion', {result})
+ }
  const heritage={}
  if(process.argv.includes('--patrimonio')){
    const paths=json('accesos')

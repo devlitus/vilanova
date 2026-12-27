@@ -20,3 +20,16 @@ El [contraste en planta](../trabajo/ayuntamiento_b01.py) identifica el cuerpo mu
 La pieza «Ajuntament · fachada y reloj» se trata aparte. Solo 0,30 m² de sus 70,57 m² proyectados coinciden con la finca. Los dos módulos genéricos miran hacia el lado opuesto a la plaza. La captura 40 del [primer ensayo](Accesos-B01.md#vistas-a-pie-de-calle) apuntaba hacia un módulo desde el otro lado del edificio. Esa oclusión no demuestra que falte la fachada principal.
 
 Desde la posición inicial de la Vila (−3, 9), en primera persona, se ven los arcos de la planta baja, el cuerpo central destacado, el balcón corrido y el reloj. El pórtico y la organización del volumen central concuerdan con la descripción histórica. Quedan por cotejar el detalle ornamental, la posición de las puertas y la continuidad bajo los arcos. No se modificaron las piezas ni las direcciones.
+
+## Cuatro exteriores en Chrome
+
+El 27 de diciembre de 2026 se revisaron las [nuevas posiciones de observación](Observacion-B01.md). Tras generar los datos con `node trabajo/vistas_b01.mjs`, ejecutar `node app/proyecto/pruebas/marcha-chrome-b01.mjs --observacion`. Chrome repitió las ocho marchas con el controlador compilado, iniciando cada sentido por separado. Coincidieron con Node los pasos, distancias y saltos máximos. No hubo colisiones. Las diez capturas locales de 960 × 540 en `explora/pruebas/chrome-b01/vista-*.jpg` colocan la cámara en los puntos de observación, con una segunda vista hacia arriba y dos vistas desde la Vila. No son grabaciones de la marcha.
+
+| Ficha | Contraste del exterior con el juego |
+| --- | --- |
+| A-23 · Casa Freixedes | La [ficha de Sant Antoni 13 con fotografías de 2017](https://www.poblesdecatalunya.cat/element.php?e=808) describe huecos de arco rebajado y ménsulas esculpidas. En el módulo elegido se ven tres arcos de apariencia semicircular, un balcón corrido y soportes rectos. Desde aquí no se distingue la torre. Revisar la esquina y los demás frentes antes de concluir si falta. |
+| A-47 · Casa del Capellà de l’Hospital | El [índice histórico, página 4](https://www.espaiinternet.org/unescogarraf/attachments/109_pla_especial_edificis_catalogats_r.pdf#page=4) acredita la dirección en Sant Josep 14. Se ven un toldo listado, un portal con arco y dos pares de balcones. Falta una referencia visual fechada que permita verificar estos elementos. |
+| A-68 · Casa de la Vila | La vista modular desde el carrer del Col·legi repite el esquema de escaparate con toldo y portal de A-47. La pieza municipal con reloj se observa desde la plaza. Verificar por separado la trasera y el acceso principal. |
+| A-72 · Casa Bolet | La [ficha de Pàdua 14](https://vilanova.blog/wp-content/uploads/2024/01/la-Vilanova-esclavista.pdf#page=54) destaca una pequeña tribuna. Se aprecia el arco del portal y el vuelo del balcón. La perspectiva a 1,72 m del frente impide verificar la tribuna. Buscar una vista oblicua dentro de B01. |
+
+El cambio de punto de vista ha despejado los cuatro encuadres de planta baja. La marcha hasta una posición libre y la presencia de una puerta dibujada no acreditan un paso público.
