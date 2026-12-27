@@ -43,7 +43,7 @@ La cobertura se comprueba por identificadores además de por totales, para detec
 - [ ] **Verificar la entrega** y registrar el resultado en el [acta de Centrevila](Verificacion-Centrevila.md). Identificar las versiones de escritorio y web que contienen B01 y comprobar en ellas las fachadas, los [locales](../locales/anclajes027.csv) y las [incidencias anteriores](Pendientes.csv). La [auditoría del centro](Estado-del-juego.md) acredita pruebas sobre seis plazas y un recorte web de 500 × 500 m.
   - [x] Conciliar las incidencias de la revisión con las tablas de origen. [Contraste de los 66 casos](Contraste-B01.md). La comprobación documental no cierra las incidencias de campo.
   - [ ] Verificar los 26 cuerpos y los pasos bajo porches sin cerrar accesos por estimación.
-  - [ ] Contrastar las 39 ubicaciones comerciales con referencias fechadas.
+  - [x] Contrastar las 39 ubicaciones comerciales con referencias fechadas. [Control documental de las 39](Contraste-B01.md). Solo coinciden 11 nombres y portales. La verificación de escaparates sigue abierta dentro de la entrega.
   - [ ] Comprobar la separación del muro de Mas de l’Artís junto a Hospital.
   - [ ] Medir los umbrales de la Vila y contrastar cotas y accesos de las plazas.
   - [ ] Contrastar el inventario patrimonial y los exteriores con las referencias por finca. [Contraste inicial de 59 fichas históricas](Patrimonio-B01.md).
