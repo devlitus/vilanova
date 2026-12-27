@@ -42,7 +42,7 @@ La cobertura se comprueba por identificadores además de por totales, para detec
   - [x] Extraer el paquete de prueba, abrir el juego e iniciar una ruta.
 - [ ] **Verificar la entrega** y registrar el resultado en el [acta de Centrevila](Verificacion-Centrevila.md). Identificar las versiones de escritorio y web que contienen B01 y comprobar en ellas las fachadas, los [locales](../locales/anclajes027.csv) y las [incidencias anteriores](Pendientes.csv). La [auditoría del centro](Estado-del-juego.md) acredita pruebas sobre seis plazas y un recorte web de 500 × 500 m.
   - [x] Conciliar las incidencias de la revisión con las tablas de origen. [Contraste de los 66 casos](Contraste-B01.md). La comprobación documental no cierra las incidencias de campo.
-  - [ ] Verificar los 26 cuerpos y los pasos bajo porches sin cerrar accesos por estimación.
+  - [ ] Verificar los 26 cuerpos y los pasos bajo porches sin cerrar accesos por estimación. [26 huellas cotejadas](Contraste-B01.md). Quedan por acreditar los huecos en planta baja.
   - [x] Contrastar las 39 ubicaciones comerciales con referencias fechadas. [Control documental de las 39](Contraste-B01.md). Solo coinciden 11 nombres y portales. La verificación de escaparates sigue abierta dentro de la entrega.
   - [ ] Comprobar la separación del muro de Mas de l’Artís junto a Hospital. [Separación cartográfica de 0,492 m al eje](Contraste-B01.md). Pendiente la anchura libre real.
   - [ ] Medir los umbrales de la Vila y contrastar cotas y accesos de las plazas.

@@ -65,5 +65,40 @@ def wall():
     (OUT / 'separacion-muro-b01.json').write_text(json.dumps(result, indent=2), encoding='utf8')
 
 
+def bodies():
+    cases = {r['Identificador'] for r in table('explora/Pendientes-B01.csv') if r['Tipo']=='Cuerpo'}
+    audit = {r['Cuerpo']: r for r in table('fachadas/Auditoria-cuerpos.csv') if r['Cuerpo'] in cases}
+    ids = {r['OSM'] for r in audit.values()}
+    data = ways(ROOT / 'app/proyecto/geodatos/centro.osm', ids)
+    extra = ids - data.keys()
+    for key in extra:
+        data.update(ways(OUT / f'cuerpo-{key}.osm', {key}))
+    assert set(data)==ids
+    features = json.loads((ROOT / 'atlas/datos/cuerpos.geojson').read_text('utf-8-sig'))['features']
+    output = []
+    for f in features:
+        key = f['properties']['id']
+        if key not in cases:
+            continue
+        r = audit[key]
+        osm = r['OSM']
+        date, coords, tags = data[osm]
+        assert coords[0]==coords[-1]
+        poly = to_local(sh.Polygon(coords)).buffer(0)
+        part = to_local(shape(f['geometry']))
+        percent = round(part.intersection(poly).area/part.area*100,1)
+        level = tags.get('building:levels','')
+        output.append([key,osm,date,osm in extra,percent,float(r['% cubierto OSM']),level,
+                       r['Niveles OSM'],tags.get('building:min_level',''),tags.get('min_height','')])
+    assert len(output)==len(cases)==len(audit)==26
+    with (OUT / 'contraste-huellas-b01.csv').open('w',encoding='utf-8-sig',newline='') as f:
+        writer=csv.writer(f,delimiter=';')
+        writer.writerow(['Cuerpo','OSM','Edición','Extracto adicional','Solape','Auditoría','Niveles','Niveles auditoría','Planta inicial','Altura bajo cuerpo'])
+        writer.writerows(sorted(output))
+    print(len(output),len(ids),len(extra),sum(r[3] for r in output),min(r[4] for r in output))
+    print('Diferencias o indicios de hueco', [r for r in output if r[4]!=r[5] or r[6]!=r[7] or any(r[8:])])
+
+
 if __name__ == '__main__':
     wall()
+    bodies()

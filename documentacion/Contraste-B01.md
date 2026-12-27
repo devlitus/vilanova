@@ -16,7 +16,11 @@ El [control reproducible](../trabajo/huellas_b01.py) lee la respuesta XML local 
 
 ## 26 cuerpos catastrales
 
-Los 26 figuran con cero plantas en el atlas. Suman **596,37 m²**. Al recalcular superficie, distancia al eje y mediana de altura con **474 muestras**, coinciden las 26 filas de la [auditoría](../fachadas/Auditoria-cuerpos.csv) a la precisión publicada. En 14 casos, `centro.osm` permite reproducir también el porcentaje de solape de la huella. Los otros 12 requieren el extracto más amplio.
+Los 26 figuran con cero plantas en el atlas. Suman **596,37 m²**. Al recalcular superficie, distancia al eje y mediana de altura con **474 muestras**, coinciden las 26 filas de la [auditoría](../fachadas/Auditoria-cuerpos.csv) a la precisión publicada. En 14 casos, `centro.osm` permite reproducir también el porcentaje de solape de la huella. Para los otros 12 se consultaron las once geometrías adicionales del servicio público de [OpenStreetMap](https://www.openstreetmap.org/copyright) el 27 de diciembre de 2026. Dos cuerpos comparten una misma geometría.
+
+El [contraste de huellas](../trabajo/huellas_b01.py) reprodujo los 26 porcentajes de solape de la auditoría con precisión de una décima y todos los valores registrados de plantas. El mínimo fue del 98,9 %. Las 24 geometrías OSM carecen de etiquetas `min_height` y `building:min_level`. El solape de cubiertas no permite decidir si la planta baja está abierta al peatón. No se modificaron las colisiones.
+
+El control obtiene los identificadores de `fachadas/Auditoria-cuerpos.csv` y usa `centro.osm` más los ficheros locales `explora/pruebas/cuerpo-ID.osm` para los identificadores ausentes. Se conserva la fecha de cada geometría en `contraste-huellas-b01.csv`. El XML por vía se consulta en `https://api.openstreetmap.org/api/0.6/way/ID/full`, sustituyendo ID por el número de la vía.
 
 | Casos | Evidencia necesaria antes de modificar el paso |
 | ---: | --- |
