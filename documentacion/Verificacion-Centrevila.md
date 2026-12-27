@@ -35,3 +35,15 @@ Las 30 rutas dirigidas entre las seis plazas superaron la prueba de transitabili
 El [control de intersecciones](../trabajo/inventario_red_b01.py) cruzó los 355 identificadores de la tabla local `explora/taller/calles-B01.csv` con los 13 polígonos del atlas en EPSG 25831. Los 355 aparecen en el resultado. Una vía puede pasar por varios lotes. De las 462 relaciones registradas, 331 corresponden a ejes, 69 a áreas peatonales y 62 a contactos del ancho modelado sin longitud de eje interior. El detalle local queda en `explora/pruebas/red-lotes-B01.csv`.
 
 Las etiquetas proceden de los extractos locales de [OpenStreetMap](https://www.openstreetmap.org/copyright) y se conservan sin inferir permisos. En 436 relaciones faltan tanto `foot` como `access`. Las otras 26 incluyen una etiqueta general de acceso. Queda por subdividir los recorridos en los cruces, contrastar las restricciones y comprobar la marcha. El recuento cubre la tabla del juego y por sí solo no acredita todas las vías reales.
+## Recursos de los lanzadores web · 27 de diciembre de 2026
+
+El [ensayo en Chrome](../app/proyecto/pruebas/lanzadores-b01.mjs) abrió cada HTML local a 1280 × 720, activó la guía, mantuvo W hasta reducir la distancia y guardó las capturas y los tiempos en `explora/pruebas/lanzadores`. Se midieron 40 intervalos consecutivos de animación tras descartar los dos primeros. Chrome 159.0.8154.113 en modo sin ventana, Ryzen 7 5800X.
+
+| Entrada | Carga hasta mostrar los controles | Ruta antes y después | Mediana de intervalo | Percentil 95 |
+| --- | ---: | ---: | ---: | ---: |
+| `app/Vilanova.html` | 1,316 s | 75 → 74 m | 10 ms | 10,1 ms |
+| `explora/Explorar.html` | 2,341 s | 599 → 598 m | 10 ms | 10,1 ms |
+
+El primer HTML carga internamente la rejilla, el centro, el personaje y el relieve, según el [compilador](../app/proyecto/herramientas/compilar.mjs). No solicitó archivos externos. El segundo cargó el estilo, el plano, el programa y los paquetes de negocios, base, P01, barrio, tipos de fachada, locales, cine, mobiliario y mar. En el menú B se contaron 14 opciones de viaje, el eje peatonal y los 13 lotes. La prueba controla los recursos de inicio y una marcha breve. No acredita todas las calles ni mide la fluidez sostenida del juego.
+
+Para contrastar estas dos versiones con los cuatro lanzadores de Windows, ver el [informe de escritorio](Escritorio-B01.md). La distribución ampliada comprobada corresponde a Explora. La escena de escritorio central solo se solapa con ocho lotes.
