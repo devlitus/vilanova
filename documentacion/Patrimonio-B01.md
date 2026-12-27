@@ -10,3 +10,13 @@ El [script de contraste](../trabajo/patrimonio_b01.py) conserva los sufijos y bu
 - No se asignó automáticamente finca de B01 a las fichas A-31, 42, 55, 58, 62, 64, 66, 67, 71, 76, 77, 90 y 91. No interpretar un fallo de coincidencia como ausencia de edificio.
 
 La revisión patrimonial queda abierta. Además de resolver los casos anteriores, se necesitan vistas fechadas para verificar a pie silueta, huecos, materiales y acceso de cada exterior.
+
+## A-68 · Identificación de la Casa de la Vila
+
+El [índice histórico, página 5](https://www.espaiinternet.org/unescogarraf/attachments/109_pla_especial_edificis_catalogats_r.pdf#page=5) y la [ficha de Pobles de Catalunya con fotografía de 2006](https://www.poblesdecatalunya.cat/element.php?e=777) sitúan la Casa de la Vila en el número 7. El [directorio del Ayuntamiento](https://www.vilanova.cat/directori/detall?id=9086) indica el 8. El atlas local tiene el 7 y carece del 8. Se conservan las dos numeraciones con su fuente para evitar atribuir la puerta de atención al punto catastral. Consulta del 27 de diciembre de 2026.
+
+El [contraste en planta](../trabajo/ayuntamiento_b01.py) identifica el cuerpo municipal de la escena con la finca del 7. De los 473,17 m² proyectados del cuerpo, 472,68 m² coinciden con esa finca, el 99,90 % del cuerpo y el 99,71 % de la huella catastral. Se compararon las proyecciones de los triángulos de origen con las 953 huellas de B01 en coordenadas locales. El cálculo usa EPSG 25831, la matriz inversa del atlas y una rejilla de 1 mm al unir los triángulos. La precisión de cálculo no indica exactitud topográfica.
+
+La pieza «Ajuntament · fachada y reloj» se trata aparte. Solo 0,30 m² de sus 70,57 m² proyectados coinciden con la finca. Los dos módulos genéricos miran hacia el lado opuesto a la plaza. La captura 40 del [primer ensayo](Accesos-B01.md#vistas-a-pie-de-calle) apuntaba hacia un módulo desde el otro lado del edificio. Esa oclusión no demuestra que falte la fachada principal.
+
+Desde la posición inicial de la Vila (−3, 9), en primera persona, se ven los arcos de la planta baja, el cuerpo central destacado, el balcón corrido y el reloj. El pórtico y la organización del volumen central concuerdan con la descripción histórica. Quedan por cotejar el detalle ornamental, la posición de las puertas y la continuidad bajo los arcos. No se modificaron las piezas ni las direcciones.
