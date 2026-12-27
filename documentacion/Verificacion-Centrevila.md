@@ -47,3 +47,7 @@ El [ensayo en Chrome](../app/proyecto/pruebas/lanzadores-b01.mjs) abrió cada HT
 El primer HTML carga internamente la rejilla, el centro, el personaje y el relieve, según el [compilador](../app/proyecto/herramientas/compilar.mjs). No solicitó archivos externos. El segundo cargó el estilo, el plano, el programa y los paquetes de negocios, base, P01, barrio, tipos de fachada, locales, cine, mobiliario y mar. En el menú B se contaron 14 opciones de viaje, el eje peatonal y los 13 lotes. La prueba controla los recursos de inicio y una marcha breve. No acredita todas las calles ni mide la fluidez sostenida del juego.
 
 Para contrastar estas dos versiones con los cuatro lanzadores de Windows, ver el [informe de escritorio](Escritorio-B01.md). La distribución ampliada comprobada corresponde a Explora. La escena de escritorio central solo se solapa con ocho lotes.
+
+## Regresión de los controles · 27 de diciembre de 2026
+
+La repetición de `pruebas/rutas.mjs` y `pruebas/navegador.mjs` en la aplicación central confirmó 30 rutas, controles laterales y diagonales, colisión frontal, mapa, marcha de 75 a 73 m restantes, cámaras, luz, viaje, historia, ayuda y vista táctil simulada. En Explora, `taller/test-b01.mjs` abrió la guía hacia Sant Josep, el mapa, Caputxins y los 13 puntos de llegada y volvió a abrir los paseos a 390 × 844. Las capturas son de llegadas por salto. La [simulación por eje](Marcha-B01.md) prueba la marcha por separado. En Blender se midió la [fluidez en las seis plazas](Fluidez-B01.md).

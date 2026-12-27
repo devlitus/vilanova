@@ -53,7 +53,7 @@ La cobertura se comprueba por identificadores además de por totales, para detec
   - [x] Identificar tramos y cruces por lote, diferenciando acceso peatonal y restringido. [702 tramos y 209 cruces](Red-B01.md). Las restricciones se clasifican según las fuentes disponibles.
   - [ ] Verificar ida y vuelta por tramo, accesos al patrimonio, rasantes y colisiones. [Simulación en los 702 tramos](Marcha-B01.md). Quedan por contrastar ocho conexiones, los accesos y la marcha desde los lanzadores.
   - [ ] Registrar cruces de límite, barreras e itinerarios alternativos.
-  - [ ] Comprobar fluidez, capturas y regresiones desde ambos lanzadores.
+  - [ ] Comprobar fluidez, capturas y regresiones desde ambos lanzadores. [Prueba de Blender](Fluidez-B01.md) y [regresiones web](Verificacion-Centrevila.md). Falta verificar el inicio interactivo desde el CMD y la cobertura completa.
   - [ ] Conciliar la cobertura por identificador con el acta, la guía y el seguimiento por lote.
 - [ ] **Verificación final del entregable.** Validar la versión entregada contra las cinco tareas comunes, revisar todas las subtareas y adjuntar el acta de cierre.
 
