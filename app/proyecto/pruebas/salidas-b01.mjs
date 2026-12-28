@@ -1,0 +1,61 @@
+/** Prueba del HTML local sin instrumentación ni sustitución del paquete. */
+import {chromium} from 'playwright-core'
+import {mkdirSync,writeFileSync,readFileSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+import os from 'node:os'
+const base=new URL('../../../explora/',import.meta.url)
+const path=n=>fileURLToPath(new URL(n,base))
+const read=n=>JSON.parse(readFileSync(path(n),'utf8').replace(/^\uFEFF/,''))
+const output='pruebas/lanzadores/lotes/'
+mkdirSync(path(output),{recursive:true})
+const plans=read('pruebas/guia-lotes-b01.json')
+const lots=read('datos/puntos.json').filter(p=>p.lot.startsWith('B01-')).sort((a,b)=>b.walk[1]-a.walk[1])
+assert.equal(lots.length,13)
+const results=[],errors=[]
+const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']})
+try{
+  const page=await browser.newPage({viewport:{width:1280,height:720}})
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('requestfailed',r=>errors.push(r.failure()?.errorText))
+  for(const [i,{lot,name}] of lots.entries()){
+    await page.goto(new URL('Explorar.html',base).href)
+    await page.locator('#hud').waitFor()
+    await page.keyboard.press('b')
+    const button=page.locator('[data-ruta="'+(i+1)+'"]')
+    const row=await button.locator('..').innerText()
+    assert(row.includes(lot.slice(4)) && row.includes(name),row)
+    await button.click()
+    const label=await page.locator('#guide').innerText()
+    const initial=parseInt(label)
+    const {xy}=plans.find(t=>t.id===lot)
+    const length=xy.slice(1).reduce((s,[x,y],j)=>s+Math.hypot(x-xy[j][0],y-xy[j][1]),0)
+    assert.equal(initial,Math.ceil(length),label)
+    assert(label.includes(name),label)
+    await page.keyboard.down('w')
+    const {times,changes}=await page.evaluate(async()=>{
+      const ticks=[],changes=[]
+      const guide=document.querySelector('#guide')
+      do{
+        const t=await new Promise(resolve=>requestAnimationFrame(resolve))
+        ticks.push(t)
+        const metres=parseInt(guide.innerText)
+        if(changes.at(-1)?.metres!==metres)changes.push({elapsed:t-ticks[0],metres})
+      }while(ticks.length<43 || ticks.at(-1)-ticks[0]<2000)
+      return {times:ticks.slice(3).map((t,j)=>t-ticks[j+2]),changes}
+    })
+    await page.keyboard.up('w')
+    const end=parseInt(await page.locator('#guide').innerText())
+    await page.screenshot({path:path(output+lot+'.jpg'),quality:88})
+    console.log(lot,initial,end,Math.max(...times).toFixed(1))
+    assert(Number.isFinite(end))
+    results.push({lot,initial,end,times,changes})
+  }
+  const timed=results.flatMap(r=>r.times).sort((a,b)=>a-b)
+  const stats={samples:timed.length,median:timed[Math.ceil(timed.length*.5)-1],p95:timed[Math.ceil(timed.length*.95)-1],max:timed.at(-1),slow:timed.filter(t=>t>50).length}
+  console.log(stats)
+  const sha256=createHash('sha256').update(readFileSync(path('juego.js'))).digest('hex')
+  writeFileSync(path(output+'mediciones.json'),JSON.stringify({results,stats,errors,sha256,chrome:browser.version(),cpu:os.cpus()[0].model},null,2))
+  assert.deepEqual(errors,[])
+}finally{await browser.close()}
