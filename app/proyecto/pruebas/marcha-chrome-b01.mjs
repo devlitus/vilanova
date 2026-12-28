@@ -5,6 +5,7 @@
  * --continuidad contrasta enlaces y rodeos generados por continuidad_b01.mjs.
  * --diana recorre el rodeo ampliado de diana_b01.py entre ambas bocas.
  * --circuitos comprueba cada componente sin reiniciar al cambiar de tramo.
+ * --bolardos verifica los dos laterales de Lleida y el cambio de lote.
  * Para reproducir las rutas del patrimonio añadir --patrimonio.
  */
 import {chromium} from 'playwright-core'
@@ -260,6 +261,33 @@ try {
    }
    samples['diana-bocas']=xy
    save('diana-bocas',{runs})
+ }
+ async function roundTrips(tipo,routes){
+   const runs=await page.evaluate(({tipo,routes})=>routes.map(({id,xy})=>{
+     const [x,y]=xy[0],player={x,y}
+     const a=window.runB01({id,tipo,xy},false,player)
+     const b=window.runB01({id,tipo,xy},true,player)
+     return {id,a,b,error:Math.hypot(x-player.x,y-player.y)}
+   }),{tipo,routes})
+   assert.equal(new Set(runs.map(r=>r.id)).size,routes.length)
+   for(const [i,r] of runs.entries()){
+     assert.equal(r.id,routes[i].id)
+     assert(r.error<1e-8)
+     for(const side of ['a','b']){
+       const t=r[side],ref=routes[i][side]
+       assert.equal(t.state,'Directo')
+       assert.equal(t.steps,ref.steps)
+       assert(Math.abs(t.metres-ref.metres)<1e-6 && Math.abs(t.jump-ref.jump)<1e-6)
+     }
+   }
+   console.log(tipo,runs.length,'idas y vueltas',runs.reduce((sum,r)=>sum+r.a.metres+r.b.metres,0))
+   save(tipo,{runs})
+ }
+ if(process.argv.includes('--bolardos')){
+   const paths=json('bolardos').ensayos.filter(r=>r.reproducirChrome)
+   assert.deepEqual(paths.map(r=>r.id).sort(),['N6093975978-derecha','N6093975978-izquierda','lleida-T1910-T1909'])
+   await roundTrips('bolardos',paths)
+   for(const r of paths)samples[r.id]=r.xy
  }
  const rendered=[]
  for(const [name,route] of Object.entries(samples))for(const reverse of [false,true]){

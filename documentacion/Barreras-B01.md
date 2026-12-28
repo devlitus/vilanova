@@ -12,7 +12,7 @@ De los 70 pasos internos, 65 tienen dos ramales admisibles con un extremo común
 |---|---|---|
 | T1911–T2011 | 98110933 | Acceso a destino en la Bomba. |
 | T2010–T2011 | 151053248 | Acceso a destino en Mossèn Cots. |
-| T1909–T1910 | 158019143 | El ramal de Lleida en T1909 termina en un bolardo. |
+| T1909–T1910 | 158019143 | [Cruce de Lleida y dos pasos laterales comprobados en Chrome](Bolardos-B01.md). Acceso estimado. |
 | T2011–T2111 | 802728495 | El ramal de Sant Antoni en T2011 queda bloqueado bajo el edificio. |
 | T2010–T2110 | 704378459 | El ramal de T2010 solo admite aproximación. Revisar el giro ensayado en [Cotxes y Santa Eulàlia](Encuentros-B01.md). |
 
