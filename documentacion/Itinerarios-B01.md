@@ -51,3 +51,27 @@ El archivo local `explora/pruebas/itinerarios-b01.json` guarda una fila por lleg
 Con `node app/proyecto/pruebas/marcha-chrome-b01.mjs --lotes`, el controlador compilado de Explora completó las once idas y regresos sin reiniciar la posición entre sentidos. Los pasos, las distancias y el mayor salto por recorrido coincidieron con Node. Se repitió además T2110 en primera persona con W, dirección automática y reloj de simulación controlado. Fueron 75,371 m y 422 fotogramas por sentido. La interfaz indicó Carrer de la Fruita al llegar y Plaça de la Vila al volver.
 
 Los resultados locales se guardan en `explora/pruebas/chrome-b01/itinerarios.json`. Las polilíneas se calcularon para esta prueba. La opción «Ruta a pie» de la aplicación calcula sus propios itinerarios.
+
+## Rutas propuestas por Explora
+
+El 28 de diciembre de 2026 se ejecutó el planificador de «Ruta a pie» desde la Vila hacia cada llegada. **Cinco propuestas salen del perímetro y siete presentan al menos un paso recortado por colisión** al seguir la línea en un sentido o en el otro. Ambos grupos se solapan. Las trece polilíneas se pudieron completar en la simulación, con correcciones de rumbo hacia el siguiente vértice. Solo T2011 y T2109 cumplieron a la vez los controles de perímetro, ausencia de recortes y llegada a la coordenada exacta. La prueba no verifica permisos.
+
+| Lote | Longitud de la línea fuera de B01 (m) | Pasos recortados de ida / vuelta | Distancia final al punto (m) |
+|---|---:|---:|---:|
+| T1810 | 84,864 | 0 / 0 | 0 |
+| T1909 | 125,123 | 0 / 0 | 0 |
+| T1910 | 0 | 0 / 0 | 0,175 |
+| T1911 | 0 | 1 / 2 | 0 |
+| T1912 | 0 | 0 / 1 | 0 |
+| T2008 | 100,355 | 0 / 3 | 0 |
+| T2009 | 0 | 0 / 3 | 0 |
+| T2010 | 0 | 0 / 1 | 0,170 |
+| T2011 | 0 | 0 / 0 | 0 |
+| T2012 | 45,747 | 2 / 2 | 0 |
+| T2109 | 0 | 0 / 0 | 0 |
+| T2110 | 0 | 0 / 0 | 0,233 |
+| T2111 | 35,855 | 0 / 1 | 0 |
+
+Ejecutar `node trabajo/guia_lotes_b01.mjs` y `node app/proyecto/pruebas/marcha-chrome-b01.mjs --guia`. El controlador compilado generó los mismos vértices que Node y coincidieron los pasos, recortes, distancias y máximos cambios de cota. Se invirtió la propuesta de ida desde la posición alcanzada. El juego puede recalcular al desviarse. Se ensayó la línea inicial, sin simular decisiones del usuario ni cambios de ruta.
+
+La longitud exterior se obtuvo con la diferencia geométrica de cada línea y el polígono del primer anillo B01 de `atlas.json`, transformado a coordenadas locales restando el origen y multiplicando por la matriz inversa. El campo `exterior` del registro local acumula en cambio los pasos terminados fuera. Los tres pequeños desfases de llegada corresponden al ajuste al nodo de la rejilla de 50 cm. La guía no exige pasar por ejes clasificados como peatonales. En T1912 la vuelta tiene un recorte y en T2012 la línea sale del barrio. Ninguna de las dos llegadas pendientes queda certificada por esta prueba.

@@ -7,6 +7,7 @@
  * --circuitos comprueba cada componente sin reiniciar al cambiar de tramo.
  * --bolardos verifica los dos laterales de Lleida y el cambio de lote.
  * --lotes reproduce las marchas de lotes_b01.mjs desde la Vila.
+ * --guia contrasta las propuestas del navegador con guia_lotes_b01.mjs.
  * Para reproducir las rutas del patrimonio añadir --patrimonio.
  */
 import {chromium} from 'playwright-core'
@@ -126,6 +127,34 @@ try {
    assert.equal(new Set(runs.map(r=>r.id+'|'+r.sense)).size,1326)
    save('circuitos',{summaries,excluded:data.excluded})
    console.log('Circuitos',summaries.length,summaries.map(r=>r.count),runs.length)
+ }
+ if(process.argv.includes('--guia')){
+   const expected=json('guia-lotes')
+   const points=JSON.parse(read('datos/puntos.json')).filter(p=>p.lot.startsWith('B01-'))
+   assert.equal(points.length,13)
+   const runs=await page.evaluate(points=>points.map(({lot:id,walk:[x,y]})=>{
+     const player={x:-3,y:9}
+     const path=window.probe.streets.route(player,{x,y})
+     if(!path)throw Error('Sin ruta '+id)
+     const xy=path.corners.map(p=>[p.x,p.y]),t={id,tipo:'Guía',xy}
+     const ida=window.runB01(t,false,player)
+     const gap=Math.hypot(player.x-x,player.y-y)
+     const vuelta=window.runB01(t,true,player)
+     return {id,xy,ida,gap,vuelta,error:Math.hypot(player.x+3,player.y-9)}
+   }),points)
+   for(const r of runs){
+     const ref=expected.find(t=>t.id===r.id)
+     assert.deepEqual(r.xy,ref.xy)
+     assert(Math.abs(r.gap-ref.gap)<1e-8 && r.error<1e-8)
+     for(const side of ['ida','vuelta']){
+       const t=r[side],v=ref[side]
+       assert.equal(t.hits,v.choques)
+       assert.equal(t.steps,v.pasos)
+       assert(Math.abs(t.metres-v.metros)<1e-6 && Math.abs(t.jump-v.salto)<1e-6)
+     }
+   }
+   console.log('Guía',runs.length,'con recortes',runs.filter(r=>r.ida.hits+r.vuelta.hits).length)
+   save('guia-lotes',{runs})
  }
  let diana
  if(process.argv.includes('--continuidad')){
