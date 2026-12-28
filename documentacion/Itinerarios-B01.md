@@ -1,6 +1,6 @@
 # Centrevila · Itinerarios entre la Vila y las llegadas de lote
 
-**28 de diciembre de 2026.** Desde P01 (X −3, Y 9), el controlador de Explora completó la ida y el regreso a **diez de las trece llegadas** con el criterio ordinario. La llegada del Carrer de la Bomba se completó con un enlace final ampliado. T1912 y T2012 siguen pendientes. Las pruebas conservan las coordenadas exactas de las llegadas de Explora.
+**28 de diciembre de 2026.** Desde P01 (X −3, Y 9), el controlador de Explora completó la ida y el regreso a **diez de las trece llegadas** con el criterio ordinario. La llegada del Carrer de la Bomba se completó con un enlace final ampliado. T1912 y T2012 se resolvieron en el [ensayo por pavimento](Norte-B01.md). Las pruebas conservan las coordenadas exactas de las llegadas de Explora.
 
 ## Resultados en Node
 
@@ -74,7 +74,7 @@ El 28 de diciembre de 2026 se ejecutó el planificador de «Ruta a pie» desde l
 
 Ejecutar `node trabajo/guia_lotes_b01.mjs` y `node app/proyecto/pruebas/marcha-chrome-b01.mjs --guia`. El controlador compilado generó los mismos vértices que Node y coincidieron los pasos, recortes, distancias y máximos cambios de cota. Se invirtió la propuesta de ida desde la posición alcanzada. El juego puede recalcular al desviarse. Se ensayó la línea inicial, sin simular decisiones del usuario ni cambios de ruta.
 
-La longitud exterior se obtuvo con la diferencia geométrica de cada línea y el polígono del primer anillo B01 de `atlas.json`, transformado a coordenadas locales restando el origen y multiplicando por la matriz inversa. El campo `exterior` del registro local acumula en cambio los pasos terminados fuera. Los tres pequeños desfases de llegada corresponden al ajuste al nodo de la rejilla de 50 cm. La guía no exige pasar por ejes clasificados como peatonales. En T1912 la vuelta tiene un recorte y en T2012 la línea sale del barrio. Ninguna de las dos llegadas pendientes queda certificada por esta prueba.
+La longitud exterior se obtuvo con la diferencia geométrica de cada línea y el polígono del primer anillo B01 de `atlas.json`, transformado a coordenadas locales restando el origen y multiplicando por la matriz inversa. El campo `exterior` del registro local acumula en cambio los pasos terminados fuera. Los tres pequeños desfases de llegada corresponden al ajuste al nodo de la rejilla de 50 cm. La guía no exige pasar por ejes clasificados como peatonales. En T1912 la vuelta tiene un recorte y en T2012 la línea sale del barrio. El [control por pavimento](Norte-B01.md) verifica ambas llegadas por otros itinerarios.
 
 ## Salidas desde el lanzador web
 
