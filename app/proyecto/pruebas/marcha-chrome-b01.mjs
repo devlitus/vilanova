@@ -6,6 +6,7 @@
  * --diana recorre el rodeo ampliado de diana_b01.py entre ambas bocas.
  * --circuitos comprueba cada componente sin reiniciar al cambiar de tramo.
  * --bolardos verifica los dos laterales de Lleida y el cambio de lote.
+ * --lotes reproduce las marchas de lotes_b01.mjs desde la Vila.
  * Para reproducir las rutas del patrimonio añadir --patrimonio.
  */
 import {chromium} from 'playwright-core'
@@ -288,6 +289,23 @@ try {
    assert.deepEqual(paths.map(r=>r.id).sort(),['N6093975978-derecha','N6093975978-izquierda','lleida-T1910-T1909'])
    await roundTrips('bolardos',paths)
    for(const r of paths)samples[r.id]=r.xy
+ }
+ if(process.argv.includes('--lotes')){
+   const lots=json('itinerarios')
+   const points=JSON.parse(read('datos/puntos.json')).filter(p=>p.lot.startsWith('B01-'))
+   assert.equal(points.length,13)
+   assert.deepEqual(lots.map(r=>r.id).sort(),points.map(p=>p.lot).sort())
+   const routes=lots.filter(t=>t.xy)
+   assert.deepEqual(lots.filter(t=>!t.xy).map(t=>t.id).sort(),['B01-T1912','B01-T2012'])
+   const metrics=r=>({steps:r.pasos,metres:r.metros,jump:r.salto})
+   for(const r of routes){
+     assert.deepEqual(r.xy[0],[-3,9])
+     assert.deepEqual(r.destino,points.find(p=>p.lot===r.id).walk.slice(0,2))
+     assert.deepEqual(r.xy.at(-1),r.destino)
+     assert.equal(r.ida.choques+r.vuelta.choques,0)
+   }
+   await roundTrips('itinerarios',routes.map(r=>({id:r.id,xy:r.xy,a:metrics(r.ida),b:metrics(r.vuelta)})))
+   samples.T2110=routes.find(t=>t.id==='B01-T2110').xy
  }
  const rendered=[]
  for(const [name,route] of Object.entries(samples))for(const reverse of [false,true]){

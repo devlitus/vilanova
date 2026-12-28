@@ -1,0 +1,53 @@
+# Centrevila · Itinerarios entre la Vila y las llegadas de lote
+
+**28 de diciembre de 2026.** Desde P01 (X −3, Y 9), el controlador de Explora completó la ida y el regreso a **diez de las trece llegadas** con el criterio ordinario. La llegada del Carrer de la Bomba se completó con un enlace final ampliado. T1912 y T2012 siguen pendientes. Las pruebas conservan las coordenadas exactas de las llegadas de Explora.
+
+## Resultados en Node
+
+| Lote | Llegada de Explora | Ida, m | Enlace final, m | Tramos estimados | Resultado |
+| --- | --- | ---: | ---: | ---: | --- |
+| T1810 | Plaça de Catalunya | 630,41 | 0,24 | 13 | Ida y vuelta |
+| T1909 | Rambla de Salvador Samà | 506,01 | 0,25 | 9 | Ida y vuelta |
+| T1910 | Carrer del Teatre | 498,46 | 0,005 | 6 | Ida y vuelta |
+| T1911 | Carrer de la Bomba | 458,64 | 19,31 | 23 | Enlace ampliado |
+| T1912 | Carrer de Sant Josep | — | — | — | Sin enlace probado |
+| T2008 | Carrer de Josep Llanza | 418,76 | 3,05 | 2 | Ida y vuelta |
+| T2009 | Rambla Principal | 213,08 | 1,42 | 2 | Ida y vuelta |
+| T2010 | Carrer de la Mercè | 173,25 | 0,003 | 4 | Ida y vuelta |
+| T2011 | Plaça de Pau Casals | 358,19 | 1,48 | 1 | Ida y vuelta |
+| T2012 | Camí del Mas de l’Artís | — | — | — | Sin enlace probado |
+| T2109 | Plaça de Soler i Gustems | 233,58 | 5,45 | 2 | Ida y vuelta |
+| T2110 | Carrer de la Fruita | 75,37 | <0,001 | 0 | Ida y vuelta |
+| T2111 | Carrer de Sant Pau | 303,87 | 0,07 | 12 | Ida y vuelta |
+
+Los 22 trayectos sumaron **7.739,24 m y 155.054 pasos** sin choques. La posición llegó a cada destino y volvió a P01 sin recolocaciones entre ambos sentidos. Todos los componentes del movimiento pasaron el control de perímetro de B01. El mayor cambio de cota fue de **2,67 mm por paso**. Se acumularon 279,89 m con el paso terminado fuera de la capa viaria de Explora.
+
+Los itinerarios usan total o parcialmente 141 tramos distintos. El inventario clasifica 58 como de acceso estimado. Diez de los once itinerarios atraviesan al menos uno. En T2008 y T2009 se utiliza el mismo desvío de la [prueba de marcha por tramo](Marcha-B01.md). Quedan pendientes el contraste en calle de los ejes estimados, de los enlaces dentro de la Vila y de los enlaces finales.
+
+## Llegada ampliada y puntos pendientes
+
+| Lote | Eje de la red ensayada desde P01 más próximo | Eje no restringido del inventario más próximo | Eje restringido más próximo |
+| --- | --- | --- | --- |
+| T1911 | 19,31 m · Plaça de Sant Antoni · 846504900-01 | 5,12 m · Carrer dels Corralets · 846504901-01 | 1,94 m · Carrer de la Bomba · 98110933-04 |
+| T1912 | 100,26 m · 846504895-01, en T2011 | 15,89 m · Carrer de l’Hospital · 151043673-01, en T1912 | 72,88 m · 1132011953-01, en T2012 |
+| T2012 | 69,19 m · 127740352-01, en T2011 | 1,06 m · Camí del Mas de l’Artís · 608124699-01 | 6,80 m · 1132011953-01 |
+
+Las distancias de la tabla son rectas desde cada llegada hasta el eje. En T1911, el recorrido sale del eje de acceso estimado de la Plaça de Sant Antoni y camina 19,31 m hasta la llegada exacta del Carrer de la Bomba. El enlace se puede caminar en el modelo, pero el eje de la Bomba está etiquetado `access=destination`. Hay que comprobar el paso por la superficie utilizada y su conexión con la llegada antes de darla por resuelta.
+
+En T1912, el tramo del Carrer de l’Hospital queda cerca de la llegada rotulada «Carrer de Sant Josep». En el inventario ese tramo tiene continuidad hasta el Camí del Mas de l’Artís, junto a la llegada de T2012. Los dos puntos de llegada son libres en la rejilla y la búsqueda no encuentra una conexión desde la Vila con los criterios del ensayo.
+
+## Reproducción local
+
+En la raíz del proyecto, ejecutar `node trabajo/lotes_b01.mjs` con los datos locales de Explora, el atlas y las pruebas de [red](Red-B01.md) y [marcha](Marcha-B01.md). Se reutiliza el controlador de [accesos](../trabajo/accesos_b01.mjs).
+
+1. Se conectan por extremos compartidos los ejes directos y los desvíos con los mismos extremos, excluidos los ejes restringidos, las aproximaciones y los extremos con barreras inventariadas. Cada arista se recorre en ambos sentidos dentro del perímetro de B01. P01 se enlaza a los ejes de la Vila con rectas libres de hasta 15 m.
+2. Desde cada llegada se prueban rectas hacia las proyecciones sobre los ejes conectados y hacia muestras del eje separadas como máximo 50 cm. El radio ordinario es de 15 m. Para T1911 se ensayó además un radio de 20 m. Se elige primero el enlace libre más corto de los ensayados y, en caso de empate, el itinerario más corto.
+3. El controlador camina con pasos máximos de 5 cm. Al acabar la ida, invierte los vértices desde la posición alcanzada. Para cada componente horizontal del paso exige una celda libre dentro del perímetro. Se comprueban los choques, el regreso a P01, las distancias y las cotas finitas.
+
+El archivo local `explora/pruebas/itinerarios-b01.json` guarda una fila por llegada. Para las rutas probadas, `xy` conserva la polilínea de ida, `ida` y `vuelta` guardan las métricas por sentido y `estimados` identifica los ejes de acceso pendiente. En las dos llegadas pendientes, `xy`, `ida` y `vuelta` quedan en `null`.
+
+## Comprobación en Chrome
+
+Con `node app/proyecto/pruebas/marcha-chrome-b01.mjs --lotes`, el controlador compilado de Explora completó las once idas y regresos sin reiniciar la posición entre sentidos. Los pasos, las distancias y el mayor salto por recorrido coincidieron con Node. Se repitió además T2110 en primera persona con W, dirección automática y reloj de simulación controlado. Fueron 75,371 m y 422 fotogramas por sentido. La interfaz indicó Carrer de la Fruita al llegar y Plaça de la Vila al volver.
+
+Los resultados locales se guardan en `explora/pruebas/chrome-b01/itinerarios.json`. Las polilíneas se calcularon para esta prueba. La opción «Ruta a pie» de la aplicación calcula sus propios itinerarios.

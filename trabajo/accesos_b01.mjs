@@ -1,14 +1,15 @@
 // Desde la raíz, tras patrimonio_b01.py, tramos_b01.py y marcha_tramos_b01.mjs.
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
+import {pathToFileURL} from 'node:url'
 import {gunzipSync} from 'node:zlib'
 import {walk} from '../app/proyecto/src/ciudad.js'
 import {Streets} from '../explora/src/rutas.js'
 
-const file = name => new URL('../'+name,import.meta.url)
+export const file = name => new URL('../'+name,import.meta.url)
 const read = name => readFileSync(file(name),'utf8').replace(/^\uFEFF/,'')
 const tests = 'explora/pruebas/'
-const json = name => JSON.parse(read(name))
+export const json = name => JSON.parse(read(name))
 function csv(name) {
   const [head,...lines]=read(name).trimEnd().split(/\r?\n/)
   const keys=head.split(';')
@@ -19,18 +20,15 @@ function csv(name) {
   })
 }
 const table = name => csv(tests+name+'-b01.csv')
-const entries=table('patrimonio')
-const fronts=csv('fachadas/Frentes.csv')
-const buildings=new Map(csv('atlas/datos/edificios.csv').filter(r=>r.zona==='B01').map(r=>[r.ref,'B01-'+r.tesela]))
 const names=new Map(table('detalle-tramos').map(r=>[r.ID,r.Nombre]))
 const profiles=new Map(table('perfiles-tramos').map(r=>[r.Tramo,r]))
 const detours=new Map(json(tests+'alternativas-b01.json').map(t=>[t.id,t.xy]))
 const barriers=new Set(table('nodos').filter(n=>n.Barrera).map(n=>String([+n.X,+n.Y])))
-const origen=json('explora/datos/lugares.json').find(p=>p.id==='P01').walk.slice(0,2)
+export const origen=json('explora/datos/lugares.json').find(p=>p.id==='P01').walk.slice(0,2)
 const atlas=json('atlas/datos/atlas.json')
 const ring=atlas.zones.B01.rings[0].map(([x,y])=>[0,1].map(i=>
   (x-atlas.origin[0])*atlas.inv[0][i]+(y-atlas.origin[1])*atlas.inv[1][i]))
-function inside(x,y) {
+export function inside(x,y) {
   let flag=false
   for(let i=0,j=ring.length-1;i<ring.length;j=i++) {
     const [u,v]=ring[i],[p,q]=ring[j]
@@ -49,7 +47,7 @@ const roads={
   'CL AIGUA':"Carrer de l'Aigua",'CL PADUA':'Carrer de Pàdua','CL ESCOLAPIS':'Carrer dels Escolapis'
 }
 
-let streets
+export let streets
 globalThis.window={pack(id,meta,s){
   assert.equal(id,'base')
   const bin=gunzipSync(Buffer.from(s,'base64'))
@@ -63,19 +61,21 @@ globalThis.window={pack(id,meta,s){
 await import('../explora/datos/negocios.js')
 await import('../explora/datos/base.js')
 
-const dist=([x,y],[u,v])=>Math.hypot(x-u,y-v)
-function project([x,y],[a,b],[c,d]) {
+export const dist=([x,y],[u,v])=>Math.hypot(x-u,y-v)
+export function project([x,y],[a,b],[c,d]) {
   const u=c-a,v=d-b
   const f=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/(u*u+v*v||1)))
   return [a+f*u,b+f*v]
 }
-function run(p,path) {
+const withinB01={free:(x,y)=>inside(x,y) && streets.free(x,y)}
+export function run(p,path,limitToB01=false) {
+  const grid=limitToB01?withinB01:streets
   let pasos=0,choques=0,metros=0,salto=0,fuera=0,exterior=0,z=streets.height(p.x,p.y)
-  assert(dist([p.x,p.y],path[0])<1e-8 && streets.free(p.x,p.y) && Number.isFinite(z))
+  assert(dist([p.x,p.y],path[0])<1e-8 && grid.free(p.x,p.y) && Number.isFinite(z))
   for(const [x,y] of path.slice(1)) {
     while(Math.hypot(x-p.x,y-p.y)>1e-8) {
       const step=Math.min(.05,Math.hypot(x-p.x,y-p.y))
-      const moved=walk(streets,p,Math.atan2(x-p.x,p.y-y),1,0,step)
+      const moved=walk(grid,p,Math.atan2(x-p.x,p.y-y),1,0,step)
       pasos++
       metros+=moved
       if(!inside(p.x,p.y))exterior+=moved
@@ -83,7 +83,7 @@ function run(p,path) {
       if(moved<step-1e-10) choques++
       if(moved<1e-10) return null
       const next=streets.height(p.x,p.y)
-      assert(streets.free(p.x,p.y) && Number.isFinite(next))
+      assert(grid.free(p.x,p.y) && Number.isFinite(next))
       salto=Math.max(salto,Math.abs(z-next))
       z=next
     }
@@ -93,6 +93,7 @@ function run(p,path) {
 
 // Conectar solo extremos originales del grafo. Conservar dentro de cada
 // arista los vértices ensayados, incluidos los desvíos del controlador.
+export function network({requireRoundTrip=false,limitToB01=false}={}) {
 const graph=new Map(),edges=[]
 function add(id,xy) {
   const key=String(xy[0])
@@ -109,7 +110,9 @@ for(const t of json(tests+'tramos-b01.json')) {
     assert.deepEqual(xy.at(-1),t.xy.at(-1))
   }
   if(barriers.has(String(xy[0]))||barriers.has(String(xy.at(-1))))continue
-  edges.push({id:t.id,xy,name:names.get(t.id)})
+  if(requireRoundTrip && result==='Aproximación')continue
+  if(limitToB01 && !lineIsClear(xy,true))continue
+  edges.push({id:t.id,xy,name:names.get(t.id),access:t.acceso,detour:detours.has(t.id)})
   add(t.id,xy)
   add(t.id,xy.toReversed())
 }
@@ -119,7 +122,7 @@ for(const e of edges.filter(e=>e.name===roads['PZ VILA'])) {
     const q=project(origen,e.xy[i-1],e.xy[i])
     if(dist(origen,q)>15)continue
     const line=[origen,q]
-    if([line,line.toReversed()].every(l=>run({x:l[0][0],y:l[0][1]},l)?.choques===0)){
+    if(lineIsClear(line,limitToB01)){
       add(e.id,[...line,...e.xy.slice(0,i).reverse()])
       add(e.id,[...line,...e.xy.slice(i)])
     }
@@ -138,6 +141,23 @@ while(pending.size) {
     pending.add(end)
   }
 }
+return {edges,paths}
+}
+
+export function lineIsClear(line,limitToB01=false) {
+  return [line,line.toReversed()].every(path=>{
+    const [x,y]=path[0]
+    return streets.free(x,y) && (!limitToB01 || inside(x,y)) &&
+      run({x,y},path,limitToB01)?.choques===0
+  })
+}
+
+function patrimonio(){
+const entries=table('patrimonio')
+const fronts=csv('fachadas/Frentes.csv')
+const buildings=new Map(csv('atlas/datos/edificios.csv').filter(r=>r.zona==='B01').map(r=>[r.ref,'B01-'+r.tesela]))
+const {edges,paths}=network()
+
 function approach(row) {
   const address=[+row.X,+row.Y],options=[]
   const ff=fronts.filter(f=>f.ref===row.Ref)
@@ -228,3 +248,6 @@ console.log({consultas:entries.length,fincas:list.length,frentes:list.filter(clo
   trayectos:results.length,pasos:sum('pasos'),metros:sum('metros'),choques:sum('choques'),
   salto:Math.max(...results.map(r=>r.salto)),fuera:sum('fuera'),exterior:sum('exterior')})
 for(const r of list)if(r.prueba.ida.exterior+r.prueba.vuelta.exterior)console.log(r.fichas,r.prueba)
+}
+
+if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url)patrimonio()
