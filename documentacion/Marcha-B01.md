@@ -48,3 +48,22 @@ Los archivos de evidencia se guardan en `explora/pruebas/`.
 - `marcha-tramos-b01.csv` recoge 1.404 pruebas de eje. Hubo 1.348 recorridos directos, 30 con deslizamiento, 16 bloqueados y 10 con origen ocupado. De 511.999 pasos, 2.117 tuvieron colisión. Se caminaron 25.467,51 m, incluidos los intentos parciales. El mayor cambio de cota fue de 9,43 mm en T2012, 151043673-01, cerca de X −197,95 e Y 537,01. Hay otras 50 pruebas de alternativas, todas completadas sin colisiones.
 - `perfiles-tramos-b01.csv` resume los dos sentidos y el perfil geométrico completo por eje, incluso tras un bloqueo. De 261.864 muestras separadas como máximo 5 cm, 4.599 estaban ocupadas. Todas las cotas interpoladas fueron finitas. Las cotas son relativas al modelo. Falta comprobar el suelo visible y las alturas reales.
 - `alternativas-b01.json` conserva los vértices ensayados. La búsqueda usa una rejilla ortogonal de 25 cm con nodos en B01 hasta 4 m del eje y, si falla, hasta 6 m. Un desvío conserva ambos extremos. Una aproximación desplaza un extremo ocupado como máximo 2 m y como máximo la cuarta parte de la distancia recta entre extremos. Se valida cada alternativa con el mismo controlador en ambos sentidos. Una búsqueda fallida deja el caso abierto.
+
+## Circuitos continuos en Chrome
+
+**28 de diciembre de 2026.** Explora completó 1.326 recorridos dirigidos sobre 663 tramos, repartidos en 15 circuitos independientes. El mayor une **625 tramos en 12 lotes**. El lote T1912 solo aparece en el tercer circuito. Queda por comprobar cómo llegar desde la red principal a las otras 14 agrupaciones. Que dos grupos no compartan un extremo de eje admisible no implica que haya una pared entre ellos.
+
+| Circuito | Tramos | De acceso estimado | Marcha total (m) | Localización |
+|---|---:|---:|---:|---|
+| 1 | 625 | 281 | 23.684,53 | Todos los lotes salvo T1912 |
+| 2 | 11 | 0 | 161,15 | T2010 y T2011, sin nombre de vía |
+| 3 | 6 | 5 | 483,78 | Hospital, Ametller y Mas de l’Artís |
+| 4 y 5 | 8 | 0 | 457,92 | Vapor y Recreo |
+| 6 a 8 | 6 | 6 | 66,13 | Lleida, Josep Llanza y Soler i Carbonell |
+| 9 a 15 | 7 | 4 | 172,13 | Josep Anton Marquès, Corralets, Mas de l’Artís, Santa Eulàlia y Sant Antoni |
+
+Se excluyeron los 34 tramos restringidos y los cinco sin conexión completa de Cotxes y Sant Antoni. Se admitieron 644 ejes directos y 19 desvíos con los mismos extremos. La suma incluye 296 tramos de acceso estimado. Los bolardos se tratan como finales de ramal sin enlazar ambos lados. El [giro de Cotxes](Encuentros-B01.md) y otros enlaces especiales se verifican aparte.
+
+El [generador](../app/proyecto/pruebas/circuitos-b01.mjs) agrupa extremos coincidentes y recorre cada tramo una vez por sentido, regresando por el mismo camino al terminar cada rama. En Chrome se conserva la posición del controlador entre tramos. Solo se inicializa al comienzo de cada circuito. Se comprueba cada empalme y el retorno al inicio con tolerancia de 0,00000001 m. Los quince circuitos cerraron sin colisiones ni deslizamientos. Se acumularon 25.025,63 m con un cambio máximo de cota de 9,43 mm por paso de hasta 5 cm.
+
+Para repetir la prueba con las tablas locales, ejecutar `node app/proyecto/pruebas/marcha-chrome-b01.mjs --circuitos`. El registro queda en `explora/pruebas/chrome-b01/circuitos.json`. Es una simulación del controlador compilado. No se renderizaron los quince circuitos completos ni se comprobaron sobre el terreno los permisos de paso.

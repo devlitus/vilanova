@@ -4,6 +4,7 @@
  * --oblicuas usa las seis perspectivas de vistas_b01.mjs --oblicuas.
  * --continuidad contrasta enlaces y rodeos generados por continuidad_b01.mjs.
  * --diana recorre el rodeo ampliado de diana_b01.py entre ambas bocas.
+ * --circuitos comprueba cada componente sin reiniciar al cambiar de tramo.
  * Para reproducir las rutas del patrimonio añadir --patrimonio.
  */
 import {chromium} from 'playwright-core'
@@ -49,9 +50,10 @@ try {
  const cases=[...tramos.map(r=>({...r,tipo:'Eje'})),...alts]
  const tests=await page.evaluate(routes=>{
    const {walk,streets}=window.probe
-   function test({id,tipo,xy},reverse){
+   function test({id,tipo,xy},reverse,player){
      const line=reverse?xy.toReversed():xy
-     const p={x:line[0][0],y:line[0][1]}
+     const p=player??{x:line[0][0],y:line[0][1]}
+     if(Math.hypot(p.x-line[0][0],p.y-line[0][1])>1e-8)throw Error('Discontinuidad '+id)
      let steps=0,hits=0,metres=0,jump=0
      const finish=state=>({id,tipo,sense:reverse?'Vuelta':'Ida',state,steps,hits,metres,jump})
      if(!streets.free(p.x,p.y))return finish('Origen ocupado')
@@ -90,6 +92,39 @@ try {
  save('comparacion',{tests,changes})
  console.log('Pruebas',tests.length,'diferencias',changes.length,changes.slice(0,2))
  assert.equal(changes.length,0)
+ if(process.argv.includes('--circuitos')){
+   const {circuits}=await import('./circuitos-b01.mjs')
+   function table(name){
+     const [header,...lines]=read('pruebas/'+name+'-b01.csv').trimEnd().split(/\r?\n/)
+     const cols=header.split(';')
+     return lines.map(l=>Object.fromEntries(l.split(';').map((v,i)=>[cols[i],v])))
+   }
+   const data=circuits(tramos,alts,table('perfiles-tramos'),table('nodos'))
+   const summaries=await page.evaluate(({groups,edges})=>{
+     const lookup=new Map(edges.map(t=>[t.id,t]))
+     return groups.map(({steps,lots,estimated})=>{
+       const p={},runs=[]
+       let start
+       for(const {id,reverse} of steps){
+         const t=lookup.get(id)
+         if(!start){
+           start=t.xy.at(reverse?-1:0)
+           ;[p.x,p.y]=start
+         }
+         const result=window.runB01(t,reverse,p)
+         if(result.state!=='Directo')throw Error(id+' '+result.state)
+         runs.push(result)
+       }
+       return {lots,estimated,start,count:runs.length/2,metres:runs.reduce((a,r)=>a+r.metres,0),
+         jump:Math.max(...runs.map(r=>r.jump)),error:Math.hypot(p.x-start[0],p.y-start[1]),runs}
+     })
+   },data)
+   const runs=summaries.flatMap(r=>r.runs)
+   assert(summaries.every(r=>r.error<1e-8))
+   assert.equal(new Set(runs.map(r=>r.id+'|'+r.sense)).size,1326)
+   save('circuitos',{summaries,excluded:data.excluded})
+   console.log('Circuitos',summaries.length,summaries.map(r=>r.count),runs.length)
+ }
  let diana
  if(process.argv.includes('--continuidad')){
    const routes=json('continuidad')
