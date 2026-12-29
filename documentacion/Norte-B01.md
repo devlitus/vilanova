@@ -30,3 +30,29 @@ El archivo local `explora/pruebas/norte-b01.json` conserva la trayectoria de ida
 Al ejecutar `node app/proyecto/pruebas/marcha-chrome-b01.mjs --lotes`, se combinaron las once trayectorias del [ensayo por ejes](Itinerarios-B01.md) con las dos de este control. El controlador de Explora compilado completó las trece idas y regresos sin colisiones ni recolocaciones entre ambos sentidos. Fueron 10.942,24 m y 219.114 pasos. Las trece polilíneas completas están cubiertas por el polígono local de B01. Se comprobó con la operación geométrica `covers` sobre el anillo del atlas. Siete itinerarios tocan o cruzan algún eje restringido en planta, lo cual exige revisar los encuentros antes de atribuirles permiso de paso.
 
 La simulación usa recorridos de prueba. No certifica el estado de todos los tramos del barrio, los accesos reales ni las propuestas automáticas del botón «Ruta a pie».
+
+## Trece alternativas sin cruces de ejes restringidos
+
+El 29 de diciembre de 2026 se contrastaron los destinos de la [guía instalada](Guia-interior-B01.md) desde la Vila con los 34 ejes restringidos de B01. Seis rutas de la guía intersectan en planta al menos un eje. T1810 y T1910 cruzan Miguel de Cervantes, T1911 cruza Mossèn Cots, T2012 cruza el Camí del Mas de l’Artís y T2008 y T2009 cruzan el eje de Diana. T2008 también cruza Manuel Marquès. Son siete intersecciones puntuales. Cruzar una línea cartográfica no demuestra que se haya entrado en una propiedad ni que esté permitido el paso.
+
+Se probó una alternativa para cada destino. La búsqueda favorece la máscara de vías y comprueba los cortes del límite entre celdas, incluso cuando los extremos y el punto medio están dentro. Conserva los destinos exactos mediante enlaces ortogonales finales. El control de los trece lotes exige 1,90 m de separación de los ejes restringidos porque el propio destino T1911 queda a 1,942 m de uno de ellos. El ensayo anterior de los dos lotes del norte conserva su criterio de 2 m.
+
+| Destino | Ida (m) | Ida fuera de máscara (m) | Distancia mínima al eje restringido más cercano (m) |
+| --- | ---: | ---: | ---: |
+| T1810 | 771,00 | 0,60 | 1,903 |
+| T1909 | 440,00 | 0,60 | 61,580 |
+| T1910 | 608,94 | 0,60 | 1,939 |
+| T1911 | 573,50 | 10,10 | 1,904 |
+| T1912 | 777,50 | 0,60 | 63,970 |
+| T2008 | 515,50 | 96,25 | 1,903 |
+| T2009 | 257,50 | 0,60 | 1,903 |
+| T2010 | 209,34 | 0,60 | 1,970 |
+| T2011 | 446,50 | 0,60 | 68,202 |
+| T2012 | 824,00 | 0,60 | 4,909 |
+| T2109 | 260,00 | 0,60 | 59,387 |
+| T2110 | 93,81 | 0,60 | 73,023 |
+| T2111 | 343,50 | 0,60 | 71,336 |
+
+En Chrome las 13 idas y vueltas sumaron 12.242,18 m y 244.848 pasos sin colisiones. El mayor salto de cota fue 9,49 mm por paso. Se comprobó la cobertura de cada línea por el perímetro y el retorno continuo al origen. Quedan por revisar los huecos de T1911 y T2008. Este último llega a Y −291,50 m, más allá del límite sur de la máscara central en Y −250 m. Las alternativas no sustituyen al botón «Ruta a pie» ni acreditan permisos.
+
+Para reproducir el control con los datos locales, ejecutar `node trabajo/norte_b01.mjs --todos`, `node app/proyecto/pruebas/marcha-chrome-b01.mjs --interior --pavimento --lotes` y `python trabajo/alternativas_guia_b01.py`. El último comando verifica los hashes del juego, los destinos, las distancias y las intersecciones sobre las líneas completas.

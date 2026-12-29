@@ -10,6 +10,7 @@
  * --santa compara el desvío de Santa Eulàlia con un inicio 1 cm hacia el interior.
  * --rodeo prueba la alternativa de rodeo_sant_antoni_b01.mjs al Pont del Nin.
  * --portales verifica las cinco aproximaciones de aproximaciones_portales_b01.mjs.
+ * --pavimento comprueba los 13 recorridos de norte_b01.mjs --todos.
  * --lotes reproduce las once rutas de ejes y los dos trazados de norte_b01.mjs.
  * --guia compara el planificador general anterior con guia_lotes_b01.mjs.
  * --interior pulsa los 13 botones y comprueba la guía integrada. --candidata usa el paquete previo a instalar.
@@ -331,6 +332,17 @@ try {
    assert.deepEqual(paths.map(t=>t.ficha).sort(),['A-36','A-37','A-59','A-72','A-75'])
    const metrics=r=>({steps:r.pasos,metres:r.metros,jump:r.salto})
    await roundTrips('portales',paths.map(({ficha:id,xy,a,b})=>({id,xy,a:metrics(a),b:metrics(b)})))
+ }
+ if(process.argv.includes('--pavimento')){
+   const paths=json('pavimento')
+   const goals=JSON.parse(read('datos/puntos.json')).filter(p=>p.lot.startsWith('B01-T'))
+   assert.deepEqual(paths.map(t=>t.id).sort(),goals.map(t=>t.lot).sort())
+   assert.equal(paths.length,13)
+   const metrics=r=>({steps:r.pasos,metres:r.metros,jump:r.salto})
+   await roundTrips('pavimento',paths.map(({id,xy,ida,vuelta})=>{
+     assert.deepEqual(xy.at(-1),goals.find(t=>t.lot===id).walk.slice(0,2))
+     return {id,xy,a:metrics(ida),b:metrics(vuelta)}
+   }))
  }
  if(process.argv.includes('--rodeo')){
    const {id,xy,ida,vuelta}=json('rodeo-sant-antoni')

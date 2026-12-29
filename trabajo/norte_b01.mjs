@@ -3,10 +3,12 @@ import {writeFileSync} from 'node:fs'
 import {walk} from '../app/proyecto/src/ciudad.js'
 import {dist, file, inside, json, origen, project, run, streets} from './accesos_b01.mjs'
 
-const targets=json('explora/datos/puntos.json').filter(p=>['B01-T1912','B01-T2012'].includes(p.lot))
-assert.equal(targets.length,2)
+const allLots=process.argv.includes('--todos')
+const targets=json('explora/datos/puntos.json').filter(p=>allLots?p.lot.startsWith('B01-T'):['B01-T1912','B01-T2012'].includes(p.lot))
+assert.equal(targets.length,allLots?13:2)
 const axes=json('explora/pruebas/tramos-b01.json')
-const resolution=.25, exclusion=2, axisRadius=3, binSize=8, unpavedCost=12
+// La llegada T1911 está a 1,942 m de un eje restringido.
+const resolution=.25, exclusion=allLots?1.9:2, axisRadius=3, binSize=8, unpavedCost=12
 const atlas=json('atlas/datos/atlas.json')
 const ring=atlas.zones.B01.rings[0].map(([x,y])=>[0,1].map(i=>
   (x-atlas.origin[0])*atlas.inv[0][i]+(y-atlas.origin[1])*atlas.inv[1][i]))
@@ -86,6 +88,24 @@ class Heap{
   }
 }
 
+// Los extremos y el punto medio pueden omitir una esquina estrecha del perímetro.
+const cuts=new Map()
+function touchesBoundary(x,y,u,v){
+  const vertical=x===u, fixed=vertical?x:y
+  const k=vertical?'x'+fixed:'y'+fixed
+  if(!cuts.has(k)){
+    const row=[]
+    for(let i=1;i<ring.length;i++){
+      const [a,b]=vertical?ring[i-1]:ring[i-1].toReversed()
+      const [c,d]=vertical?ring[i]:ring[i].toReversed()
+      if((a>fixed)!==(c>fixed))row.push(b+(fixed-a)*(d-b)/(c-a))
+    }
+    cuts.set(k,row)
+  }
+  const lo=vertical?Math.min(y,v):Math.min(x,u)
+  return cuts.get(k).some(t=>t>=lo&&t<=lo+resolution)
+}
+
 const cell=new Uint8Array(width*height)
 function state(i){
   if(i<0||i>=cell.length)return 1
@@ -98,7 +118,7 @@ function state(i){
 function find(destino){
   const start=index(origen),end=index(destino)
   assert.deepEqual(point(start),origen)
-  assert.deepEqual(point(end),destino)
+  assert(dist(point(end),destino)<=Math.SQRT2*resolution/2)
   assert(state(start)>1 && state(end)>1)
   const parent=new Int32Array(cell.length).fill(-1)
   const costs=new Float64Array(cell.length)
@@ -119,6 +139,9 @@ function find(destino){
       // Quitar vértices colineales. La comprobación de marcha conserva el paso máximo.
       const xy=line.filter((p,j)=>!j || j===line.length-1 ||
         (line[j-1][0]!==line[j+1][0] && line[j-1][1]!==line[j+1][1]))
+      const [x,y]=xy.at(-1)
+      if(x!==destino[0])xy.push([destino[0],y])
+      if(y!==destino[1])xy.push(destino)
       return {xy,visited,cost}
     }
     const [x,y]=point(i),col=i%width
@@ -129,7 +152,7 @@ function find(destino){
       const kind=state(j)
       if(kind===1)continue
       const [u,v]=point(j)
-      if(!grid.free((x+u)/2,(y+v)/2))continue
+      if(!grid.free((x+u)/2,(y+v)/2)||touchesBoundary(x,y,u,v))continue
       const weight=(kind===3?1:unpavedCost)+(state(i)===3?1:unpavedCost)
       const nextCost=cost+.5*resolution*weight
       if(parent[j]!==-1 && costs[j]<=nextCost)continue
@@ -172,7 +195,7 @@ function verify(player,xy){
     while(Math.hypot(x-player.x,y-player.y)>1e-8){
       const from=[player.x,player.y],step=Math.min(.05,Math.hypot(x-player.x,y-player.y))
       const moved=walk(grid,player,Math.atan2(x-player.x,player.y-y),1,0,step)
-      assert(moved>=step-1e-10 && grid.free(player.x,player.y),'Paso bloqueado por la máscara')
+      assert(moved>=step-1e-10 && grid.free(player.x,player.y),'Paso bloqueado por la máscara '+JSON.stringify({from,x,y,moved,step}))
       const to=[player.x,player.y]
       const nextHeight=streets.height(...to)
       const rise=Math.abs(nextHeight-z)
@@ -204,7 +227,7 @@ function verify(player,xy){
 const results=targets.map(({lot:id,name:nombre,walk:[x,y]})=>{
   const destino=[x,y],{xy,visited,cost}=find(destino)
   const record={id,nombre,destino,xy,celdasVisitadas:visited,coste:cost,exclusion,axisRadius,ida:null,vuelta:null}
-  if(!xy)return record
+  assert(xy,id)
   const ejeRestringidoMasCercano=nearestRestricted(xy)
   assert(ejeRestringidoMasCercano.metros>=exclusion,id)
   const player={x:origen[0],y:origen[1]}
@@ -214,7 +237,7 @@ const results=targets.map(({lot:id,name:nombre,walk:[x,y]})=>{
   assert(dist([player.x,player.y],origen)<1e-8)
   return {...record,ida,vuelta,ejeRestringidoMasCercano}
 })
-writeFileSync(file('explora/pruebas/norte-b01.json'),JSON.stringify(results,null,2)+'\n')
+writeFileSync(file(allLots?'explora/pruebas/pavimento-b01.json':'explora/pruebas/norte-b01.json'),JSON.stringify(results,null,2)+'\n')
 console.table(results.map(({id,celdasVisitadas,ida,vuelta,ejeRestringidoMasCercano})=>({
   id,celdasVisitadas,idaMetros:ida?.metros,vueltaMetros:vuelta?.metros,
   fueraIda:ida?.fuera,fueraVuelta:vuelta?.fuera,estimadosIda:ida?.porAcceso.estimado,
