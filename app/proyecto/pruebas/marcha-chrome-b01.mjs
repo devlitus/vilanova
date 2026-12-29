@@ -8,6 +8,7 @@
  * --bolardos verifica los dos laterales de Lleida y el cambio de lote.
  * --desvios comprueba los rodeos de Recreo y Sant Gervasi desde los extremos del eje.
  * --santa compara el desvío de Santa Eulàlia con un inicio 1 cm hacia el interior.
+ * --rodeo prueba la alternativa de rodeo_sant_antoni_b01.mjs al Pont del Nin.
  * --lotes reproduce las once rutas de ejes y los dos trazados de norte_b01.mjs.
  * --guia compara el planificador general anterior con guia_lotes_b01.mjs.
  * --interior pulsa los 13 botones y comprueba la guía integrada. --candidata usa el paquete previo a instalar.
@@ -323,6 +324,14 @@ try {
    }
    console.log(tipo,runs.length,'idas y vueltas',runs.reduce((sum,r)=>sum+r.a.metres+r.b.metres,0))
    save(tipo,{runs})
+ }
+ if(process.argv.includes('--rodeo')){
+   const {id,xy,ida,vuelta}=json('rodeo-sant-antoni')
+   assert.deepEqual(xy[0],tunnel[0])
+   assert.deepEqual(xy.at(-1),tunnel.at(-1))
+   const metrics=r=>({steps:r.pasos,metres:r.metros,jump:r.salto})
+   await roundTrips('rodeo-sant-antoni',[{id,xy,a:metrics(ida),b:metrics(vuelta)}])
+   samples[id]=xy
  }
  if(process.argv.includes('--desvios')){
    const ids=['B01-T2010-692619585-02','B01-T2011-699040635-01']

@@ -29,3 +29,13 @@ El control usa la rejilla original con `Streets` y `walk`. El ensayo vuelve a co
 | Error al llegar | 0 m | 0 m |
 
 Desde (25, 320) el jugador queda bloqueado a 35 cm tanto hacia el norte como hacia el sur. La prueba comprueba la marcha por el eje y estos dos límites laterales. Abrir únicamente la rejilla permitiría atravesar las paredes visibles. Quedan pendientes el perfil interior, las jambas y los anchos y alturas de ambas bocas, así como la validación interactiva de una futura corrección.
+
+## Rodeo exterior verificado en Chrome
+
+El 29 de diciembre de 2026 se enlazaron los mismos extremos del ensayo del Pont del Nin por Montserrat, Sant Pere y Plaça Llarga. La alternativa mide **108,784 m por sentido**. Es una ruta de ensayo en la versión instalada, sin cambios de obstáculos ni integración de plazas. El paso directo bajo el arco continúa bloqueado.
+
+El primer tramo recorre 77,911 m sobre la máscara de vías. Los últimos 30,873 m se encuentran completamente dentro del [área peatonal 1137805255 de OpenStreetMap](https://www.openstreetmap.org/way/1137805255) del extracto local. En esta parte, la máscara deja sin identificar 24,590 m de ida y 24,609 m de vuelta. La polilínea se mantiene dentro del anillo B01 con 0,489 m de margen mínimo y dista al menos 135,46 m de los 34 ejes restringidos del inventario. Falta acreditar el paso real.
+
+Las dos marchas continuas sumaron 4.358 pasos de hasta 5 cm, sin colisiones ni error de retorno. El salto de cota máximo por paso fue 1,949 mm. También se completaron las dos marchas renderizadas con W simulada y giro automático en 608 fotogramas por sentido. Coincidieron las 1.454 comparaciones de regresión.
+
+Para reproducir el control, ejecutar `node trabajo/rodeo_sant_antoni_b01.mjs` y `node app/proyecto/pruebas/marcha-chrome-b01.mjs --rodeo`. Se requieren los extractos locales, el entorno geográfico y la versión de Explora. La geometría y los registros detallados permanecen en `explora/pruebas/`.
