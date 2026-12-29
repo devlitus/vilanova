@@ -15,7 +15,7 @@
 
 `Pasear.cmd` abre `Vilanova - Paseo.blend` y ejecuta `trabajo/iniciar.py`. En segundo plano, la escena cargó 1.268 objetos sin bibliotecas enlazadas. Las seis plazas están conectadas por celdas transitables contiguas en la rejilla de 25 cm. En cada plaza, el controlador avanzó 45 cm en cada dirección de W, A, S y D al simular diez pasos de 25 ms por tecla. La prueba excluyó la interfaz y el rendimiento visual.
 
-El paseo central y `app/Vilanova.html` cubren 500 × 500 m. La comprobación de escritorio no acredita la presencia de toda la ampliación de B01.
+El paseo central y `app/Vilanova.html` cubren 500 × 500 m. La [prueba del controlador de escritorio](Marcha-escritorio-B01.md) del 29 de diciembre de 2026 cubrió los 350 ejes interiores. De ellos, 334 pasaron directamente, 12 por desvío y cuatro quedaron bloqueados en algún extremo. Otros 16 tramos son parciales y 336 quedan fuera del recorte. El ensayo se hizo en Blender sin interfaz.
 
 ## Centrevila recuperada el 27 de diciembre de 2026
 
