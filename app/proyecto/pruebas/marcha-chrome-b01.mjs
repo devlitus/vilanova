@@ -7,6 +7,7 @@
  * --circuitos comprueba cada componente sin reiniciar al cambiar de tramo.
  * --bolardos verifica los dos laterales de Lleida y el cambio de lote.
  * --desvios comprueba los rodeos de Recreo y Sant Gervasi desde los extremos del eje.
+ * --santa compara el desvío de Santa Eulàlia con un inicio 1 cm hacia el interior.
  * --lotes reproduce las once rutas de ejes y los dos trazados de norte_b01.mjs.
  * --guia compara el planificador general anterior con guia_lotes_b01.mjs.
  * --interior pulsa los 13 botones y comprueba la guía integrada. --candidata usa el paquete previo a instalar.
@@ -338,6 +339,31 @@ try {
      return {id,xy,a:expected('Ida'),b:expected('Vuelta')}
    })
    await roundTrips('desvios',paths)
+   for(const r of paths)samples[r.id]=r.xy
+ }
+ if(process.argv.includes('--santa')){
+   const {insideB01}=await import('../../../trabajo/guia_interior_b01.mjs')
+   const id='B01-T2110-804685549-01'
+   const axis=tramos.find(r=>r.id===id)
+   const {xy}=alts.find(r=>r.id===id && r.tipo==='Desvío')
+   for(const i of [0,-1])assert.deepEqual(xy.at(i),axis.xy.at(i))
+   const [[x,y],[u,v]]=xy, inset=.01, first=Math.hypot(u-x,v-y)
+   assert(first>inset)
+   const start=[x+(u-x)*inset/first,y+(v-y)*inset/first]
+   const inner=[start,...xy.slice(1)]
+   assert(!insideB01(x,y))
+   assert(inner.every(([a,b])=>insideB01(a,b)))
+   function expected(sense,trim=0){
+     const find=tipo=>tests.find(t=>t.id===id && t.tipo===tipo && t.sense===sense)
+     assert.equal(find('Eje').state,'Bloqueado')
+     const ref=find('Desvío')
+     return {metres:ref.metres-trim,steps:ref.steps+Math.ceil((first-trim)/.05)-Math.ceil(first/.05),jump:ref.jump}
+   }
+   const paths=[
+     {id,xy,a:expected('Ida'),b:expected('Vuelta')},
+     {id:id+'-interior',xy:inner,a:expected('Ida',inset),b:expected('Vuelta',inset)}
+   ]
+   await roundTrips('santa',paths)
    for(const r of paths)samples[r.id]=r.xy
  }
  if(process.argv.includes('--bolardos')){

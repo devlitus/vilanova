@@ -80,3 +80,14 @@ El 29 de diciembre de 2026 se ejecutó `node app/proyecto/pruebas/marcha-chrome-
 Se renderizaron por separado las cuatro marchas con W simulada y giro automático. En Recreo, el rótulo al llegar fue Carrer del Vapor y al regresar Carrer del Recreo. En Sant Gervasi coincidió en ambos extremos. Las capturas y los registros `desvios.json` y `recorridos.json` se guardaron en `explora/pruebas/chrome-b01/`.
 
 Con Shapely se comprobó que el polígono de B01 cubre ambas líneas completas de `alternativas-b01.json` y que ninguna intersecta los 34 ejes restringidos de `tramos-b01.json`. Esto no acredita la anchura libre ni los permisos reales. Los desvíos son trazados de ensayo y no se modificó la geometría del juego.
+
+## Santa Eulàlia y el límite de Centrevila
+
+El 29 de diciembre de 2026 se ensayó el tramo peatonal B01-T2110-804685549-01. Su eje de 47,330 m sigue bloqueado en ambos sentidos. El [contraste de perímetros](Red-B01.md#diferencias-de-perímetro) encontró el inicio del desvío a 0,422 mm fuera del anillo del atlas. Se ensayó un segundo trazado desplazando el origen 1 cm sobre el primer segmento. El resto de los vértices se conservó. La línea completa de esta variante queda al menos 8,78 mm dentro del anillo y 9,20 mm dentro de la unión de lotes. No intersecta ninguno de los 34 ejes restringidos identificados.
+
+| Trazado de ensayo | Metros por sentido | Pasos por sentido | Fotogramas con W por sentido |
+| --- | ---: | ---: | ---: |
+| Desvío entre extremos originales | 61,823821 | 1.237 | 418 |
+| Desvío con inicio interior | 61,813821 | 1.237 | 417 |
+
+Con `node app/proyecto/pruebas/marcha-chrome-b01.mjs --santa`, las 1.454 comparaciones coincidieron. Las dos idas y vueltas continuas tuvieron cero colisiones, error de retorno cero y salto de cota máximo de 1,432 mm por paso. Las cuatro marchas renderizadas por separado con W simulada y giro automático terminaron en Carrer de Santa Eulàlia. Los registros `santa.json`, `recorridos.json` y las capturas quedan en local en `explora/pruebas/chrome-b01/`. La variante sirve para comprobar el perímetro y no reemplaza el origen cartográfico ni modifica el juego.
