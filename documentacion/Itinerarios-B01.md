@@ -54,6 +54,8 @@ Los resultados locales se guardan en `explora/pruebas/chrome-b01/itinerarios.jso
 
 ## Rutas propuestas por Explora
 
+Resultados históricos del paquete anterior. [Guía corregida en los 13 destinos desde la Vila](Guia-interior-B01.md). Para repetir las salidas con el paquete antiguo, usar la opción `--original` de `salidas-b01.mjs`.
+
 El 28 de diciembre de 2026 se ejecutó el planificador de «Ruta a pie» desde la Vila hacia cada llegada. **Cinco propuestas salen del perímetro y siete presentan al menos un paso recortado por colisión** al seguir la línea en un sentido o en el otro. Ambos grupos se solapan. Las trece polilíneas se pudieron completar en la simulación, con correcciones de rumbo hacia el siguiente vértice. Solo T2011 y T2109 cumplieron a la vez los controles de perímetro, ausencia de recortes y llegada a la coordenada exacta. La prueba no verifica permisos.
 
 | Lote | Longitud de la línea fuera de B01 (m) | Pasos recortados de ida / vuelta | Distancia final al punto (m) |
@@ -77,6 +79,8 @@ Ejecutar `node trabajo/guia_lotes_b01.mjs` y `node app/proyecto/pruebas/marcha-c
 La longitud exterior se obtuvo con la diferencia geométrica de cada línea y el polígono del primer anillo B01 de `atlas.json`, transformado a coordenadas locales restando el origen y multiplicando por la matriz inversa. El campo `exterior` del registro local acumula en cambio los pasos terminados fuera. Los tres pequeños desfases de llegada corresponden al ajuste al nodo de la rejilla de 50 cm. La guía no exige pasar por ejes clasificados como peatonales. En T1912 la vuelta tiene un recorte y en T2012 la línea sale del barrio. El [control por pavimento](Norte-B01.md) verifica ambas llegadas por otros itinerarios.
 
 ## Salidas desde el lanzador web
+
+Resultados históricos del paquete anterior. [Guía corregida en los 13 destinos desde la Vila](Guia-interior-B01.md). Para repetir las salidas con el paquete antiguo, usar la opción `--original` de `salidas-b01.mjs`.
 
 El 28 de diciembre de 2026 se abrió `explora/Explorar.html` desde disco trece veces en Chrome 159.0.8154.113 a 1280 × 720, sin modificar scripts ni respuestas. En cada apertura se pulsó B, se eligió «Ruta a pie» para un lote distinto y se mantuvo W durante al menos dos segundos. En las trece salidas coincidieron el lote, el nombre y la distancia inicial con la propuesta calculada en Node, redondeada al metro superior. El indicador se redujo entre 2 y 5 m en todas las salidas. No se registraron errores de página ni solicitudes fallidas.
 

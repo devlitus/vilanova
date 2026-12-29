@@ -8,9 +8,13 @@ import os from 'node:os'
 const base=new URL('../../../explora/',import.meta.url)
 const path=n=>fileURLToPath(new URL(n,base))
 const read=n=>JSON.parse(readFileSync(path(n),'utf8').replace(/^\uFEFF/,''))
-const output='pruebas/lanzadores/lotes/'
+const original=process.argv.includes('--original')
+const output=original?'pruebas/lanzadores/lotes/':'pruebas/lanzadores/interior/'
 mkdirSync(path(output),{recursive:true})
-const plans=read('pruebas/guia-lotes-b01.json')
+const hash=createHash('sha256').update(readFileSync(path('juego.js'))).digest('hex')
+const check=original?null:read('pruebas/chrome-b01/interior.json')
+if(check)assert.equal(check.sha256,hash,'Ejecutar marcha-chrome-b01.mjs --interior con el paquete actual')
+const plans=original?read('pruebas/guia-lotes-b01.json'):check.routes
 const lots=read('datos/puntos.json').filter(p=>p.lot.startsWith('B01-')).sort((a,b)=>b.walk[1]-a.walk[1])
 assert.equal(lots.length,13)
 const results=[],errors=[]
@@ -26,10 +30,15 @@ try{
     const button=page.locator('[data-ruta="'+(i+1)+'"]')
     const row=await button.locator('..').innerText()
     assert(row.includes(lot.slice(4)) && row.includes(name),row)
+    // El manejador de cierre del diálogo libera las teclas activas.
+    await page.evaluate(()=>{
+      window.paseosClosed=new Promise(done=>document.querySelector('#paseos').addEventListener('close',()=>done(true),{once:true}))
+    })
     await button.click()
+    await page.waitForFunction(()=>window.paseosClosed,null,{timeout:5000})
     const label=await page.locator('#guide').innerText()
     const initial=parseInt(label)
-    const {xy}=plans.find(t=>t.id===lot)
+    const {xy}=plans.find(t=>(t.id??t.lot)===lot)
     const length=xy.slice(1).reduce((s,[x,y],j)=>s+Math.hypot(x-xy[j][0],y-xy[j][1]),0)
     assert.equal(initial,Math.ceil(length),label)
     assert(label.includes(name),label)
@@ -55,7 +64,11 @@ try{
   const timed=results.flatMap(r=>r.times).sort((a,b)=>a-b)
   const stats={samples:timed.length,median:timed[Math.ceil(timed.length*.5)-1],p95:timed[Math.ceil(timed.length*.95)-1],max:timed.at(-1),slow:timed.filter(t=>t>50).length}
   console.log(stats)
-  const sha256=createHash('sha256').update(readFileSync(path('juego.js'))).digest('hex')
+  const sha256=hash
   writeFileSync(path(output+'mediciones.json'),JSON.stringify({results,stats,errors,sha256,chrome:browser.version(),cpu:os.cpus()[0].model},null,2))
   assert.deepEqual(errors,[])
+  if(!original)for(const {lot,initial,end,changes} of results){
+    assert(end<initial,lot)
+    assert(changes.every((c,i)=>c.metres<=(i?changes[i-1].metres:initial)),lot)
+  }
 }finally{await browser.close()}

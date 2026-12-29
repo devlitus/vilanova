@@ -7,7 +7,8 @@
  * --circuitos comprueba cada componente sin reiniciar al cambiar de tramo.
  * --bolardos verifica los dos laterales de Lleida y el cambio de lote.
  * --lotes reproduce las once rutas de ejes y los dos trazados de norte_b01.mjs.
- * --guia contrasta las propuestas del navegador con guia_lotes_b01.mjs.
+ * --guia compara el planificador general anterior con guia_lotes_b01.mjs.
+ * --interior pulsa los 13 botones y comprueba la guía integrada. --candidata usa el paquete previo a instalar.
  * Para reproducir las rutas del patrimonio añadir --patrimonio.
  */
 import {chromium} from 'playwright-core'
@@ -22,17 +23,25 @@ const read=name=>readFileSync(path(name),'utf8').replace(/^\uFEFF/,'')
 const json=name=>JSON.parse(read('pruebas/'+name+'-b01.json'))
 const dir='pruebas/chrome-b01/'
 mkdirSync(path(dir),{recursive:true})
-const bundle=read('juego.js')
+const bundle=read(process.argv.includes('--candidata')?'pruebas/guia-candidata.js':'juego.js')
 const sha256=createHash('sha256').update(bundle).digest('hex')
-const anchor='let a0=location.hash.slice(1)'
-const frame='requestAnimationFrame(s0);let J=Math.min(.09,(b-j)/1e3);'
-for(const fragment of [anchor,frame,'xi(a,$0,$0.yaw,$0.fwd,$0.side,J*($0.run?5.8:2))']){
-  assert.equal(bundle.split(fragment).length,2,'Revisar el punto de instrumentación de juego.js: '+fragment)
+// El empaquetador puede renombrar las variables cuando se recompila el juego.
+function match(pattern){
+  const matches=[...bundle.matchAll(pattern)]
+  assert.equal(matches.length,1,'Revisar el punto de instrumentación '+pattern)
+  return matches[0]
 }
-// Solo en la respuesta interceptada, exponer controlador y reloj de la prueba.
-// Las funciones de marcha, dibujo y colisión siguen siendo las del paquete.
-const probe=bundle.replace(anchor,'window.probe={streets:a,player:$0,walk:xi,locate:u,redraw:()=>{d3=he=true}};'+anchor)
- .replace(frame,frame+'if(window.tickB01)J=window.tickB01();')
+const [anchor]=match(/let [\w$]+=location\.hash\.slice\(1\)/g)
+const [frame,dt]=match(/requestAnimationFrame\([\w$]+\);let ([\w$]+)=Math\.min\(\.09,\([\w$]+-[\w$]+\)\/1e3\);/g)
+const [,walk,grid,player]=match(/([\w$]+)\(([\w$]+),([\w$]+),\3\.yaw,\3\.fwd,\3\.side,[\w$]+\*\(\3\.run\?5\.8:2\)\)/g)
+const [,locate]=match(/function ([\w$]+)\(\)\{let [\w$]+=17;[^{}]*for\(let [\w$]+ of [\w$]+\)if\([\w$]+\.walk\)/g)
+const [,dirty,snap]=match(/\.mini\(\),([\w$]+)=([\w$]+)=!1\}await /g)
+const [,route]=match(/,?!([\w$]+)\)\{[\w$]+\("Sin paso desde este punto/g)
+// La sonda se añade solo a la respuesta de prueba.
+const exposed='window.probe={streets:'+grid+',player:'+player+',walk:'+walk+',locate:'+locate+
+  ',route:()=>'+route+',redraw:()=>{'+dirty+'='+snap+'=true}};'
+const probe=bundle.replace(anchor,()=>exposed+anchor)
+ .replace(frame,()=>frame+'if(window.tickB01)'+dt+'=window.tickB01();')
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']})
 try {
  const page=await browser.newPage({viewport:{width:960,height:540}})
@@ -153,7 +162,7 @@ try {
        assert(Math.abs(t.metres-v.metros)<1e-6 && Math.abs(t.jump-v.salto)<1e-6)
      }
    }
-   console.log('Guía',runs.length,'con recortes',runs.filter(r=>r.ida.hits+r.vuelta.hits).length)
+   console.log('Planificador general sin corrección B01',runs.length,'con recortes',runs.filter(r=>r.ida.hits+r.vuelta.hits).length)
    save('guia-lotes',{runs})
  }
  let diana
@@ -338,6 +347,35 @@ try {
    }
    await roundTrips('itinerarios',routes.map(r=>({id:r.id,xy:r.xy,a:metrics(r.ida),b:metrics(r.vuelta)})))
    samples.T2110=routes.find(t=>t.id==='B01-T2110').xy
+ }
+ if(process.argv.includes('--interior')){
+   const lots=JSON.parse(read('datos/puntos.json')).filter(p=>p.lot.startsWith('B01-')).sort((a,b)=>b.walk[1]-a.walk[1])
+   assert.equal(lots.length,13)
+   const routes=[]
+   for(const [i,{lot,walk,name}] of lots.entries()){
+     await page.keyboard.press('b')
+     await page.locator('[data-ruta="'+(i+1)+'"]').click()
+     await page.locator('#guide').waitFor({timeout:5000})
+     const label=await page.locator('#guide').innerText()
+     assert(label.includes(name),label)
+     const {corners,length}=await page.evaluate(()=>window.probe.route())
+     assert.equal(parseInt(label),Math.ceil(length))
+     const xy=corners.map(p=>[p.x,p.y])
+     assert.deepEqual(xy[0],[-3,9])
+     assert.deepEqual(xy.at(-1),walk.slice(0,2))
+     const runs=await page.evaluate(({xy,id})=>{
+       const p={x:-3,y:9}
+       return [false,true].map(reverse=>window.runB01({xy,id,tipo:'Interior'},reverse,p))
+     },{xy,id:lot})
+     for(const r of runs){
+       assert.equal(r.state,'Directo',lot)
+       assert(Math.abs(r.metres-length)<1e-6)
+     }
+     routes.push({lot,xy,length,runs})
+     await page.locator('#guide').click()
+   }
+   save('interior',{routes})
+   console.log('Guía interior',routes.length,routes.reduce((n,r)=>n+2*r.length,0))
  }
  const rendered=[]
  for(const [name,route] of Object.entries(samples))for(const reverse of [false,true]){
