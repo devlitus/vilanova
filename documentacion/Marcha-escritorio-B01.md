@@ -27,7 +27,7 @@ De los 346 tramos completos, **206 son peatonales**, 118 tienen acceso estimado 
 
 ## Incidencias y desvíos
 
-- **T2011 · 609995121-01.** Paso peatonal sin nombre de 1,882 m cerca de les Neus. La ida se detuvo a 27,1 cm del final tras seis pasos con colisión. La vuelta no pudo empezar en X −185,242953 e Y 215,366713.
+- **T2011 · 609995121-01.** Paso peatonal sin nombre de 1,882 m cerca de les Neus. La ida se detuvo a 27,1 cm del final tras seis pasos con colisión. La vuelta no pudo empezar en X −185,242953 e Y 215,366713. La [prueba de les Neus](Neus-B01.md) sitúa ese punto en la fachada y verifica una parada exterior a 46 cm.
 - **T2009 · Bulevar Diana, 699239568-01, -02 y -03.** Los tres figuran como restringidos. El tramo central tiene ocupados ambos extremos y cada tramo lateral tiene ocupado el extremo que toca la galería. El [rodeo de Explora](Diana-B01.md) se evalúa por separado.
 
 Los 12 desvíos siguientes pasaron en ambos sentidos. «Desliza» significa que se llegó por el eje con algún paso acortado. La longitud corresponde a una ida por el desvío.
