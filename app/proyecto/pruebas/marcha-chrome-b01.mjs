@@ -9,6 +9,7 @@
  * --desvios comprueba los rodeos de Recreo y Sant Gervasi desde los extremos del eje.
  * --santa compara el desvío de Santa Eulàlia con un inicio 1 cm hacia el interior.
  * --rodeo prueba la alternativa de rodeo_sant_antoni_b01.mjs al Pont del Nin.
+ * --portales verifica las cinco aproximaciones de aproximaciones_portales_b01.mjs.
  * --lotes reproduce las once rutas de ejes y los dos trazados de norte_b01.mjs.
  * --guia compara el planificador general anterior con guia_lotes_b01.mjs.
  * --interior pulsa los 13 botones y comprueba la guía integrada. --candidata usa el paquete previo a instalar.
@@ -324,6 +325,12 @@ try {
    }
    console.log(tipo,runs.length,'idas y vueltas',runs.reduce((sum,r)=>sum+r.a.metres+r.b.metres,0))
    save(tipo,{runs})
+ }
+ if(process.argv.includes('--portales')){
+   const paths=json('aproximaciones-portales')
+   assert.deepEqual(paths.map(t=>t.ficha).sort(),['A-36','A-37','A-59','A-72','A-75'])
+   const metrics=r=>({steps:r.pasos,metres:r.metros,jump:r.salto})
+   await roundTrips('portales',paths.map(({ficha:id,xy,a,b})=>({id,xy,a:metrics(a),b:metrics(b)})))
  }
  if(process.argv.includes('--rodeo')){
    const {id,xy,ida,vuelta}=json('rodeo-sant-antoni')
