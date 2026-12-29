@@ -6,6 +6,7 @@
  * --diana recorre el rodeo ampliado de diana_b01.py entre ambas bocas.
  * --circuitos comprueba cada componente sin reiniciar al cambiar de tramo.
  * --bolardos verifica los dos laterales de Lleida y el cambio de lote.
+ * --desvios comprueba los rodeos de Recreo y Sant Gervasi desde los extremos del eje.
  * --lotes reproduce las once rutas de ejes y los dos trazados de norte_b01.mjs.
  * --guia compara el planificador general anterior con guia_lotes_b01.mjs.
  * --interior pulsa los 13 botones y comprueba la guía integrada. --candidata usa el paquete previo a instalar.
@@ -321,6 +322,23 @@ try {
    }
    console.log(tipo,runs.length,'idas y vueltas',runs.reduce((sum,r)=>sum+r.a.metres+r.b.metres,0))
    save(tipo,{runs})
+ }
+ if(process.argv.includes('--desvios')){
+   const ids=['B01-T2010-692619585-02','B01-T2011-699040635-01']
+   const paths=ids.map(id=>{
+     const axis=tramos.find(r=>r.id===id)
+     const {xy}=alts.find(r=>r.id===id && r.tipo==='Desvío')
+     assert.equal(axis.acceso,'peatonal')
+     for(const i of [0,-1])assert.deepEqual(xy.at(i),axis.xy.at(i))
+     function expected(sense){
+       const find=tipo=>tests.find(t=>t.id===id && t.tipo===tipo && t.sense===sense)
+       assert.equal(find('Eje').state,'Bloqueado')
+       return find('Desvío')
+     }
+     return {id,xy,a:expected('Ida'),b:expected('Vuelta')}
+   })
+   await roundTrips('desvios',paths)
+   for(const r of paths)samples[r.id]=r.xy
  }
  if(process.argv.includes('--bolardos')){
    const paths=json('bolardos').ensayos.filter(r=>r.reproducirChrome)

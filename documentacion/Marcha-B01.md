@@ -67,3 +67,16 @@ Se excluyeron los 34 tramos restringidos y los cinco sin conexión completa de C
 El [generador](../app/proyecto/pruebas/circuitos-b01.mjs) agrupa extremos coincidentes y recorre cada tramo una vez por sentido, regresando por el mismo camino al terminar cada rama. En Chrome se conserva la posición del controlador entre tramos. Solo se inicializa al comienzo de cada circuito. Se comprueba cada empalme y el retorno al inicio con tolerancia de 0,00000001 m. Los quince circuitos cerraron sin colisiones ni deslizamientos. Se acumularon 25.025,63 m con un cambio máximo de cota de 9,43 mm por paso de hasta 5 cm.
 
 Para repetir la prueba con las tablas locales, ejecutar `node app/proyecto/pruebas/marcha-chrome-b01.mjs --circuitos`. El registro queda en `explora/pruebas/chrome-b01/circuitos.json`. Es una simulación del controlador compilado. No se renderizaron los quince circuitos completos ni se comprobaron sobre el terreno los permisos de paso.
+
+## Recreo y Sant Gervasi en Chrome
+
+El 29 de diciembre de 2026 se ejecutó `node app/proyecto/pruebas/marcha-chrome-b01.mjs --desvios` con el paquete de Explora instalado. Las 1.454 comparaciones coincidieron. Los ejes originales continúan bloqueados en ambos sentidos. El controlador pudo seguir las dos alternativas conservando los extremos del eje y regresar sin reiniciar la posición. En 273,825 m se registraron cero colisiones y un error de retorno de 0 m en ambos casos.
+
+| Desvío | Longitud por sentido | Pasos por sentido | Mayor salto de cota | Fotogramas por sentido con W |
+| --- | ---: | ---: | ---: | ---: |
+| Recreo · T2010 · 692619585-02 | 75,185 m | 1.505 | 0,847 mm | 509 |
+| Sant Gervasi · T2011 · 699040635-01 | 61,728 m | 1.236 | 1,911 mm | 419 |
+
+Se renderizaron por separado las cuatro marchas con W simulada y giro automático. En Recreo, el rótulo al llegar fue Carrer del Vapor y al regresar Carrer del Recreo. En Sant Gervasi coincidió en ambos extremos. Las capturas y los registros `desvios.json` y `recorridos.json` se guardaron en `explora/pruebas/chrome-b01/`.
+
+Con Shapely se comprobó que el polígono de B01 cubre ambas líneas completas de `alternativas-b01.json` y que ninguna intersecta los 34 ejes restringidos de `tramos-b01.json`. Esto no acredita la anchura libre ni los permisos reales. Los desvíos son trazados de ensayo y no se modificó la geometría del juego.
