@@ -49,3 +49,16 @@ python trabajo/tramos_b01.py
 En `explora/pruebas/`, `tramos-b01.json` contiene el identificador de lote, vía y ordinal, el acceso y la polilínea local de cada tramo. La conversión sigue `trazado.py` mediante `(UTM - origin) @ inv` del atlas. `detalle-tramos-b01.csv` conserva la fuente, longitud, nombre y etiquetas. `nodos-b01.csv` relaciona cada nodo con sus tramos. El prefijo N identifica un nodo OSM y L un corte por coordenadas locales. `contactos-b01.csv` y `contraste-b01.csv` recogen las áreas y bordes originales y las diferencias adicionales, respectivamente.
 
 El control comprobó la unicidad de identificadores, las 1.404 incidencias de extremos, las longitudes por vía frente al recorte completo y las 462 relaciones del inventario previo. La prueba de marcha se evalúa por separado.
+
+## Diferencias de perímetro
+
+El 29 de diciembre de 2026 se compararon las líneas completas de los 702 ejes y sus 25 alternativas con dos límites en las coordenadas del juego. El primero procede del anillo B01 del atlas usado por la guía de Explora. El segundo se obtiene proyectando y uniendo los trece lotes GeoJSON empleados para recortar las calles. La distancia de Hausdorff discreta entre ambos contornos es de 0,559 mm en el modelo.
+
+| Límite | Ejes con alguna porción exterior | Mayor distancia de un extremo al polígono | Alternativas con porción exterior |
+| --- | ---: | ---: | ---: |
+| Anillo del atlas | 47 | 0,534 mm | 1 |
+| Unión de lotes | 41 | 0,000562 mm | 1 |
+
+La porción exterior más larga de un eje alcanza 37,75 mm medidos a lo largo de la línea. Su longitud depende del ángulo de corte. Las 727 líneas están completamente cubiertas al ampliar cada contorno 1 mm para diagnóstico. No se aplicó ese margen al juego ni se cambiaron los recortes. Estas magnitudes explican discrepancias numéricas de borde y no describen la precisión física de la cartografía.
+
+La única alternativa con un extremo exterior es Santa Eulàlia, en T2110. Para reproducir el control con los datos locales, ejecutar `node trabajo/perimetro_b01.mjs` y `python trabajo/limites_tramos_b01.py`. El segundo comando comprueba también la cobertura estricta de una variante de ensayo que comienza 1 cm más adentro.
