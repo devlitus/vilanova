@@ -29,3 +29,11 @@ Se requieren el atlas, las fuentes locales de Explora, sus datos y las dependenc
 3. Ejecutar `node app/proyecto/pruebas/marcha-chrome-b01.mjs --candidata --interior`. La prueba pulsa los trece botones y recorre las líneas devueltas por el juego compilado.
 4. Ejecutar `node trabajo/compilar_guia_b01.mjs --instalar` para aplicar el paquete comprobado en la copia de trabajo. Se conserva la versión previa en una carpeta local identificada por su hash en `explora/pruebas/`.
 5. Repetir `node app/proyecto/pruebas/marcha-chrome-b01.mjs --interior --lotes` y `node app/proyecto/pruebas/salidas-b01.mjs`. Esta última prueba abre directamente el HTML de trabajo, sin interceptar el código ni sustituir el reloj.
+
+## Teclado al cerrar el menú
+
+El 29 de diciembre de 2026 se reprodujo en T2012 una pérdida de W al elegir «Ruta a pie». El cierre inmediato ya liberaba las teclas. Al recibirse después el evento de cierre de Paseos, se anulaba también la nueva pulsación. Se ha eliminado esa segunda limpieza para Paseos. Los demás diálogos mantienen su comportamiento.
+
+Con `node app/proyecto/pruebas/salidas-b01.mjs --inmediata`, Chrome pulsa el botón y envía W sintética antes de procesar el evento de cierre. T2012 pasó de quedarse en 573 m a bajar de 573 a 569 m. En las 13 salidas la distancia se redujo 4 m y nunca aumentó durante la muestra. Se conservaron las capturas locales. La prueba registró 2.529 intervalos entre callbacks de animación, con mediana de 10 ms y máximo de 50,1 ms. No acredita rendimiento con teclado físico ni en Blender.
+
+El paquete instalado coincide con el ensayado en los 15 circuitos y las 13 idas y vueltas de la guía. Las 1.454 comparaciones de regresión no dieron diferencias. Sant Antoni mantiene el bloqueo documentado.

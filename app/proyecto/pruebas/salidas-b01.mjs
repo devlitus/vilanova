@@ -9,7 +9,8 @@ const base=new URL('../../../explora/',import.meta.url)
 const path=n=>fileURLToPath(new URL(n,base))
 const read=n=>JSON.parse(readFileSync(path(n),'utf8').replace(/^\uFEFF/,''))
 const original=process.argv.includes('--original')
-const output=original?'pruebas/lanzadores/lotes/':'pruebas/lanzadores/interior/'
+const immediate=process.argv.includes('--inmediata')
+const output=immediate?'pruebas/lanzadores/inmediata/':original?'pruebas/lanzadores/lotes/':'pruebas/lanzadores/interior/'
 mkdirSync(path(output),{recursive:true})
 const hash=createHash('sha256').update(readFileSync(path('juego.js'))).digest('hex')
 const check=original?null:read('pruebas/chrome-b01/interior.json')
@@ -30,11 +31,15 @@ try{
     const button=page.locator('[data-ruta="'+(i+1)+'"]')
     const row=await button.locator('..').innerText()
     assert(row.includes(lot.slice(4)) && row.includes(name),row)
-    // El manejador de cierre del diálogo libera las teclas activas.
+    // Reproducir W entre el cierre síncrono y el evento close diferido.
     await page.evaluate(()=>{
       window.paseosClosed=new Promise(done=>document.querySelector('#paseos').addEventListener('close',()=>done(true),{once:true}))
     })
-    await button.click()
+    if(immediate)await button.evaluate(b=>{
+      b.click()
+      window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyW',key:'w',bubbles:true}))
+    })
+    else await button.click()
     await page.waitForFunction(()=>window.paseosClosed,null,{timeout:5000})
     const label=await page.locator('#guide').innerText()
     const initial=parseInt(label)
@@ -42,7 +47,7 @@ try{
     const length=xy.slice(1).reduce((s,[x,y],j)=>s+Math.hypot(x-xy[j][0],y-xy[j][1]),0)
     assert.equal(initial,Math.ceil(length),label)
     assert(label.includes(name),label)
-    await page.keyboard.down('w')
+    if(!immediate)await page.keyboard.down('w')
     const {times,changes}=await page.evaluate(async()=>{
       const ticks=[],changes=[]
       const guide=document.querySelector('#guide')
@@ -59,6 +64,7 @@ try{
     await page.screenshot({path:path(output+lot+'.jpg'),quality:88})
     console.log(lot,initial,end,Math.max(...times).toFixed(1))
     assert(Number.isFinite(end))
+    if(immediate)assert(end<initial,lot)
     results.push({lot,initial,end,times,changes})
   }
   const timed=results.flatMap(r=>r.times).sort((a,b)=>a-b)

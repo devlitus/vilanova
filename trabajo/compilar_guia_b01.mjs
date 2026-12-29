@@ -23,7 +23,11 @@ const installed=source.includes(dep)
 const previous=change.replace(',turn?null:route','')
 if(installed)assert(source.includes(change)||source.includes(previous))
 else assert.equal(source.split(old).length,2)
-const next=installed?source.replace(previous,change):dep+'\n'+source.replace(old,change)
+const routed=installed?source.replace(previous,change):dep+'\n'+source.replace(old,change)
+// close() ya detuvo el movimiento. No descartar las teclas pulsadas después.
+const handler="d.onclose=()=>{if(d.id!=='paseos')stop();redraw()}"
+const next=routed.replace('d.onclose=()=>{stop();redraw()}',handler)
+assert(next.includes(handler))
 const bundle=compile(next)
 const hash=v=>createHash('sha256').update(v).digest('hex')
 const backup=path('pruebas/guia-'+hash(current).slice(0,16)+'/')
