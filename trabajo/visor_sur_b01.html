@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centrevila · Llegada a Josep Llanza</title>
+<style>
+*{box-sizing:border-box}body{max-width:1090px;margin:auto;padding:clamp(16px,4vw,48px);background:#f6f5f0;color:#163533;font:16px/1.5 system-ui}
+h1{font-size:clamp(26px,4vw,40px);margin:4px 0 20px;letter-spacing:-.04em}
+main{display:grid;grid-template-columns:1.55fr 1fr;gap:24px}figure{margin:0}svg{display:block;width:100%;border-radius:8px;background:#dce7df}
+fieldset{border:0;border-top:1px solid #bdcbc6;margin:0;padding:14px 0}legend{font-weight:bold}label{display:block;padding:4px 0;cursor:pointer}input{accent-color:#154f47}
+a{color:#145c56}i{display:inline-block;width:25px;border-top:4px solid;margin:0 6px 4px}small{color:#49625e}
+@media(max-width:720px){main{grid-template-columns:1fr}}
+</style>
+<small>CENTREVILA &nbsp; / &nbsp; T2008</small>
+<h1>De la Rambla a Josep Llanza</h1>
+<main><figure>
+<svg viewBox="0 0 640 640" role="img" aria-label="Comparación de recorridos sobre cartografía del ICGC">
+<image id="base" width="640" height="640" href="t2008-2025.png"/>
+<g id="trazos"></g>
+<path d="M22 600v8h80v-8" stroke="white" fill="none" stroke-width="6"/><path d="M22 600v8h80v-8" stroke="black" fill="none" stroke-width="2"/>
+<text x="40" y="593" stroke="white" stroke-width="4" paint-order="stroke">10 m</text>
+</svg>
+<small>ICGC · Norte arriba · Ventana de 80 m por lado</small></figure>
+<section>
+<fieldset><legend>Fondo</legend>
+<label><input name="map" type="radio" value="2025" checked> Ortofoto de 2025</label>
+<label><input name="map" type="radio" value="topo"> Plano topográfico 1:1.000</label></fieldset>
+<fieldset><legend>Capas de ensayo</legend>
+<label><input type="checkbox" checked value="nueva"><i style="color:#008e79"></i>Nueva alternativa</label>
+<label><input type="checkbox" value="anterior"><i style="color:#d84612;border-top-style:dashed"></i>Alternativa anterior</label>
+<label><input type="checkbox" value="finca" checked><i style="color:#6941c4"></i>Rambla Principal 106B</label></fieldset>
+<p>Activa el trazado anterior para comparar el giro en la esquina. La nueva línea evita la huella catastral y conserva la llegada a Josep Llanza.</p>
+<p>Las sombras ocultan parte del firme. La cartografía permite comparar trazados, pero no confirma la anchura real de la acera.</p>
+<p>Capturas del juego · <a href="chrome-b01/T2008-sur-ida.jpg">Llegada a Josep Llanza</a> · <a href="chrome-b01/T2008-sur-vuelta.jpg">Regreso a la Rambla</a></p>
+<small><a href="https://www.icgc.cat/">ICGC</a> · <a href="https://www.catastro.hacienda.gob.es/webinspire/">Catastro</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap y colaboradores</a></small>
+</section></main>
+<script>
+const data=/*DATOS*/null
+const ns='http://www.w3.org/2000/svg'
+for(const [key,color] of Object.entries({finca:'#6941c4',nueva:'#008e79',anterior:'#d84612'})){
+ const g=document.createElementNS(ns,'g')
+ document.querySelector('#trazos').append(g)
+ for(const [stroke,w] of [['white',5],[color,3]]){
+  const line=document.createElementNS(ns,'polyline')
+  for(const [k,v] of Object.entries({points:data[key].join(' '),fill:'none',stroke,'stroke-width':w,'stroke-dasharray':key==='anterior'?'7 5':'none'}))line.setAttribute(k,v)
+  g.append(line)
+ }
+ const toggle=document.querySelector('input[value="'+key+'"]')
+ toggle.onchange=()=>g.style.display=toggle.checked?'':'none'
+ toggle.onchange()
+}
+for(const radio of document.querySelectorAll('[name=map]'))radio.onchange=()=>document.querySelector('#base').setAttribute('href','t2008-'+radio.value+'.png')
+</script></html>

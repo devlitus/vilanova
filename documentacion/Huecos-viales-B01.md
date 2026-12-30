@@ -46,3 +46,13 @@ El [control](../trabajo/sur_b01.py) usa una rejilla de búsqueda de 10 cm en la 
 El controlador de Explora completó 519,80 m y 10.396 pasos por sentido. La ida y el regreso continuos acumularon 1.039,60 m sin colisiones, con un salto de cota máximo de 2,451 mm por paso. Chrome confirmó los resultados y las 1.454 comparaciones de regresión coincidieron. Las dos marchas en primera persona por los 99,95 m del sur con W simulada y giro automático emplearon 760 fotogramas cada una. La ida terminó con el rótulo Carrer de Josep Llanza y la vuelta en Rambla Principal.
 
 Después de generar las alternativas previas, ejecutar `python trabajo/sur_b01.py` y `node app/proyecto/pruebas/marcha-chrome-b01.mjs --sur`. Las líneas, los registros del controlador y las capturas quedan en local en `explora/pruebas/`.
+
+## Cruce con las 953 huellas de edificio
+
+El [visor local de T2008](../explora/pruebas/Sur-B01.html) superpone las dos variantes sobre la ortofoto del ICGC de 2025 y el plano topográfico 1:1.000. El tramo entre la Rambla y Josep Llanza queda en buena parte en sombra. No se pueden deducir de la foto las dimensiones de los obstáculos a ras de suelo.
+
+El contraste con las huellas del atlas detecta dos intersecciones en planta de la antigua alternativa con la finca 3244610CF9634S, Rambla Principal 106B. Ocupan 0,110 m de trazado en total, entre los metros 438,481 y 438,507 y entre los metros 447,190 y 447,274 desde la Vila. Esto explica por qué conviene contrastar la línea completa además de la rejilla de colisiones. No demuestra una penetración en la fachada real.
+
+La variante corregida pasa a 0,616 m de esa huella. No se detectan intersecciones con ninguna de las 953 huellas en los trece ensayos tras sustituir T2008 ni en las trece propuestas de la guía instalada desde la Vila. La distancia mínima a una huella en los 519,80 m del recorrido revisado es de 0,321 m.
+
+Para repetir, generar primero los registros de la guía y las alternativas con `--interior --pavimento --sur` en la prueba de Chrome. Guardar [t2008-2025.png](https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ortofoto_color_2025&STYLES=&FORMAT=image/png&CRS=EPSG:25831&BBOX=393140,4564125,393220,4564205&WIDTH=640&HEIGHT=640) y [t2008-topo.png](https://geoserveis.icgc.cat/icc_ct1m/wms/service?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=V21_PL,V22_PL,V21_LN,V22_LN&STYLES=&FORMAT=image/png&SRS=EPSG:25831&BBOX=393140,4564125,393220,4564205&WIDTH=500&HEIGHT=500) del ICGC en `explora/pruebas/`. Ejecutar `python trabajo/contraste_sur_b01.py`. Los fondos y los trazados se conservan solo en local.
