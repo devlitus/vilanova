@@ -30,6 +30,8 @@ La cobertura se comprueba por identificadores además de por totales, para detec
 
 **Base de trabajo:** 13 lotes y 953 referencias edificadas en el barrio. [Ficha y mapa de Centrevila](../atlas/fichas/B01.html)
 
+**Marcha comprobada en ambos sentidos.** Explora cubre 694 de 702 tramos entre sus extremos. El escritorio y la web central cubren 346 de los 350 que caben enteros en el recorte. [344 coinciden en las tres versiones](Marcha-web-central-B01.md), incluidos 22 con acceso restringido. Estas cifras miden la marcha virtual.
+
 - [x] **Implementación completada** según confirmación del responsable del proyecto.
 - [x] **Inventario de fachadas contrastado con el atlas.** Los [2.074 frentes](../fachadas/Frentes.csv) corresponden a 948 referencias distintas. Las [cinco restantes](../fachadas/SinModulo.csv) tienen [dictamen individual](../fachadas/Revision.csv). Los dos grupos cubren las 953 referencias de B01.
   - [x] Conciliar las 953 referencias de los 13 lotes con las tablas de fachadas.
