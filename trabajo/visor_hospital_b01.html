@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centrevila · Hospital y Mas de l’Artís</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:clamp(16px,4vw,48px);max-width:1160px;background:#f6f5f0;color:#163533;font:16px/1.5 system-ui}
+h1{font-size:clamp(24px,4vw,40px);margin:5px 0 20px;letter-spacing:-.04em}small{color:#49625e}
+main{display:grid;grid-template-columns:1.55fr 1fr;gap:26px}figure{margin:0}svg{display:block;width:100%;border-radius:8px;background:#e6e5dc}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}button{background:white;border:1px solid #aebdb6;border-radius:6px;padding:9px 14px;cursor:pointer;color:inherit;font-weight:600}
+button[aria-pressed=true]{background:#154f47;color:white}article{border-top:1px solid #bdcbc6;padding:14px 0}article p{margin:6px 0}
+strong{font-size:22px}label{display:block;margin-bottom:12px}input{accent-color:#154f47}a{color:#145c56}
+i{display:inline-block;width:28px;border-top:4px solid;margin:0 6px 4px 0}footer{margin-top:20px;font-size:14px}
+@media(max-width:730px){main{grid-template-columns:1fr;gap:12px}}
+</style>
+<small>CENTREVILA &nbsp; / &nbsp; B01 &nbsp; · &nbsp; HOSPITAL</small>
+<h1>El muro del Camí del Mas de l’Artís</h1>
+<main><figure><nav aria-label="Fondo del plano"><button>Vuelo 2025</button><button>Vuelo 2020</button><button>Topográfico</button></nav>
+<svg viewBox="0 0 500 500" role="img" aria-label="Cruce de Hospital con los dos puntos de mínima separación">
+<image id="base" width="500" height="500"/><g id="trazos"></g>
+<path d="M22 464v8h50v-8" stroke="white" fill="none" stroke-width="5"/><path d="M22 464v8h50v-8" stroke="black" fill="none" stroke-width="2"/>
+<text x="34" y="458" stroke="white" stroke-width="3" paint-order="stroke">5 m</text>
+</svg><small id="pie"></small></figure>
+<section>
+<label><input type="checkbox" checked id="capas"> Mostrar trazados y distancias</label>
+<article><strong>A · 0,49 m</strong><p>Del muro cartografiado al extremo del eje de Hospital. La línea de la calle termina antes de tocar el muro.</p></article>
+<article><strong>B · 1,06 m</strong><p>Del muro a la esquina de la huella catastral de la finca de Sant Josep 16. Aquí la separación entre ambos trazados es mínima.</p></article>
+<article><div><i style="border-color:#00bfb9"></i>Muro representado en el juego</div>
+<div><i style="border-top-style:dashed;border-color:#e35214"></i>Prolongación cartográfica sin modelar</div>
+<div><i style="border-color:#8350cd"></i>Eje de Hospital</div>
+<div><i style="border-color:#3464a7"></i>Huella catastral</div></article>
+<article>Ambas distancias proceden de cartografía. La anchura libre depende de la cara del muro, los obstáculos y los accesos a nivel de calle.</article>
+</section></main>
+<footer>Fuentes · <a href="https://www.icgc.cat/">ICGC</a> · <a href="https://www.openstreetmap.org/way/801981620">OpenStreetMap y colaboradores</a> · <a href="https://www.catastro.hacienda.gob.es/webinspire/">Dirección General del Catastro</a> · Norte arriba · ETRS89 / UTM 31N</footer>
+<script>
+const data=/*GEOMETRIA*/null
+const g=document.querySelector('#trazos')
+const ns='http://www.w3.org/2000/svg'
+function add(tag,attrs){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);g.append(el);return el}
+const buttons=[...document.querySelectorAll('button')]
+function show(i){
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))
+  document.querySelector('#base').setAttribute('href','hospital-'+['2025','2020','lineas'][i]+'.png')
+  document.querySelector('#pie').textContent=i===2?'ICGC · Cartografía topográfica 1:1.000 · Ventana de 50 m':'ICGC · Ortofoto territorial · Ventana de 50 m'
+  g.replaceChildren()
+  const pos=([x,y])=>[(x-393003)*10,(4565002-y)*10]
+  const im=document.querySelector('#base')
+  for(const key of ['x','y'])im.setAttribute(key,i===2?-130:0)
+  for(const key of ['width','height'])im.setAttribute(key,i===2?760:500)
+  for(const [key,color] of Object.entries({huella:'#3464a7',calle:'#8350cd',muro:'#00bfb9',cola:'#e35214',A:'#152d29',B:'#152d29'})){
+    const points=data[key].map(pos).join(' ')
+    for(const [stroke,w] of [['white',5],[color,3]])add('polyline',{points,fill:'none',stroke,'stroke-width':w,'stroke-dasharray':key==='cola'?'8 5':'none'})
+  }
+  for(const key of ['A','B']){
+    const [x,y]=pos(data[key][0]),tx=x+(key==='A'?-43:48),ty=y-44
+    add('path',{d:'M'+x+' '+y+' L'+tx+' '+ty,stroke:'#163533','stroke-width':2})
+    add('circle',{cx:tx,cy:ty,r:14,fill:'#163533',stroke:'white','stroke-width':2})
+    add('text',{x:tx,y:ty+5,fill:'white','text-anchor':'middle','font-weight':'bold'}).textContent=key
+  }
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i))
+document.querySelector('#capas').onchange=e=>g.style.display=e.target.checked?'':'none'
+show(0)
+</script></html>
