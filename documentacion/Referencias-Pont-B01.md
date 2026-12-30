@@ -6,6 +6,12 @@
 
 La [ficha 4497 del Inventari del Patrimoni Arquitectònic de Catalunya](https://invarquit.cultura.gencat.cat/card/4497) sitúa el portal y los restos de muralla en Plaça Llarga y Sant Antoni 2. La [tercera hoja del catálogo histórico](https://www.espaiinternet.org/unescogarraf/attachments/109_pla_especial_edificis_catalogats_r.pdf#page=3), revisada en la copia local, identifica A-21 como Casa Nin (Pont del Nin) en Sant Antoni 2. Coincide con la referencia del atlas `3349309CF9634N`. El [directorio del Ayuntamiento](https://www.vilanova.cat/directori/detall?id=40577) sitúa el monumento en el número 1. Se conserva esa discrepancia entre registros.
 
+## El eje del paso en el planeamiento
+
+El itinerario 2 del *Pla de millora urbana del nucli antic*, memoria de ordenación, página 13, enlaza Pau Casals con Sant Antoni, Plaça Llarga y Palmerar a través del portal. En la misma página, el Ayuntamiento identifica la Casa Nin como A-21 en Sant Antoni 2. Para localizar el edificio se usa el 2, coincidente con el atlas. Se mantiene el 1 como dirección de la ficha del monumento.
+
+El 31 de diciembre de 2026 se contrastó el texto indexado de la [memoria municipal](https://www.vilanova.cat/doc/doc_27585924_1.pdf#page=13). La descarga directa devolvió una página de error municipal. La memoria describe una propuesta de prioridad peatonal y ciclista. Sirve para identificar por dónde debería pasar el recorrido histórico, pero no acredita el gálibo, la rasante ni la ejecución de la propuesta. El rodeo de T2011 sigue siendo una alternativa exterior y queda pendiente verificar el cruce directo.
+
 ## Cinco vistas comprobadas
 
 Se revisaron las cinco fotografías de Albert Esteves en la [galería Portal del Nin de Pobles de Catalunya](https://www.poblesdecatalunya.cat/element.php?e=771). El orden corresponde a las miniaturas de izquierda a derecha. Las fechas proceden de los pies de foto. Los nombres de los lados se asignan por el perfil del arco y la posición del fragmento de muralla.
