@@ -28,7 +28,7 @@ La cobertura se comprueba por identificadores además de por totales, para detec
 
 ### Fase 01 · Centrevila (B01)
 
-**Base de trabajo:** 13 lotes y 953 referencias edificadas en el barrio. [Ficha y mapa de Centrevila](../atlas/fichas/B01.html)
+**Base de trabajo:** 13 lotes y 953 referencias edificadas en el barrio. [Ficha y mapa de Centrevila](../atlas/fichas/B01.html) · [Fotos y visor de Centrevila](Fotos-Centrevila.html)
 
 **Marcha comprobada en ambos sentidos.** Explora cubre 694 de 702 tramos entre sus extremos. El escritorio y la web central cubren 346 de los 350 que caben enteros en el recorte. [344 coinciden en las tres versiones](Marcha-web-central-B01.md), incluidos 22 con acceso restringido. Estas cifras miden la marcha virtual.
 
