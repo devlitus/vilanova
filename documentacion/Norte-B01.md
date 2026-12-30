@@ -53,6 +53,6 @@ Se probó una alternativa para cada destino. La búsqueda favorece la máscara d
 | T2110 | 93,81 | 0,60 | 73,023 |
 | T2111 | 343,50 | 0,60 | 71,336 |
 
-En Chrome las 13 idas y vueltas sumaron 12.242,18 m y 244.848 pasos sin colisiones. El mayor salto de cota fue 9,49 mm por paso. Se comprobó la cobertura de cada línea por el perímetro y el retorno continuo al origen. Quedan por revisar los huecos de T1911 y T2008. Este último llega a Y −291,50 m, más allá del límite sur de la máscara central en Y −250 m. Las alternativas no sustituyen al botón «Ruta a pie» ni acreditan permisos.
+En Chrome las 13 idas y vueltas sumaron 12.242,18 m y 244.848 pasos sin colisiones. El mayor salto de cota fue 9,49 mm por paso. Se comprobó la cobertura de cada línea por el perímetro y el retorno continuo al origen. El [contraste de superficies](Huecos-viales-B01.md) sitúa los huecos de T1911 en áreas peatonales y deja 14,047 m por sentido sin respaldo geométrico suficiente en T2008. Este último llega a Y −291,50 m, más allá del límite sur de la máscara central en Y −250 m. Las alternativas no sustituyen al botón «Ruta a pie» ni acreditan permisos.
 
 Para reproducir el control con los datos locales, ejecutar `node trabajo/norte_b01.mjs --todos`, `node app/proyecto/pruebas/marcha-chrome-b01.mjs --interior --pavimento --lotes` y `python trabajo/alternativas_guia_b01.py`. El último comando verifica los hashes del juego, los destinos, las distancias y las intersecciones sobre las líneas completas.
