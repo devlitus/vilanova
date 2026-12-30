@@ -29,3 +29,20 @@ El mayor intervalo pendiente mide 2,738 m y se encuentra entre los metros 439,28
 En la raíz del proyecto, ejecutar `node trabajo/norte_b01.mjs --todos` para regenerar el registro local y luego `python -X utf8 trabajo/huecos_viales_b01.py`. El [control](../trabajo/huecos_viales_b01.py) reconstruye las líneas de cada hueco conservando todos los giros y contrasta los dos sentidos en las coordenadas del juego.
 
 Fuentes locales de [OpenStreetMap y sus colaboradores, ODbL](https://www.openstreetmap.org/copyright). El extracto `global/fuentes/ejes.json` es del 19 de diciembre de 2026. En `app/proyecto/geodatos/centro.osm`, sin fecha de extracción en su cabecera, la relación de la Vila consta en versión 7 del 22 de diciembre de 2024.
+
+## Continuidad de la alternativa sur · 30 de diciembre de 2026
+
+Se conservan los primeros 419,85 m desde la Vila, el destino exacto en Josep Llanza y el margen exigido de 1,90 m a los ejes restringidos. La nueva línea sustituye los 95,65 m finales de ida por 99,95 m. **Los 14,047 m sin cobertura pasan a cero en el nuevo trazado**. El resultado corresponde a la unión de las mismas bandas viarias y el área peatonal de la Rambla. El ensayo anterior sigue disponible para reproducir la comparación. La guía instalada del juego no cambia.
+
+| Tramo sur por sentido | Metros |
+| --- | ---: |
+| Área peatonal de la Rambla | 19,323 |
+| Bandas de ejes peatonales fuera de esa área | 76,325 |
+| Banda de acceso estimado | 4,302 |
+| Sin cobertura | 0,000 |
+
+El [control](../trabajo/sur_b01.py) usa una rejilla de búsqueda de 10 cm en la ventana sur. Mantiene la máscara de colisiones litoral de 50 cm, descuenta las huellas de edificio y elimina cinco capas ortogonales de nodos antes de buscar la conexión. Comprueba después las líneas completas. El recorrido queda a 0,480 m o más del límite de Centrevila con redondeo al milímetro y a 1,903 m del eje restringido más cercano. La distancia mínima desde la parte nueva al borde de la unión de bandas recortada es de 0,229 m. Los anchos heredados son cartográficos. Falta acreditar el paso real y en particular el acceso de los 4,302 m estimados.
+
+El controlador de Explora completó 519,80 m y 10.396 pasos por sentido. La ida y el regreso continuos acumularon 1.039,60 m sin colisiones, con un salto de cota máximo de 2,451 mm por paso. Chrome confirmó los resultados y las 1.454 comparaciones de regresión coincidieron. Las dos marchas en primera persona por los 99,95 m del sur con W simulada y giro automático emplearon 760 fotogramas cada una. La ida terminó con el rótulo Carrer de Josep Llanza y la vuelta en Rambla Principal.
+
+Después de generar las alternativas previas, ejecutar `python trabajo/sur_b01.py` y `node app/proyecto/pruebas/marcha-chrome-b01.mjs --sur`. Las líneas, los registros del controlador y las capturas quedan en local en `explora/pruebas/`.

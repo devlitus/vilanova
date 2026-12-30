@@ -10,6 +10,7 @@
  * --santa compara el desvío de Santa Eulàlia con un inicio 1 cm hacia el interior.
  * --rodeo prueba la alternativa de rodeo_sant_antoni_b01.mjs al Pont del Nin.
  * --portales verifica las cinco aproximaciones de aproximaciones_portales_b01.mjs.
+ * --sur recorre la alternativa corregida de T2008 desde la Vila y vuelve.
  * --pavimento comprueba los 13 recorridos de norte_b01.mjs --todos.
  * --lotes reproduce las once rutas de ejes y los dos trazados de norte_b01.mjs.
  * --guia compara el planificador general anterior con guia_lotes_b01.mjs.
@@ -332,6 +333,15 @@ try {
    assert.deepEqual(paths.map(t=>t.ficha).sort(),['A-36','A-37','A-59','A-72','A-75'])
    const metrics=r=>({steps:r.pasos,metres:r.metros,jump:r.salto})
    await roundTrips('portales',paths.map(({ficha:id,xy,a,b})=>({id,xy,a:metrics(a),b:metrics(b)})))
+ }
+ if(process.argv.includes('--sur')){
+   const r=json('sur')
+   assert.equal(r.id,'B01-T2008')
+   const previous=json('pavimento').find(t=>t.id===r.id)
+   for(const i of [0,-1])assert.deepEqual(r.xy.at(i),previous.xy.at(i))
+   await roundTrips('sur',[r])
+   assert.deepEqual(r.xy.slice(-r.sur.length),r.sur)
+   samples['T2008-sur']=r.sur
  }
  if(process.argv.includes('--pavimento')){
    const paths=json('pavimento')
