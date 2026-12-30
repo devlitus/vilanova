@@ -2,6 +2,8 @@
 
 **27 de diciembre de 2026 · B01-T2011.** Hay evidencia del paso bajo el edificio. En la copia distribuida de Explora una pared cierra cada boca. El ensayo aislado permite recorrer el eje en ambos sentidos al modificar la colisión en memoria. Faltan las dimensiones libres del arco y la comprobación de campo. La entrega conserva el bloqueo descrito en [Encuentros de B01](Encuentros-B01.md).
 
+La [revisión de cinco fotografías y la ficha A-21](Referencias-Pont-B01.md) distingue las dos bocas y confirma que la dirección de la finca se corresponde con Sant Antoni 2.
+
 ## Identificación y geometría de origen
 
 El [Ayuntamiento](https://www.vilanova.cat/directori/detall?id=40577) sitúa el Pont del Nin o del Negrell en el número 1 del carrer de Sant Antoni. La [guía de turismo, páginas 26–27](https://vilanovaturisme.cat/doc/doc_10604379.pdf#page=14) lo identifica desde Plaça Llarga. [Pobles de Catalunya](https://www.poblesdecatalunya.cat/element.php?e=771) lo documenta en esa calle con referencias fotográficas de 2006 y 2017. El atlas asocia la finca `3349309CF9634N` al **número 2**. La correspondencia del cruce se establece por posición y eje viario. La numeración del monumento y la de la finca se conservan por separado.
