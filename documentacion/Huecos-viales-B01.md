@@ -77,3 +77,5 @@ La [acera de Josep Llanza](https://www.openstreetmap.org/way/680994107), la [ace
 Las tres posiciones están dentro de la banda de la acera y fuera de la banda residencial de 3 m de ancho. Es una comprobación virtual. No prueba la situación física de la acera ni un recorrido guiado completo con teclado desde la Vila. La prueba de los 519,80 m hasta el destino exacto sigue contabilizando el acceso estimado.
 
 Para repetir con los datos locales de la alternativa sur, ejecutar `node app/proyecto/pruebas/marcha-chrome-b01.mjs --acera` y `python trabajo/acera_b01.py`. El segundo comando valida la versión del paquete y las tres posiciones frente a la red. Los registros y las capturas quedan en `explora/pruebas/chrome-b01/`.
+
+Después de ejecutar la prueba de llegada, repetir `python trabajo/contraste_sur_b01.py`. En el [visor de T2008](../explora/pruebas/Sur-B01.html), **Ampliar la llegada** centra la vista en el destino y muestra el radio de 3 m, las posiciones registradas y los enlaces a las tres capturas locales. Los avisos de 50 y 90 ms coinciden en el plano. El aumento cambia la escala de visualización sin añadir precisión a la ortofoto.

@@ -2,6 +2,7 @@
 from tramos_b01 import metric, np, read, root, sh, shape
 from shapely.ops import substring
 import json
+import hashlib
 
 atlas = read('atlas/datos/atlas.json')
 def local(geom):
@@ -41,5 +42,14 @@ print('Perímetro',new.distance(boundary.boundary))
 data = dict(anterior=pixels(substring(first,408,first.length)),
             nueva=pixels(substring(new,408,new.length)),
             finca=pixels(buildings[ref].exterior))
+record=root/'explora/pruebas/chrome-b01/acera.json'
+if record.exists():
+    test=json.loads(record.read_bytes())
+    assert test['sha256']==hashlib.sha256((root/'explora/juego.js').read_bytes()).hexdigest()
+    assert len(test['trials'])==3
+    for t in test['trials']:
+        point=sh.Point(t['x'],t['y'])
+        assert t['closed'] and point.distance(new)<1e-7 and point.distance(sh.Point(new.coords[-1]))<3
+    data['avisos']=[pixels(sh.Point(t['x'],t['y']))[0] for t in test['trials']]
 page = (root/'trabajo/visor_sur_b01.html').read_text('utf8')
 (root/'explora/pruebas/Sur-B01.html').write_text(page.replace('/*DATOS*/null',json.dumps(data)),encoding='utf8')

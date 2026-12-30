@@ -15,8 +15,8 @@ a{color:#145c56}i{display:inline-block;width:25px;border-top:4px solid;margin:0 
 <svg viewBox="0 0 640 640" role="img" aria-label="Comparación de recorridos sobre cartografía del ICGC">
 <image id="base" width="640" height="640" href="t2008-2025.png"/>
 <g id="trazos"></g>
-<path d="M22 600v8h80v-8" stroke="white" fill="none" stroke-width="6"/><path d="M22 600v8h80v-8" stroke="black" fill="none" stroke-width="2"/>
-<text x="40" y="593" stroke="white" stroke-width="4" paint-order="stroke">10 m</text>
+<g id="marcas"></g><g id="escala"><path d="M22 600v8h80v-8" stroke="white" fill="none" stroke-width="6"/><path d="M22 600v8h80v-8" stroke="black" fill="none" stroke-width="2"/>
+<text x="40" y="593" stroke="white" stroke-width="4" paint-order="stroke">10 m</text></g>
 </svg>
 <small>ICGC · Norte arriba · Ventana de 80 m por lado</small></figure>
 <section>
@@ -27,6 +27,11 @@ a{color:#145c56}i{display:inline-block;width:25px;border-top:4px solid;margin:0 
 <label><input type="checkbox" checked value="nueva"><i style="color:#008e79"></i>Nueva alternativa</label>
 <label><input type="checkbox" value="anterior"><i style="color:#d84612;border-top-style:dashed"></i>Alternativa anterior</label>
 <label><input type="checkbox" value="finca" checked><i style="color:#6941c4"></i>Rambla Principal 106B</label></fieldset>
+<div id="detalle" hidden>
+<button type="button" aria-pressed="false" style="border:0;background:#154f47;color:white;padding:10px 15px;border-radius:6px;cursor:pointer">Ampliar la llegada</button>
+<p>El círculo azul marca los 3 m de radio alrededor del destino. Los puntos amarillos muestran el aviso de llegada en Chrome. Dos de los tres ensayos coinciden.</p>
+<small>Capturas del aviso · <a href="chrome-b01/acera-25.jpg">25 ms</a> · <a href="chrome-b01/acera-50.jpg">50 ms</a> · <a href="chrome-b01/acera-90.jpg">90 ms</a></small>
+</div>
 <p>Activa el trazado anterior para comparar el giro en la esquina. La nueva línea evita la huella catastral y conserva la llegada a Josep Llanza.</p>
 <p>Las sombras ocultan parte del firme. La cartografía permite comparar trazados, pero no confirma la anchura real de la acera.</p>
 <p>Capturas del juego · <a href="chrome-b01/T2008-sur-ida.jpg">Llegada a Josep Llanza</a> · <a href="chrome-b01/T2008-sur-vuelta.jpg">Regreso a la Rambla</a></p>
@@ -48,4 +53,31 @@ for(const [key,color] of Object.entries({finca:'#6941c4',nueva:'#008e79',anterio
  toggle.onchange()
 }
 for(const radio of document.querySelectorAll('[name=map]'))radio.onchange=()=>document.querySelector('#base').setAttribute('href','t2008-'+radio.value+'.png')
+if(data.avisos){
+ document.querySelector('#detalle').hidden=false
+ const [x,y]=data.nueva.at(-1)
+ function circle(cx,cy,r,fill,stroke,width){
+  const node=document.createElementNS(ns,'circle')
+  for(const [k,v] of Object.entries({cx,cy,r,fill,stroke,'stroke-width':width}))node.setAttribute(k,v)
+  document.querySelector('#marcas').append(node)
+  return node
+ }
+ circle(x,y,24,'#1c63e322','#1c63e3',1)
+ circle(x,y,3,'#1c63e3','white',1)
+ const dots=data.avisos.map(([u,v])=>circle(u,v,3,'#ffe05b','#163533',1))
+ const btn=document.querySelector('button')
+ btn.onclick=()=>{
+  const zoom=btn.getAttribute('aria-pressed')==='false'
+  btn.setAttribute('aria-pressed',String(zoom))
+  btn.textContent=zoom?'Ver recorrido':'Ampliar la llegada'
+  document.querySelector('svg').setAttribute('viewBox',zoom?[x-65,y-75,130,130].join(' '):'0 0 640 640')
+  document.querySelector('#escala').style.display=zoom?'none':''
+  document.querySelector('figure small').textContent='ICGC · Norte arriba · Ventana de '+(zoom?'16,25':'80')+' m por lado'
+  for(const dot of dots){
+   dot.setAttribute('r',zoom?0.65:3)
+   dot.setAttribute('stroke-width',zoom ? .2 : 1)
+  }
+  for(const line of document.querySelectorAll('polyline'))line.setAttribute('vector-effect',zoom?'non-scaling-stroke':'none')
+ }
+}
 </script></html>
