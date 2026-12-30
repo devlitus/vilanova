@@ -56,3 +56,24 @@ El contraste con las huellas del atlas detecta dos intersecciones en planta de l
 La variante corregida pasa a 0,616 m de esa huella. No se detectan intersecciones con ninguna de las 953 huellas en los trece ensayos tras sustituir T2008 ni en las trece propuestas de la guía instalada desde la Vila. La distancia mínima a una huella en los 519,80 m del recorrido revisado es de 0,321 m.
 
 Para repetir, generar primero los registros de la guía y las alternativas con `--interior --pavimento --sur` en la prueba de Chrome. Guardar [t2008-2025.png](https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ortofoto_color_2025&STYLES=&FORMAT=image/png&CRS=EPSG:25831&BBOX=393140,4564125,393220,4564205&WIDTH=640&HEIGHT=640) y [t2008-topo.png](https://geoserveis.icgc.cat/icc_ct1m/wms/service?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=V21_PL,V22_PL,V21_LN,V22_LN&STYLES=&FORMAT=image/png&SRS=EPSG:25831&BBOX=393140,4564125,393220,4564205&WIDTH=500&HEIGHT=500) del ICGC en `explora/pruebas/`. Ejecutar `python trabajo/contraste_sur_b01.py`. Los fondos y los trazados se conservan solo en local.
+
+## Aviso de llegada en Josep Llanza · 30 de diciembre de 2026
+
+**El juego reconoce la llegada a T2008 desde la banda de la acera de Josep Llanza.** La posición exacta del destino sigue en el eje residencial a efectos del inventario. Está a 0,488 m de su línea central y a 1,737 m de la unión de las bandas peatonales y el área de la Rambla. Ningún itinerario contenido íntegramente en esas bandas puede terminar en ese punto. El destino y la guía de Explora se han conservado.
+
+La [acera de Josep Llanza](https://www.openstreetmap.org/way/680994107), la [acera de l’Havana](https://www.openstreetmap.org/way/680994106) y el [paso del cruce](https://www.openstreetmap.org/way/679009877) se encuentran en el [nodo 6357797051](https://www.openstreetmap.org/node/6357797051). El [eje residencial](https://www.openstreetmap.org/way/98003525) indica aceras a ambos lados. La [respuesta municipal sobre el espejo del cruce, página 5](https://www.vilanova.cat/doc/doc_61862525.pdf#page=5) identifica la esquina. Ninguna de esas referencias mide el ancho libre actual. Se mantiene la anchura de ensayo de 2,10 m para las aceras.
+
+### Dos pruebas independientes en Chrome
+
+1. Desde la Vila se recorrieron los primeros 513,50 m de la alternativa y se volvió sobre la misma línea sin reiniciar la posición. Fueron 20.540 pasos, 1.027 m y cero colisiones. Los 93,65 m del tramo sur hasta esa parada quedan dentro del área de la Rambla y las bandas peatonales con 0,452 m de margen mínimo. Se omiten los últimos 6,30 m de la alternativa exacta, incluidos los 4,302 m de acceso estimado.
+2. En la última recta, a 3,80 m de la parada de ensayo, se abrió el menú B y se eligió «Ruta a pie» a T2008. Se dirigió W por esa recta y se comprobó el aviso real de llegada y el cierre de la guía. Se repitió con tres intervalos de animación impuestos. La guía comprueba la distancia después de acumular más de 0,80 m de movimiento y reconoce el destino por debajo de 3 m. La posición del aviso puede variar al venir desde más lejos.
+
+| Intervalo | Distancia al destino al aparecer el aviso | Al eje de acera | Al eje residencial |
+| --- | ---: | ---: | ---: |
+| 25 ms | 2,816 m | 0,371 m | 2,586 m |
+| 50 ms | 2,766 m | 0,484 m | 2,416 m |
+| 90 ms | 2,766 m | 0,484 m | 2,416 m |
+
+Las tres posiciones están dentro de la banda de la acera y fuera de la banda residencial de 3 m de ancho. Es una comprobación virtual. No prueba la situación física de la acera ni un recorrido guiado completo con teclado desde la Vila. La prueba de los 519,80 m hasta el destino exacto sigue contabilizando el acceso estimado.
+
+Para repetir con los datos locales de la alternativa sur, ejecutar `node app/proyecto/pruebas/marcha-chrome-b01.mjs --acera` y `python trabajo/acera_b01.py`. El segundo comando valida la versión del paquete y las tres posiciones frente a la red. Los registros y las capturas quedan en `explora/pruebas/chrome-b01/`.

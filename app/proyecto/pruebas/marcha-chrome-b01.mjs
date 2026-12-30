@@ -10,6 +10,7 @@
  * --santa compara el desvío de Santa Eulàlia con un inicio 1 cm hacia el interior.
  * --rodeo prueba la alternativa de rodeo_sant_antoni_b01.mjs al Pont del Nin.
  * --portales verifica las cinco aproximaciones de aproximaciones_portales_b01.mjs.
+ * --acera verifica el aviso de llegada a T2008 antes del tramo residencial.
  * --sur recorre la alternativa corregida de T2008 desde la Vila y vuelve.
  * --pavimento comprueba los 13 recorridos de norte_b01.mjs --todos.
  * --lotes reproduce las once rutas de ejes y los dos trazados de norte_b01.mjs.
@@ -458,6 +459,67 @@ try {
    }
    save('interior',{routes})
    console.log('Guía interior',routes.length,routes.reduce((n,r)=>n+2*r.length,0))
+ }
+ if(process.argv.includes('--acera')){
+   const r=json('sur')
+   const goals=JSON.parse(read('datos/puntos.json')).filter(p=>p.lot.startsWith('B01-')).sort((a,b)=>b.walk[1]-a.walk[1])
+   const index=goals.findIndex(p=>p.lot===r.id)
+   assert(index>=0 && r.id==='B01-T2008')
+   const goal=goals[index]
+   assert.deepEqual(r.xy.at(-1),goal.walk.slice(0,2))
+   const i=r.xy.findIndex(([x,y])=>x===-60.1 && y===-288.8)
+   assert(i>0)
+   const xy=r.xy.slice(0,i+1)
+   const [start,end]=xy.slice(-2)
+   assert.deepEqual(start,[-56.3,-288.8])
+   const runs=await page.evaluate(xy=>{
+     const player={x:xy[0][0],y:xy[0][1]}
+     const pair=[false,true].map(reverse=>window.runB01({xy,id:'T2008-acera',tipo:'Acera'},reverse,player))
+     return {pair,error:Math.hypot(player.x-xy[0][0],player.y-xy[0][1])}
+   },xy)
+   assert(runs.error<1e-8)
+   for(const t of runs.pair)assert(t.state==='Directo' && !t.hits && Math.abs(t.metres-513.5)<1e-6)
+   const trials=[]
+   for(const dt of [.025,.05,.09]){
+     await page.evaluate(([x,y])=>{
+       const {player:p,locate,redraw}=window.probe
+       window.tickB01=()=>0
+       Object.assign(p,{x,y,first:true,fwd:0,side:0})
+       locate();redraw()
+     },start)
+     await page.keyboard.press('b')
+     await page.locator('[data-ruta="'+(index+1)+'"]').click()
+     await page.locator('#guide').waitFor({timeout:5000})
+     assert((await page.locator('#guide').innerText()).includes(goal.name))
+     await page.evaluate(()=>{document.querySelector('#toast').hidden=true})
+     await page.keyboard.down('w')
+     await page.evaluate(({dt,end})=>{
+       const {player:p}=window.probe
+       const guide=document.querySelector('#guide'),toast=document.querySelector('#toast')
+       window.aceraResult=null
+       let frames=0
+       window.tickB01=()=>{
+         if(window.aceraResult)return 0
+         if(guide.hidden || p.x<=end[0]+1e-8 || frames>100){
+           window.aceraResult={dt,frames,x:p.x,y:p.y,notice:toast.hidden?'':toast.textContent,closed:guide.hidden}
+           return 0
+         }
+         p.yaw=-Math.PI/2
+         frames++
+         return Math.min(dt,(p.x-end[0])/2)
+       }
+     },{dt,end})
+     await page.waitForFunction(()=>window.aceraResult)
+     await page.keyboard.up('w')
+     const t=await page.evaluate(()=>window.aceraResult)
+     t.distance=Math.hypot(goal.walk[0]-t.x,goal.walk[1]-t.y)
+     console.log('Acera',t)
+     assert(t.closed && t.notice==='Has llegado · '+goal.name && t.distance<3)
+     assert(t.x>=end[0]-1e-8 && t.x<start[0] && Math.abs(t.y-end[1])<1e-8)
+     trials.push(t)
+     await page.screenshot({path:path(dir+'acera-'+Math.round(dt*1000)+'.jpg'),quality:90})
+   }
+   save('acera',{xy,runs,trials})
  }
  const rendered=[]
  for(const [name,route] of Object.entries(samples))for(const reverse of [false,true]){
