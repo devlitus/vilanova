@@ -52,3 +52,22 @@ Para localizar posibles remates se aplicó una segunda prueba más exigente. Se 
 | A-53 · Cotxes 6 | 15 | 5,56 m | El grupo alcanza tres cuerpos. |
 
 La torre de [Casa Nin](https://www.poblesdecatalunya.cat/element.php?e=772) ilustra el límite del método. La [descripción de 2020](https://joandalmaujuscafresa.blogspot.com/2020/01/casa-nin-portal-den-nin-den-negrell-nin.html) distingue una torre a cuatro aguas, laterales inclinados y una azotea plana sobre el portal. Una torre ya representada por un cuerpo alto puede pasar el filtro sin que se haya reproducido su forma. En A-25, los cuerpos 5 y 6 presentan diferencias interiores de 9,31 y 7,95 m de mediana. Solo se conservó la fachada en la [demolición de principios de los noventa](https://joandalmaujuscafresa.blogspot.com/2023/05/casa-antoni-miro-i-pascual-vilanova-i.html). El alzado antiguo no resuelve la cubierta actual.
+
+### A-40 · Perfil de Rambla Principal 65
+
+El [catálogo histórico](https://www.espaiinternet.org/unescogarraf/attachments/109_pla_especial_edificis_catalogats_r.pdf) identifica aquí Casa Ramon Tomàs, Cal Peruano. La [descripción de septiembre de 2026](https://joandalmaujuscafresa.blogspot.com/2026/09/casa-ramon-tomas-cal-peruano-vilanova-i.html) documenta la ampliación de 1995–1996 y describe buhardilla, tejado a dos aguas y caja de escalera saliente.
+
+La discrepancia afecta a **las 134 celdas del cuerpo 2**, incluidas las 92 situadas al menos a un metro del contorno. El generador descartó la mediana de 17,449 m porque, al restar la base de 1,288 m, resultaban 16,161 m de altura. Su límite para tres plantas es 14,25 m. Aplicó 9,75 m de altura y dejó la cubierta a Z 11,038 m, **6,411 m por debajo de la mediana**.
+
+El 31 de diciembre de 2026 se consultó la [capa de edificios del ICGC](https://geoserveis.icgc.cat/servei/catalunya/elevacions-territorial/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=model-elevacions-terreny-edificis-catalunya-lidar-1m-2021-2023&QUERY_LAYERS=model-elevacions-terreny-edificis-catalunya-lidar-1m-2021-2023&CRS=EPSG:25831&BBOX=392000,4563900,394000,4565900&WIDTH=2000&HEIGHT=2000&STYLES=&FORMAT=image/tiff&INFO_FORMAT=application/json&I=1195&J=1633) en Y 4564266,5 m. Para repetir el perfil, cambiar I por 1189, 1192, 1195, 1198, 1201 y 1204. Se restan 14,10 m para comparar con la tabla de alturas.
+
+| X en EPSG 25831 (m) | Cuerpo | ICGC (m) | Z local (m) | Diferencia con el plano (m) |
+|---:|---:|---:|---:|---:|
+| 393189,5 | 2 | 31,034 | 16,934 | 5,896 |
+| 393192,5 | 2 | 31,854 | 17,754 | 6,716 |
+| 393195,5 | 2 | 32,340 | 18,240 | 7,202 |
+| 393198,5 | 2 | 31,482 | 17,382 | 6,344 |
+| 393201,5 | 2 | 30,584 | 16,484 | 5,446 |
+| 393204,5 | 3 | 23,212 | 9,112 | 4,413 |
+
+Los cinco primeros puntos muestran un ascenso y un descenso compatibles con los dos faldones. El sexto cae en el cuerpo oriental más bajo. La sección no fija por sí sola el eje de la cumbrera ni la situación de la escalera. Corregir todo el inmueble con un único plano borraría el desnivel entre cuerpos.
