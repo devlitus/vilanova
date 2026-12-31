@@ -1,9 +1,7 @@
 /** Contrasta los mismos destinos del ensayo revisado. No recompila Explora. */
 import assert from 'node:assert/strict'
-import {readFileSync,writeFileSync} from 'node:fs'
-import {fileURLToPath} from 'node:url'
-import {createHash} from 'node:crypto'
-import {chromium} from 'playwright-core'
+import {writeFileSync} from 'node:fs'
+import {verificarMarcha} from './verificar-marcha-b01.mjs'
 import {dist,file,json,origen,run,streets} from '../../../trabajo/accesos_b01.mjs'
 
 const original=json('explora/pruebas/accesos-revisado-b01.json')
@@ -94,69 +92,6 @@ assert.equal(antes.fuera.toFixed(2),'318.66')
 assert(despues.fuera<65)
 console.log({antes,despues})
 
-// Exponer en memoria solo las dos funciones del paquete necesarias para reproducir la marcha.
-const bundle=readFileSync(file('explora/juego.js'),'utf8')
-const sha256=createHash('sha256').update(bundle).digest('hex')
-const unique=pattern=>{
-  const matches=[...bundle.matchAll(pattern)]
-  assert.equal(matches.length,1,'Revisar la sonda de Explora')
-  return matches[0]
-}
-const [anchor]=unique(/let [\w$]+=location\.hash\.slice\(1\)/g)
-const [,walk,grid]=unique(/([\w$]+)\(([\w$]+),([\w$]+),\3\.yaw,\3\.fwd,\3\.side,[\w$]+\*\(\3\.run\?5\.8:2\)\)/g)
-const probe=bundle.replace(anchor,()=>'window.paseo={walk:'+walk+',streets:'+grid+'};'+anchor)
-const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']})
-try{
-  const page=await browser.newPage()
-  const errors=[]
-  page.on('pageerror',e=>errors.push(e.message))
-  page.on('requestfailed',r=>errors.push(r.url()))
-  await page.route('**/*',r=>{
-    const url=new URL(r.request().url()),name=url.pathname.slice(1)
-    if(url.origin!=='http://127.0.0.1' || !/^(?:Explorar\.html|juego\.js|src\/style\.css|datos\/[\w-]+\.(?:png|js|jpg))$/.test(name))
-      return r.abort()
-    if(name==='juego.js')return r.fulfill({contentType:'text/javascript',body:probe})
-    return r.fulfill({path:fileURLToPath(file('explora/'+name))})
-  })
-  await page.goto('http://127.0.0.1/Explorar.html')
-  await page.waitForFunction(()=>window.paseo && document.querySelector('#hud')?.hidden===false)
-  const cases=[...original.map(r=>({ref:r.ref,xy:r.ida,...r.prueba})),...paths]
-  const chrome=await page.evaluate(routes=>{
-    const {walk,streets}=window.paseo
-    return routes.map(({ref,xy})=>{
-      const p={x:xy[0][0],y:xy[0][1]}
-      function test(line){
-        let pasos=0,metros=0,fuera=0,salto=0,z=streets.height(p.x,p.y)
-        for(const [x,y] of line.slice(1)){
-          while(Math.hypot(x-p.x,y-p.y)>1e-8){
-            const step=Math.min(.05,Math.hypot(x-p.x,y-p.y))
-            const moved=walk(streets,p,Math.atan2(x-p.x,p.y-y),1,0,step)
-            const next=streets.height(p.x,p.y)
-            if(++pasos>100000 || !streets.free(p.x,p.y) || moved<step-1e-10 || !Number.isFinite(next))
-              throw Error('Marcha interrumpida '+ref)
-            metros+=moved
-            salto=Math.max(salto,Math.abs(next-z))
-            z=next
-            if(!streets.pav[(1000+Math.round(p.y*4))*3601+2400+Math.round(p.x*4)])fuera+=moved
-          }
-        }
-        return {pasos,metros,fuera,salto,fin:[p.x,p.y]}
-      }
-      return {ref,ida:test(xy),vuelta:test(xy.toReversed())}
-    })
-  },cases.map(({ref,xy})=>({ref,xy})))
-  assert.deepEqual(errors,[])
-  assert.equal(chrome.length,cases.length)
-  for(const [i,t] of chrome.entries()){
-    const r=cases[i]
-    assert.equal(t.ref,r.ref)
-    for(const s of ['ida','vuelta']){
-      assert.equal(t[s].pasos,r[s].pasos)
-      assert(dist(t[s].fin,r.xy.at(s==='ida'?-1:0))<1e-8)
-      for(const k of ['metros','fuera','salto'])assert(Math.abs(t[s][k]-r[s][k])<1e-6,r.ref+' '+s+' '+k)
-    }
-  }
-  const result={sha256,version:browser.version(),antes,despues,paths,chrome}
-  writeFileSync(file('explora/pruebas/desvios-patrimonio-b01.json'),JSON.stringify(result,null,2)+'\n')
-  console.log('Chrome',result.version,sha256,chrome.length*2,'trayectos')
-}finally{await browser.close()}
+const cases=[...original.map(r=>({ref:r.ref,xy:r.ida,...r.prueba})),...paths]
+const result={...await verificarMarcha(cases),antes,despues,paths}
+writeFileSync(file('explora/pruebas/desvios-patrimonio-b01.json'),JSON.stringify(result,null,2)+'\n')

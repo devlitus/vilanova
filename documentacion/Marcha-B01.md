@@ -51,7 +51,9 @@ Los archivos de evidencia se guardan en `explora/pruebas/`.
 
 ## Circuitos continuos en Chrome
 
-**28 de diciembre de 2026.** Explora completó 1.326 recorridos dirigidos sobre 663 tramos, repartidos en 15 circuitos independientes. El mayor une **625 tramos en 12 lotes**. El lote T1912 solo aparece en el tercer circuito. Queda por comprobar cómo llegar desde la red principal a las otras 14 agrupaciones. Que dos grupos no compartan un extremo de eje admisible no implica que haya una pared entre ellos.
+**28 de diciembre de 2026.** Explora completó 1.326 recorridos dirigidos sobre 663 tramos, repartidos en 15 circuitos independientes. El mayor une **625 tramos en 12 lotes**. El lote T1912 solo aparece en el tercer circuito.
+
+**31 de diciembre de 2026.** Se probaron [enlaces de ida y vuelta a los 14 circuitos secundarios](Enlaces-circuitos-B01.md). Quedan pendientes de validación los cruces de la Bomba y las zonas sin cobertura viaria.
 
 | Circuito | Tramos | De acceso estimado | Marcha total (m) | Localización |
 |---|---:|---:|---:|---|
