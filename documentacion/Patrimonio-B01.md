@@ -33,3 +33,22 @@ El 27 de diciembre de 2026 se revisaron las [nuevas posiciones de observación](
 | A-72 · Casa Bolet | La [ficha de Pàdua 14](https://vilanova.blog/wp-content/uploads/2024/01/la-Vilanova-esclavista.pdf#page=54) destaca una pequeña tribuna. Se aprecia el arco del portal y el vuelo del balcón. La perspectiva a 1,72 m del frente impide verificar la tribuna. Buscar una vista oblicua dentro de B01. |
 
 El cambio de punto de vista ha despejado los cuatro encuadres de planta baja. La marcha hasta una posición libre y la presencia de una puerta dibujada no acreditan un paso público.
+
+## Cubiertas de las 48 fincas candidatas · 31 de diciembre de 2026
+
+El [control de cubiertas](../trabajo/cubiertas_patrimonio_b01.py) reprodujo los recuentos y las medianas disponibles de las 216 partes sobre rasante de las 48 fincas. Otras cinco partes tienen cero plantas. El control usa 14.967 centros de celda de la hoja local mds21 del [ICGC](https://geoserveis.icgc.cat/servei/catalunya/elevacions-territorial/wms?SERVICE=WMS&REQUEST=GetCapabilities), ciclo 2021–2023. Es la misma fuente del generador. El resultado mide lo que se pierde al asignar una altura uniforme a cada cuerpo. Las piezas singulares superpuestas en el juego necesitan revisión aparte.
+
+De los 67 cuerpos estimados por plantas, 56 tienen alguna muestra al menos 4 m por encima de su plano. Al excluir la franja de un metro junto al perímetro de cada cuerpo, 36 conservan esa diferencia y 16 se quedan sin muestra interior. El detalle se genera en `explora/pruebas/cubiertas-patrimonio-b01.csv`.
+
+Para localizar posibles remates se aplicó una segunda prueba más exigente. Se comparó cada celda con el **plano más alto de toda la finca** y se agruparon por lados las celdas que lo superaban en al menos 4 m. Estos son los seis grupos de cuatro o más centros. El umbral es un criterio de búsqueda. Con 3 m aparecen 13 grupos y con 5 m quedan cuatro.
+
+| Ficha y dirección candidata | Centros | Diferencia máxima aproximada | Lectura |
+|---|---:|---:|---|
+| A-18 · Llarga 1 | 12 | 5,31 m | El grupo bordea un entrante de la huella. Revisar la medianera. |
+| A-19 y A-74 · Cols 1 | 26 | 5,31 m | Resolver la doble atribución antes de asignar el remate. |
+| A-23 · Sant Antoni 13 | 12 | 8,07 m | Recupera el [mirador de Freixedes](Singulares-B01.md). La cifra usa el ráster calibrado. El perfil directo del servicio da 7,96 m. |
+| A-40 · Rambla Principal 65 | 139 | 7,93 m | Afecta a una superficie amplia de la cubierta. |
+| A-48 · Cotxes 7 | 7 | 5,56 m | Revisar junto con el límite de Cotxes 6. |
+| A-53 · Cotxes 6 | 15 | 5,56 m | El grupo alcanza tres cuerpos. |
+
+La torre de [Casa Nin](https://www.poblesdecatalunya.cat/element.php?e=772) ilustra el límite del método. La [descripción de 2020](https://joandalmaujuscafresa.blogspot.com/2020/01/casa-nin-portal-den-nin-den-negrell-nin.html) distingue una torre a cuatro aguas, laterales inclinados y una azotea plana sobre el portal. Una torre ya representada por un cuerpo alto puede pasar el filtro sin que se haya reproducido su forma. En A-25, los cuerpos 5 y 6 presentan diferencias interiores de 9,31 y 7,95 m de mediana. Solo se conservó la fachada en la [demolición de principios de los noventa](https://joandalmaujuscafresa.blogspot.com/2023/05/casa-antoni-miro-i-pascual-vilanova-i.html). El alzado antiguo no resuelve la cubierta actual.
