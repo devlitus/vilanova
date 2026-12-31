@@ -26,6 +26,8 @@ node app/proyecto/pruebas/salidas-b01.mjs --inmediata
 
 En el paseo central de Blender, las alternativas exteriores de Diana y les Neus sumaron 1.158,481 m sin colisiones con el controlador simulado. Los cuatro ejes originales continúan pendientes. [Ver comprobaciones](Revision-escritorio-B01.md).
 
+El ensayo patrimonial reduce de 318,66 a 64,26 m la distancia acumulada fuera de la capa viaria. Solo quedan intervalos en P01 y en las llegadas A-18 y A-68. Los desvíos mantienen los 49 destinos y no se han incorporado al juego. [Ver comprobaciones](Desvios-patrimonio-B01.md).
+
 ## Inventario y modelos
 
 | Comprobación | Resultado |
