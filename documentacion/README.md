@@ -8,6 +8,8 @@ Abre [el juego web](../app/Vilanova.html) con doble clic. También puedes ejecut
 
 Para recorrer el centro en Blender 5.3, inicia [Pasear.cmd](../Pasear.cmd). La [guía del paseo en Blender](Paseo-Blender.txt) recoge sus controles. Las escenas Centre i Mar de la raíz tienen sus propios lanzadores.
 
+Para recorrer **solo Centrevila** en primera persona, abre [Pasear B01.cmd](<../Pasear B01.cmd>). Esta prueba usa los datos locales de Explora y se inicia en la Plaça de la Vila. Pulsa **M** para ver el mapa, **AvPág** y **RePág** para visitar los 13 lotes, e **Inicio** para volver a la Vila. [Requisitos, controles y límites del paseo](Paseo-B01.md).
+
 ## Construcción de la ciudad
 
 El [plan de implementación por barrios](Plan-implementacion-por-barrios.md) organiza el trabajo en 18 fases. Centrevila (B01) está implementado y solo queda [verificar la entrega](Verificacion-Centrevila.md). El siguiente barrio previsto es Nucli Antic (B02), donde se probará el acceso desde la Plaça de les Neus.

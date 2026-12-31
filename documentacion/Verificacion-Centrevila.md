@@ -32,6 +32,8 @@ En las 26 subparcelas se distinguen dos porches, cinco cobertizos y 19 rótulos 
 
 En los 14 enlaces entre circuitos, 11 evitan los ejes restringidos y tres cruzan la Bomba. El Ayuntamiento describe un paseo por la Bomba y un control de matrículas en esa calle. Falta comprobar los tres giros hacia Corralets. Los 28 trayectos completaron 1.163,60 m sin colisiones. Quedan 109,19 m acumulados de pasos terminados fuera de la capa viaria. [Ver comprobaciones](Enlaces-circuitos-B01.md).
 
+El nuevo lanzador de prueba de Centrevila recorre 647 tramos entre sus extremos originales. Otros 47 funcionan al situar el extremo 1 mm hacia dentro desde la intersección con el límite. Siguen incompletos dos tramos peatonales, tres de acceso estimado y tres restringidos. El modelo usa recursos locales de Explora y mantiene aparte los estudios de plazas. [Ver comprobaciones](Paseo-B01.md).
+
 ## Inventario y modelos
 
 | Comprobación | Resultado |

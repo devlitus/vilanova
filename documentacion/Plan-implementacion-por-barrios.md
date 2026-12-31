@@ -30,7 +30,7 @@ La cobertura se comprueba por identificadores además de por totales, para detec
 
 **Base de trabajo:** 13 lotes y 953 referencias edificadas en el barrio. [Ficha y mapa de Centrevila](../atlas/fichas/B01.html) · [Fotos y visor de Centrevila](Fotos-Centrevila.html)
 
-**Marcha comprobada en ambos sentidos.** Explora cubre 694 de 702 tramos entre sus extremos. El escritorio y la web central cubren 346 de los 350 que caben enteros en el recorte. [344 coinciden en las tres versiones](Marcha-web-central-B01.md), incluidos 22 con acceso restringido. Estas cifras miden la marcha virtual.
+**Marcha comprobada en ambos sentidos.** Explora completa 694 de 702 tramos. En el [paseo de prueba de B01 en Blender](Paseo-B01.md), 647 se completan entre extremos originales y 47 requieren recortar el extremo junto al límite. Los ocho restantes siguen pendientes en ambas versiones. En el recorte central, Pasear.cmd y la web central completan 346 de 350. [344 coinciden con Explora](Marcha-web-central-B01.md), incluidos 22 con acceso restringido. Estas cifras miden la marcha virtual.
 
 - [x] **Implementación completada** según confirmación del responsable del proyecto.
 - [x] **Inventario de fachadas contrastado con el atlas.** Los [2.074 frentes](../fachadas/Frentes.csv) corresponden a 948 referencias distintas. Las [cinco restantes](../fachadas/SinModulo.csv) tienen [dictamen individual](../fachadas/Revision.csv). Los dos grupos cubren las 953 referencias de B01.
@@ -62,6 +62,7 @@ La cobertura se comprueba por identificadores además de por totales, para detec
   - [x] Probar desde Explorar.html las 13 salidas con «Ruta a pie», registrar capturas y medir los intervalos de animación al avanzar. [Prueba inicial](Itinerarios-B01.md#salidas-desde-el-lanzador-web), [13 salidas con W inmediata](Guia-interior-B01.md#teclado-al-cerrar-el-menú) y [repetición del 31 de diciembre con 15 circuitos](Verificacion-Centrevila.md).
   - [ ] Comprobar fluidez, capturas y regresiones desde ambos lanzadores. [Prueba de Blender](Fluidez-B01.md) y [regresiones web](Verificacion-Centrevila.md). [Pasear.cmd](Inicio-CMD-B01.md) abrió la Vila y respondió a eventos simulados. [346 tramos de los 350 interiores completados en el controlador de escritorio](Marcha-escritorio-B01.md). [Parada exterior a 46 cm de la entrada de les Neus](Neus-B01.md). Faltan la entrada física y la cobertura completa.
     - [x] Recorrer desde Pasear.cmd las alternativas exteriores de Diana y les Neus con salida y regreso a la Vila. [Resultados](Revision-escritorio-B01.md).
+    - [x] Abrir el paseo independiente de B01 en Blender, probar los 13 destinos y cotejar los 702 tramos con el perímetro exacto. [Resultados](Paseo-B01.md).
   - [x] Conciliar la cobertura por identificador con el acta, la guía y el seguimiento por lote. [Balance de los 13 lotes por versión](Cobertura-B01.md).
 - [ ] **Verificación final del entregable.** Validar la versión entregada contra las cinco tareas comunes, revisar todas las subtareas y adjuntar el acta de cierre.
 
