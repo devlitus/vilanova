@@ -71,3 +71,19 @@ El 31 de diciembre de 2026 se consultó la [capa de edificios del ICGC](https://
 | 393204,5 | 3 | 23,212 | 9,112 | 4,413 |
 
 Los cinco primeros puntos muestran un ascenso y un descenso compatibles con los dos faldones. El sexto cae en el cuerpo oriental más bajo. La sección no fija por sí sola el eje de la cumbrera ni la situación de la escalera. Corregir todo el inmueble con un único plano borraría el desnivel entre cuerpos.
+
+### Cotxes 6 y 7 · Dos torres distintas
+
+El [catálogo histórico, página 4](https://www.espaiinternet.org/unescogarraf/attachments/109_pla_especial_edificis_catalogats_r.pdf#page=4) asigna A-53 a Ramona i Maynés en el 6 y A-48 a Sales i Vidal en el 7. El 31 de diciembre de 2026 se contrastaron dos cuerpos de cuatro plantas cuyas alturas se estimaron por número de pisos. Cada uno contiene diez centros de celda de la malla de edificios del ICGC de 2021–2023. El [control de los veinte puntos](../trabajo/cotxes_cubiertas_b01.py) consulta GetFeatureInfo en EPSG 25831 y resta 14,10 m para comparar las cotas con el conjunto territorial.
+
+| Portal y cuerpo candidato | Huella | Z asignada | Z mediana directa | Diferencia | Centros más de 4 m sobre su plano |
+|---|---:|---:|---:|---:|---:|
+| 6 · 3246302CF9634N_part11 | 9,53 m² | 16,834 m | 27,439 m | +10,605 m | 10 de 10 |
+| 7 · 3246301CF9634N_part2 | 10,37 m² | 17,158 m | 24,342 m | +7,184 m | 7 de 10 |
+
+Los centroides distan 14,19 m. El cuerpo del 6 queda a 8,73 m de la huella construida del 7 y el del 7 a 1,31 m de la del 6. El control anterior agrupaba puntos sobre el plano más alto de la finca. Esta tabla compara solo los centros dentro de cada cuerpo con su propio plano. En ambos, la mediana menos la base supera el máximo de 18,50 m que acepta el generador para cuatro plantas. De ahí que recurriera a la misma altura de 12,85 m para ambos.
+
+- **Cotxes 6.** [PatrimoniVNG](https://www.patrimonivng.cat/patrimoni/casa-ramona-i-maynes-o-de-les-columnes-trencades) describe una torre con cubierta de pabellón sobre un tejado a dos aguas. La [foto de octubre de 2015](https://commons.wikimedia.org/wiki/File:312_Can_Ramona_i_Mayn%C3%A9s%2C_pl._dels_Cotxes_6_%28Vilanova_i_la_Geltr%C3%BA%29%2C_botiga_i_tribuna.jpg) identifica el número bajo la tribuna. Ocho centros se sitúan entre Z 27,24 y 27,93 m y los dos del sureste quedan por debajo de 23 m.
+- **Cotxes 7.** Las vistas de [2012](https://commons.wikimedia.org/wiki/File:Can_Sales_i_Vidal_de_Vilanova_i_la_Geltr%C3%BA.JPG) y [2015](https://commons.wikimedia.org/wiki/File:308_Can_Sales_i_Vidal%2C_pl._dels_Cotxes_7_%28Vilanova_i_la_Geltr%C3%BA%29.jpg) muestran el cuerpo salmón con balaustrada clara hacia el lado del 6. La [descripción de 2023](https://joandalmaujuscafresa.blogspot.com/2023/06/casa-sales-i-vidal-o-casa-dandreu-mila.html) distingue cubierta plana perimetral en U y centro a dos aguas. Dos centros consecutivos en Y 4564496,5 m dan Z 4,295 y 4,261 m, cercanas a la base. Se conservan en el cálculo. La ortofoto del ICGC de 2025 no basta para atribuir esos dos valores a un hueco real.
+
+Las diferencias son medibles en el modelo territorial. La asociación de cada torre a la huella concreta sigue siendo una hipótesis. Las medianas no determinan la cota exacta de coronación ni la pendiente de los faldones. No se modificaron las escenas ni se integró la plaza.
