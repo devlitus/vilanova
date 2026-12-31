@@ -183,6 +183,12 @@ function approach(row) {
         const path=paths.get(String(tail[0]))
         if(!path)continue
         const line=path.line.concat(tail.slice(1),to).filter((p,i,l)=>!i||dist(p,l[i-1])>1e-8)
+        // El extremo de Llarga sobresale del límite. Conservar el destino
+        // y enlazar desde el vértice anterior si el cruce es libre en ambos sentidos.
+        if(suffix && row.Ref==="3349806CF9634N" && !inside(...q) && to.length===2){
+          if(line.length<3 || dist(line.at(-2),q)>1e-8 || !lineIsClear([line.at(-3),target],true))continue
+          line.splice(-2,1)
+        }
         const length=line.slice(1).reduce((sum,p,j)=>sum+dist(p,line[j]),0)
         const score=dist(target,to.at(-1))+(e.name===roads[row.Via]?0:1)+gap*.02
         options.push({id:e.id,line,length,score,ids:[...new Set([...path.ids,e.id])],gap:dist(line.at(-1),address)})

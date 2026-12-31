@@ -2,7 +2,7 @@
 
 ## Revisión del Foment
 
-**31 de diciembre de 2026.** La [corrección de A-74](Patrimonio-B01.md#cols-1-y-santa-madrona-1) añade una aproximación desde la Vila hasta Santa Madrona 1. Se conservaron las líneas de ida y vuelta de las 48 fincas anteriores. En el ensayo revisado, Chrome y Node completaron 98 trayectos sobre 49 fincas sin colisiones. En 44 se alcanzó un frente candidato y en cinco solo el entorno.
+**31 de diciembre de 2026.** La [corrección de A-74](Patrimonio-B01.md#cols-1-y-santa-madrona-1) añade una aproximación desde la Vila hasta Santa Madrona 1. Se mantuvieron los destinos de las 48 fincas anteriores. Solo cambia el último giro de A-18. En el ensayo revisado, Chrome y Node completaron 98 trayectos sobre 49 fincas sin colisiones. En 44 se alcanzó un frente candidato y en cinco solo el entorno.
 
 El Foment sumó 289,352 m por sentido y 11.596 pasos de simulación en total. El último eje fue Santa Madrona. El destino queda a 1,50 m de la fachada modular y a 1,76 m de la [entrada cartografiada](https://www.openstreetmap.org/node/4295458515). Hay nueve ejes de acceso estimado. El ensayo no demuestra que se pueda entrar al edificio. La prueba independiente del paso directo de Sant Antoni continúa fallando en ambos sentidos.
 
@@ -12,8 +12,17 @@ Para reproducir el contraste con los datos locales ya preparados, ejecutar en or
 python trabajo/patrimonio_b01.py
 node trabajo/accesos_b01.mjs --revisado
 python trabajo/portales_b01.py --revisado
+python trabajo/limites_patrimonio_b01.py
 node app/proyecto/pruebas/marcha-chrome-b01.mjs --patrimonio --revisado
 ```
+
+## Último giro de Can Font
+
+**31 de diciembre de 2026.** La aproximación revisada a Llarga 1 evita el extremo de la línea de calle que sobresalía del barrio. Desde el vértice anterior se camina hasta la misma posición frente a la fachada. El nuevo enlace solo se acepta si está libre en ambos sentidos. La dirección del portal se mantiene en T2111 y la finca en T2011.
+
+El [control geométrico](../trabajo/limites_patrimonio_b01.py) mide 3,46 mm de línea fuera del perímetro por sentido en la ruta anterior. Los 2,44 cm del ensayo histórico corresponden a pasos completos que terminaban fuera, sumando ida y vuelta. El nuevo trazado mide 391,636 m por sentido y deja un margen mínimo de 26,57 cm entre la línea y el límite de B01. Es un margen cartográfico, sin implicaciones sobre el ancho de paso.
+
+En las 49 fincas, las 98 líneas completas están dentro de B01. Node y Chrome coinciden en los 523.700 pasos y 26.136,29 m acumulados sin colisiones. En el conjunto de rutas aún se cuentan 318,66 m de pasos con final fuera de la capa viaria, incluidos 7,92 m de ida y 7,87 m de vuelta en A-18. El límite administrativo y la superficie de paso son controles distintos. La corrección afecta al ensayo patrimonial local y no modifica el juego distribuido.
 
 ## Ensayo histórico
 
