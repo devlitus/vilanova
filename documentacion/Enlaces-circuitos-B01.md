@@ -31,6 +31,12 @@ En C03 se compararon 72 parejas de extremos. La ruta de 71,69 m gana 21,05 m por
 
 C10, C11 y C12 tienen un tramo de destino cada uno, junto a la vía 98110933 del inventario, etiquetada `access=destination`. Se amplió la búsqueda a 462 extremos interiores de C01 separados más de 2 m de los ejes restringidos, y a los extremos y cuartos de los tramos de destino que caen dentro de B01 y quedan a más de 20 cm de esos ejes. La búsqueda excluyó los centros de celda a 20 cm o menos de un eje restringido. Ninguna de las 1.386 parejas de C10, 1.386 de C11 y 1.848 de C12 produjo un enlace admisible con esta máscara. Los trazados de diagnóstico, que usan la rejilla habitual de colisión, intersectan el tramo restringido en un solo punto cada uno. Queda por contrastar el alcance de la etiqueta para peatones y la posibilidad de paso dentro de B01. [Inventario y barreras de Centrevila](Barreras-B01.md)
 
+### Uso peatonal y control de vehículos
+
+El [itinerario municipal por la Rambla](https://www.vilanova.cat/directori/detall?id=40756), consultado el 31 de diciembre de 2026, propone subir por la Bomba hasta la plaça de Sant Antoni. El [anuncio del 3 de noviembre de 2010](https://www.vilanova.cat/noticies/detall?id=77894468) incluye esta calle entre los puntos de control de matrículas. Las fuentes documentan un paseo a pie y una restricción de vehículos en el mismo corredor.
+
+El cruce de C10 y C11 afecta al tramo 05 de la vía 98110933 y el de C12 al 04. Al cotejar los extremos con `detalle-tramos-b01.csv`, los tres destinos corresponden al carrer dels Corralets en T1911. Los ejes 846504901 y 846504902 figuran como peatonales y el 98216217 tiene acceso estimado. El itinerario municipal no detalla los tres giros hacia Corralets. Se conserva la clasificación original para reproducir los ensayos y se mantiene pendiente comprobar sobre el terreno la señalización y el paso libre en esos puntos.
+
 ## Reproducción local
 
 Ejecutar desde la raíz con los datos locales de [marcha por tramo](Marcha-B01.md#método-y-evidencia-local) y [continuidad](Barreras-B01.md#marcha-continua-por-enlaces-y-rodeos) ya disponibles.

@@ -30,7 +30,7 @@ El ensayo patrimonial reduce de 318,66 a 64,26 m la distancia acumulada fuera de
 
 En las 26 subparcelas se distinguen dos porches, cinco cobertizos y 19 rótulos indeterminados. En Hospital el lindero y la huella construida son referencias diferentes. En la Vila los seis centros de arco quedan entre 2,37 y 2,53 m del polígono catastral. Estas distancias no miden anchuras libres ni desniveles. [Ver comprobaciones](Comprobaciones-campo-B01.md).
 
-En los 14 enlaces entre circuitos, 11 evitan los ejes restringidos y tres cruzan la Bomba. Los 28 trayectos completaron 1.163,60 m sin colisiones. Quedan 109,19 m acumulados de pasos terminados fuera de la capa viaria. [Ver comprobaciones](Enlaces-circuitos-B01.md).
+En los 14 enlaces entre circuitos, 11 evitan los ejes restringidos y tres cruzan la Bomba. El Ayuntamiento describe un paseo por la Bomba y un control de matrículas en esa calle. Falta comprobar los tres giros hacia Corralets. Los 28 trayectos completaron 1.163,60 m sin colisiones. Quedan 109,19 m acumulados de pasos terminados fuera de la capa viaria. [Ver comprobaciones](Enlaces-circuitos-B01.md).
 
 ## Inventario y modelos
 
