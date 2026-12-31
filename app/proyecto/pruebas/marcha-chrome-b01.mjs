@@ -240,8 +240,16 @@ try {
  }
  const heritage={}
  if(process.argv.includes('--patrimonio')){
-   const paths=json('accesos')
-   assert.equal(paths.length,48)
+   const revised=process.argv.includes('--revisado')
+   if(revised)assert(!process.argv.includes('--vistas'),'Las vistas numeradas corresponden al ensayo histórico')
+   const paths=json(revised?'accesos-revisado':'accesos')
+   assert.equal(paths.length,revised?49:48)
+   if(revised){
+     const f=paths.find(r=>r.fichas.includes('A-74'))
+     assert.equal(f.ref,'3348101CF9634N')
+     assert.deepEqual(f.fichas,['A-74'])
+     assert.equal(f.via,'CL SANTA MADRONA')
+   }
    assert.equal(new Set(paths.map(r=>r.ref)).size,paths.length)
    for(const r of paths)assert.deepEqual(r.vuelta,r.ida.toReversed())
    for(const id of ['A-51','A-54'])heritage[id]=paths.find(r=>r.fichas.includes(id)).ida
@@ -254,7 +262,7 @@ try {
      assert.equal(t.hits,ref.choques)
      assert(Math.abs(t.metres-ref.metros)<1e-6 && Math.abs(t.jump-ref.salto)<1e-6)
    }
-   save('patrimonio',{runs})
+   save(revised?'patrimonio-revisado':'patrimonio',{runs})
    if(process.argv.includes('--vistas')){
      const views=[]
      for(const [i,r] of paths.entries()){

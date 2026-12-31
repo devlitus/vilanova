@@ -37,7 +37,7 @@ export function inside(x,y) {
   return flag
 }
 const roads={
-  'CL MAJOR':'Carrer Major','PZ LLARGA':'Plaça Llarga','PZ COLS':'Plaça de les Cols',
+  'CL SANTA MADRONA':'Carrer de Santa Madrona','CL MAJOR':'Carrer Major','PZ LLARGA':'Plaça Llarga','PZ COLS':'Plaça de les Cols',
   'CL SANT ANTONI':'Carrer de Sant Antoni','CL LLUNA':'Carrer de la Lluna',
   'CL ESGLESIA':"Carrer de l'Església",'CL COMERÇ':'Carrer del Comerç',
   'RB PRINCIPAL':'Rambla Principal','CL SANT JOSEP':'Carrer de Sant Josep',
@@ -153,7 +153,8 @@ export function lineIsClear(line,limitToB01=false) {
 }
 
 function patrimonio(){
-const entries=table('patrimonio')
+const suffix=process.argv.includes('--revisado')?'-revisado':''
+const entries=table('patrimonio'+suffix)
 const fronts=csv('fachadas/Frentes.csv')
 const buildings=new Map(csv('atlas/datos/edificios.csv').filter(r=>r.zona==='B01').map(r=>[r.ref,'B01-'+r.tesela]))
 const {edges,paths}=network()
@@ -240,8 +241,8 @@ for(const row of entries){
   assert.equal(fields.length,header.split(';').length)
   out.push(fields.join(';'))
 }
-writeFileSync(file(tests+'accesos-b01.json'),JSON.stringify(list)+'\n')
-writeFileSync(file(tests+'accesos-b01.csv'),'\ufeff'+out.join('\r\n')+'\r\n')
+writeFileSync(file(tests+'accesos'+suffix+'-b01.json'),JSON.stringify(list)+'\n')
+writeFileSync(file(tests+'accesos'+suffix+'-b01.csv'),'\ufeff'+out.join('\r\n')+'\r\n')
 const results=list.flatMap(r=>Object.values(r.prueba))
 const sum=key=>results.reduce((n,r)=>n+r[key],0)
 console.log({consultas:entries.length,fincas:list.length,frentes:list.filter(close).length,

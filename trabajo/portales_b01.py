@@ -74,12 +74,14 @@ def entrances():
 
 
 def main():
+    revised = '--revisado' in sys.argv
+    suffix = '-revisado' if revised else ''
     positions_by_key = positions()
     nodes, in_bounds = entrances()
     atlas = json.loads((ROOT / 'atlas/datos/atlas.json').read_bytes())
     addresses = rows(ROOT / 'atlas/datos/direcciones.csv')
     results = []
-    for row in rows(PROOF / 'accesos-b01.csv'):
+    for row in rows(PROOF / f'accesos{suffix}-b01.csv'):
         if not row['Lote finca'].startswith('B01-'):
             continue
         ref, via, portal = row['Referencia'], row['Vía'], number(row['Portal'])
@@ -107,14 +109,14 @@ def main():
                             tipo=spec, en_extracto=in_bounds(xy), conteos=counts,
                             candidatos=candidates))
 
-    assert len(results) == 49 and len({r['ref'] for r in results}) == 48
+    assert len(results) == 49 and len({r['ref'] for r in results}) == (49 if revised else 48)
     assert Counter(r['tipo'] for r in results) == {'Entrance': 41, 'Parcel': 8}
     assert sum(not r['en_extracto'] for r in results) == 15
     assert Counter(r['conteos'][5] for r in results if r['tipo'] == 'Entrance') == {
-        0: 19, 1: 21, 3: 1}
+        0: 19 - int(revised), 1: 21 + int(revised), 3: 1}
     assert {(r['ficha'], r['portal']) for r in results
             if all(r['conteos'][radius] == 1 for radius in RADII)} == {
-        ('A-19', '3'), ('A-34', '7'), ('A-52', '3'), ('A-78', '41')}
+        ('A-19', '3'), ('A-34', '7'), ('A-52', '3'), ('A-78', '41')} | ({('A-74', '1')} if revised else set())
     print(Counter((r['tipo'], r['en_extracto']) for r in results))
     for radius in RADII:
         print(radius, Counter((r['tipo'], r['conteos'][radius]) for r in results))
@@ -123,7 +125,7 @@ def main():
             print(r['ficha'], r['portal'], r['tipo'], *[
                 (c['id'], round(c['distancia_m'], 3), round(c['destino_m'], 3))
                 for c in r['candidatos']])
-    (PROOF / 'portales-b01.json').write_text(
+    (PROOF / f'portales{suffix}-b01.json').write_text(
         json.dumps(results, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
 
 

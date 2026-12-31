@@ -1,8 +1,25 @@
 # Centrevila · Aproximaciones al patrimonio desde la Vila
 
+## Revisión del Foment
+
+**31 de diciembre de 2026.** La [corrección de A-74](Patrimonio-B01.md#cols-1-y-santa-madrona-1) añade una aproximación desde la Vila hasta Santa Madrona 1. Se conservaron las líneas de ida y vuelta de las 48 fincas anteriores. En el ensayo revisado, Chrome y Node completaron 98 trayectos sobre 49 fincas sin colisiones. En 44 se alcanzó un frente candidato y en cinco solo el entorno.
+
+El Foment sumó 289,352 m por sentido y 11.596 pasos de simulación en total. El último eje fue Santa Madrona. El destino queda a 1,50 m de la fachada modular y a 1,76 m de la [entrada cartografiada](https://www.openstreetmap.org/node/4295458515). Hay nueve ejes de acceso estimado. El ensayo no demuestra que se pueda entrar al edificio. La prueba independiente del paso directo de Sant Antoni continúa fallando en ambos sentidos.
+
+Para reproducir el contraste con los datos locales ya preparados, ejecutar en orden desde la raíz. Los archivos revisados se guardan por separado.
+
+```powershell
+python trabajo/patrimonio_b01.py
+node trabajo/accesos_b01.mjs --revisado
+python trabajo/portales_b01.py --revisado
+node app/proyecto/pruebas/marcha-chrome-b01.mjs --patrimonio --revisado
+```
+
+## Ensayo histórico
+
 **27 de diciembre de 2026.** El controlador de Explora completó 48 recorridos de ida y vuelta desde la Plaça de la Vila. En 43 fincas se llegó a 1,50 m de un módulo de fachada. En las otras cinco solo se alcanzó el entorno. **Ninguna de estas pruebas acredita la ubicación de una puerta, el permiso de paso ni un umbral practicable.**
 
-La selección de [patrimonio](Patrimonio-B01.md) contiene 75 consultas de dirección. Se conservaron las 18 sin coincidencia exacta y las ocho que solo coinciden fuera de B01, sin asignarles rutas. Las 49 coincidencias de 46 fichas dan 48 fincas. A-19 y A-74 comparten el número 1 de la Plaça de les Cols y la misma referencia. Su identidad continúa pendiente.
+La selección de [patrimonio](Patrimonio-B01.md) contiene 75 consultas de dirección. Se conservaron las 18 sin coincidencia exacta y las ocho que solo coinciden fuera de B01, sin asignarles rutas. Las 49 coincidencias de 46 fichas dan 48 fincas. A-19 y A-74 comparten el número 1 de la Plaça de les Cols y la misma referencia. La revisión anterior corrige esa coincidencia.
 
 ## Resultados por lote de la finca
 
