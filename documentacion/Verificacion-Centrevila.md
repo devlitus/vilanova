@@ -2,6 +2,24 @@
 
 **27 de diciembre de 2026.** El responsable del proyecto confirma que B01 está implementado. El inventario da cuenta de las 953 referencias del atlas. Se ha recuperado y probado la versión web de trabajo. La revisión de campo sigue abierta.
 
+## Repetición desde los lanzadores web · 31 de diciembre de 2026
+
+En Chrome 159.0.8154.113 sin interfaz, con un Ryzen 7 5800X y ventana de 1280 × 720, se abrieron los dos HTML locales. El indicador de distancia bajó de 75 a 74 m en Vilanova y de 597 a 596 m en Explora. Ambos cargaron sin errores registrados. Se guardaron dos capturas de cada versión y una por cada salida de lote en la carpeta local `explora/pruebas/lanzadores`.
+
+En Explora, al pulsar W sintética inmediatamente después de elegir «Ruta a pie», la distancia disminuyó 4 m en cada uno de los 13 lotes sin retrocesos. Se registraron 2.536 intervalos de animación, con mediana de 10 ms, percentil 95 de 10,1 ms y máximo de 40 ms. La muestra mide el inicio del paseo y depende de la carga del equipo. No acredita la respuesta de un teclado físico.
+
+El paquete `juego.js` con SHA-256 `897e75de9c219fbcb5af60c47afa77e936d30633b166323656bcebfa83080a23` reprodujo las 1.454 comparaciones sin diferencias. Los 15 circuitos sumaron 1.326 recorridos dirigidos y las 13 idas y vueltas de la guía sumaron 9.081,34 m. Cotxes conectó con Santa Eulàlia. **Sant Antoni siguió bloqueado en los dos sentidos**. La prueba independiente del módulo de guía completó 208 recorridos, 1.280.260 pasos y 52 actualizaciones.
+
+Para repetir desde la raíz con los datos locales de B01, ejecutar en orden
+
+```powershell
+python trabajo/cobertura_b01.py
+node trabajo/verificar_guia_b01.mjs
+node app/proyecto/pruebas/lanzadores-b01.mjs
+node app/proyecto/pruebas/marcha-chrome-b01.mjs --circuitos --interior
+node app/proyecto/pruebas/salidas-b01.mjs --inmediata
+```
+
 ## Inventario y modelos
 
 | Comprobación | Resultado |
