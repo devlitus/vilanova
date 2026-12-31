@@ -4,7 +4,7 @@
 
 El [script de contraste](../trabajo/patrimonio_b01.py) conserva los sufijos y busca los extremos de cada intervalo por separado. De 75 consultas de portal, 49 tienen una coincidencia en B01, ocho solo fuera del barrio y 18 carecen de coincidencia exacta. Los candidatos de B01 corresponden a **46 fichas y 48 fincas distintas**. Los resultados detallados se guardan en la copia local en `explora/pruebas/patrimonio-b01.csv`.
 
-- Las fichas A-19 y A-74 coinciden en el número 1 de la Plaça de les Cols. Resolver la identidad de cada inmueble antes de atribuir una fachada.
+- Las fichas A-19 y A-74 coinciden en el número 1 de la Plaça de les Cols. El [contraste de Cols](#cols-1-y-santa-madrona-1) separa las dos fincas.
 - A-51, en Vila 12, coincide con la excepción sin frente modular de Casa Olivella. Verificar la pieza singular y su entrada.
 - A-68 y A-78 ofrecen candidatos con dos y seis frentes respectivamente. El número de frentes no demuestra fidelidad de la fachada ni accesibilidad.
 - No se asignó automáticamente finca de B01 a las fichas A-31, 42, 55, 58, 62, 64, 66, 67, 71, 76, 77, 90 y 91. No interpretar un fallo de coincidencia como ausencia de edificio.
@@ -45,7 +45,7 @@ Para localizar posibles remates se aplicó una segunda prueba más exigente. Se 
 | Ficha y dirección candidata | Centros | Diferencia máxima aproximada | Lectura |
 |---|---:|---:|---|
 | A-18 · Llarga 1 | 12 | 5,31 m | El grupo bordea un entrante de la huella. Revisar la medianera. |
-| A-19 y A-74 · Cols 1 | 26 | 5,31 m | Resolver la doble atribución antes de asignar el remate. |
+| A-19 · Cols 1 | 26 | 5,31 m | La revisión excluye A-74 de esta finca. |
 | A-23 · Sant Antoni 13 | 12 | 8,07 m | Recupera el [mirador de Freixedes](Singulares-B01.md). La cifra usa el ráster calibrado. El perfil directo del servicio da 7,96 m. |
 | A-40 · Rambla Principal 65 | 139 | 7,93 m | Afecta a una superficie amplia de la cubierta. |
 | A-48 · Cotxes 7 | 7 | 5,56 m | Revisar junto con el límite de Cotxes 6. |
@@ -87,3 +87,14 @@ Los centroides distan 14,19 m. El cuerpo del 6 queda a 8,73 m de la huella const
 - **Cotxes 7.** Las vistas de [2012](https://commons.wikimedia.org/wiki/File:Can_Sales_i_Vidal_de_Vilanova_i_la_Geltr%C3%BA.JPG) y [2015](https://commons.wikimedia.org/wiki/File:308_Can_Sales_i_Vidal%2C_pl._dels_Cotxes_7_%28Vilanova_i_la_Geltr%C3%BA%29.jpg) muestran el cuerpo salmón con balaustrada clara hacia el lado del 6. La [descripción de 2023](https://joandalmaujuscafresa.blogspot.com/2023/06/casa-sales-i-vidal-o-casa-dandreu-mila.html) distingue cubierta plana perimetral en U y centro a dos aguas. Dos centros consecutivos en Y 4564496,5 m dan Z 4,295 y 4,261 m, cercanas a la base. Se conservan en el cálculo. La ortofoto del ICGC de 2025 no basta para atribuir esos dos valores a un hueco real.
 
 Las diferencias son medibles en el modelo territorial. La asociación de cada torre a la huella concreta sigue siendo una hipótesis. Las medianas no determinan la cota exacta de coronación ni la pendiente de los faldones. No se modificaron las escenas ni se integró la plaza.
+
+### Cols 1 y Santa Madrona 1
+
+**31 de diciembre de 2026.** El catálogo escaneado indica Cols 1–3 para Casa Cabanyes en la [página 3](https://www.espaiinternet.org/unescogarraf/attachments/109_pla_especial_edificis_catalogats_r.pdf#page=3) y Cols 1 para el Foment en la [página 5](https://www.espaiinternet.org/unescogarraf/attachments/109_pla_especial_edificis_catalogats_r.pdf#page=5). Al buscar literalmente esas direcciones se asignaba el mismo edificio a las dos fichas.
+
+- **A-19 · Casa Cabanyes.** [PatrimoniVNG](https://www.patrimonivng.cat/patrimoni/can-cabanyes) identifica la esquina con Comerç y la torre sobre la escalera. El [Ayuntamiento](https://www.vilanova.cat/doc/doc_50824145_1.pdf#page=1) sitúa el portal principal en Comerç. El atlas vincula Cols 1 a `3249519CF9634N`, con dos frentes por cada lado de la esquina. Cols 3 sigue como dependencia histórica separada. No se toma la llegada a Cols 1 como prueba del portal principal.
+- **A-74 · Foment Vilanoví.** El [directorio municipal](https://www.vilanova.cat/directori/detall?id=2552) indica Santa Madrona 1. El atlas asigna esa entrada y Cols 10B a `3348101CF9634N`. [La Vilanova esclavista, página 103](https://vilanova.blog/wp-content/uploads/2024/01/la-Vilanova-esclavista.pdf#page=103), identifica Cols 10 y documenta la desaparición de la torre antigua. Se conserva el sufijo B del atlas y se usa Santa Madrona 1 para la aproximación.
+
+El nuevo cruce contiene 49 fincas distintas en las mismas 46 fichas con candidato. Ejecutar `python trabajo/patrimonio_b01.py` y `python trabajo/cubiertas_patrimonio_b01.py --revisado`. El segundo control reproduce 15.574 muestras de 228 cuerpos, incluidos los doce del Foment. Se mantienen los seis grupos del filtro de 4 m. Los resultados sin la opción corresponden al contraste literal de 48 fincas.
+
+Las **26 celdas elevadas pertenecen a la finca de Cabanyes**. Diecinueve centros se sitúan en el cuerpo 1 y siete en el 2. Su centro medio en EPSG 25831 es E 393164,31 y N 4564694,96 m. En el cuerpo 1, de 17,65 m², la mediana de la malla es Z 27,565 m frente a los 19,774 m asignados. La diferencia de 7,791 m con su propio plano supera la diferencia de 5,311 m con el plano más alto de la finca. Esta concentración es compatible con la torre descrita. Sus dimensiones exactas quedan pendientes.

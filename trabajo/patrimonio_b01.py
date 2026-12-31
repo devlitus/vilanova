@@ -40,3 +40,19 @@ with (root/'explora/pruebas/patrimonio-b01.csv').open('w',encoding='utf-8-sig',n
 print(len({r[0] for r in out}),collections.Counter(r[-1] for r in out))
 print('Con candidato, fincas y sin frente',len({r[0] for r in out if r[3]}),len({r[3] for r in out if r[3]}),[r[0] for r in out if r[3] and not r[5]])
 print('Sin candidato',sorted({r[0] for r in out}-{r[0] for r in out if r[3]}))
+
+# Mantener el cruce literal para reproducir los ensayos históricos.
+# A-74 se consulta por la dirección del directorio municipal, ficha 2552.
+revised=[r.copy() for r in out]
+foment,=[r for r in revised if r[0]==74]
+assert foment[1:4]==['PZ COLS','1','3249519CF9634N']
+address,=[a for a in addresses if a['zona']=='B01' and a['via']=='CL SANTA MADRONA' and a['numero']=='1']
+ref=address['ref']
+assert ref=='3348101CF9634N'
+assert any(a['via']=='PZ COLS' and a['numero']=='10B' and a['ref']==ref for a in addresses)
+foment[1:8]=[address['via'],address['numero'],ref,address['tesela'],fronts[ref],address['X'],address['Y']]
+assert len({r[3] for r in revised if r[3]})==49
+with (root/'explora/pruebas/patrimonio-revisado-b01.csv').open('w',encoding='utf-8-sig',newline='') as f:
+    writer=csv.writer(f,delimiter=';')
+    writer.writerow(['Ficha A','Via','Portal','Ref','Lote','Frentes','X','Y','Resultado'])
+    writer.writerows(revised)

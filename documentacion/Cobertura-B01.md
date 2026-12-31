@@ -46,7 +46,7 @@ Las 953 referencias del atlas se reparten entre 948 con módulos y cinco excepci
 | T2111 | 3 | 3 | 0 | 8 | 2 | 1 | 0 | 0 | 0 |
 | Total | 953 | 948 | 5 | 2074 | 49 | 48 | 26 | 39 | 1 |
 
-El [contraste patrimonial](Patrimonio-B01.md) revisó 59 fichas históricas. De 75 consultas, 49 tienen candidato en B01, repartidas en 46 fichas y 48 fincas distintas. A-19 y A-74 coinciden en el mismo portal. En A-18 el portal pertenece a T2111 y la finca a T2011. En A-52 el portal corresponde a T2010 y la finca a T2110. Cada columna conserva el lote de su fuente. Queda por completar el catálogo vigente y verificar los exteriores y accesos.
+El [contraste patrimonial](Patrimonio-B01.md) revisó 59 fichas históricas. De 75 consultas, 49 tienen candidato en B01, repartidas en 46 fichas y 48 fincas distintas. La coincidencia literal de A-19 y A-74 se resolvió en el [inventario revisado de 49 fincas](Patrimonio-B01.md#cols-1-y-santa-madrona-1). La tabla original conserva el cruce histórico. En A-18 el portal pertenece a T2111 y la finca a T2011. En A-52 el portal corresponde a T2010 y la finca a T2110. Cada columna conserva el lote de su fuente. Queda por completar el catálogo vigente y verificar los exteriores y accesos.
 
 Las tres últimas columnas reúnen los [66 casos abiertos](Contraste-B01.md) del dictamen de 83 registros. Los cambios de cota, los umbrales de la Vila, los ocho tramos sin conexión acreditada y las comprobaciones desde los lanzadores se siguen por separado. Un cero en estas columnas solo indica que no hay casos de ese tipo en el registro.
 

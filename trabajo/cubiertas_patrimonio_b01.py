@@ -1,5 +1,6 @@
 """Contraste de cubiertas del catálogo B01 sobre la malla de edificios del ICGC."""
 import csv
+import sys
 from collections import defaultdict
 from PIL import Image
 from tramos_b01 import np, out, project, read, root, sh, shape
@@ -22,16 +23,18 @@ def clusters(points):
         yield sorted(group)
 
 
+revised = '--revisado' in sys.argv
+suffix = '-revisado' if revised else ''
 refs = defaultdict(set)
-for r in rows("explora/pruebas/patrimonio-b01.csv"):
+for r in rows(f"explora/pruebas/patrimonio{suffix}-b01.csv"):
     if r["Resultado"] == "candidato":
         refs[r["Ref"]].add(int(r["Ficha A"]))
-assert len(refs) == 48
+assert len(refs) == (49 if revised else 48)
 parts = {f["properties"]["id"]: sh.transform(shape(f["geometry"]), project, interleaved=False)
          for f in read("atlas/datos/cuerpos.geojson")["features"] if f["properties"]["ref"] in refs and f["properties"]["plantas"] > 0}
 levels = [r for r in rows("global/datos/alturas.csv")
           if r["lote"].startswith("B01-") and r["cuerpo"] in parts]
-assert len({r["cuerpo"] for r in levels}) == len(levels) == len(parts) == 216
+assert len({r["cuerpo"] for r in levels}) == len(levels) == len(parts) == (228 if revised else 216)
 row, = [r for r in rows("global/datos/mds.csv") if r["hoja"] == "mds21"]
 with Image.open(root/"global/fuentes/mds21.tif") as im:
     assert im.tag_v2[33922][3:5] == (392000,4565900) and im.tag_v2[33550][:2] == (1,1)
@@ -63,14 +66,14 @@ for r in levels:
                         mediana_interior=round(float(np.median(diff[interior])),3) if interior.any() else ""))
 assert set(peaks) == set(refs)
 estimated = [r for r in results if r["metodo"].startswith("plantas")]
-assert len(estimated) == 67
+assert len(estimated) == (69 if revised else 67)
 for group in [results,estimated]:
     print(len(group),sum(r["n"] for r in group),sum(r["altas"]>0 for r in group),
           sum(r["interiores"]==0 for r in group),sum(r["altas_interiores"]>0 for r in group))
 for r in sorted(estimated,key=lambda r:-r["altas_interiores"]):
     if r["altas_interiores"]>=4:
         print(*r.values())
-with (out/"cubiertas-patrimonio-b01.csv").open("w",encoding="utf-8-sig",newline="") as file:
+with (out/f"cubiertas-patrimonio{suffix}-b01.csv").open("w",encoding="utf-8-sig",newline="") as file:
     writer = csv.DictWriter(file,fieldnames=results[0],delimiter=";")
     writer.writeheader()
     writer.writerows(results)
@@ -84,3 +87,11 @@ for threshold in (3,4,5):
                 print(threshold, sorted(refs[ref]),len(group),sorted({pts[p][1] for p in group}),
                       round(max(pts[p][0] for p in group)-top,3),tuple(map(float,group[0])))
     print("Grupos",threshold,count)
+
+if revised:
+    assert refs["3249519CF9634N"] == {19} and refs["3348101CF9634N"] == {74}
+    pts = peaks["3249519CF9634N"]
+    top = max(float(r["cubierta_Z"]) for r in levels if r["cuerpo"].startswith("3249519CF9634N_"))
+    group = max(clusters(p for p,(z,_) in pts.items() if z-top>=4),key=len)
+    assert len(group)==26 and sum(pts[p][1].endswith("_part1") for p in group)==19
+    print("A-19", np.min(group,axis=0), np.max(group,axis=0), np.mean(group,axis=0))
