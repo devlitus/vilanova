@@ -2,7 +2,9 @@
 
 **27 de diciembre de 2026.** El responsable del proyecto confirma que B01 está implementado. El inventario da cuenta de las 953 referencias del atlas. Se ha recuperado y probado la versión web de trabajo. La revisión de campo sigue abierta.
 
-## Repetición desde los lanzadores web · 31 de diciembre de 2026
+## Verificaciones del 31 de diciembre de 2026
+
+### Lanzadores web
 
 En Chrome 159.0.8154.113 sin interfaz, con un Ryzen 7 5800X y ventana de 1280 × 720, se abrieron los dos HTML locales. El indicador de distancia bajó de 75 a 74 m en Vilanova y de 597 a 596 m en Explora. Ambos cargaron sin errores registrados. Se guardaron dos capturas de cada versión y una por cada salida de lote en la carpeta local `explora/pruebas/lanzadores`.
 
@@ -19,6 +21,10 @@ node app/proyecto/pruebas/lanzadores-b01.mjs
 node app/proyecto/pruebas/marcha-chrome-b01.mjs --circuitos --interior
 node app/proyecto/pruebas/salidas-b01.mjs --inmediata
 ```
+
+### Recorridos y accesos
+
+En el paseo central de Blender, las alternativas exteriores de Diana y les Neus sumaron 1.158,481 m sin colisiones con el controlador simulado. Los cuatro ejes originales continúan pendientes. [Ver comprobaciones](Revision-escritorio-B01.md).
 
 ## Inventario y modelos
 
