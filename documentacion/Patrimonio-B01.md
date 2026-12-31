@@ -44,7 +44,7 @@ Para localizar posibles remates se aplicó una segunda prueba más exigente. Se 
 
 | Ficha y dirección candidata | Centros | Diferencia máxima aproximada | Lectura |
 |---|---:|---:|---|
-| A-18 · Llarga 1 | 12 | 5,31 m | El grupo bordea un entrante de la huella. Revisar la medianera. |
+| A-18 · Llarga 1 | 12 | 5,31 m | El recorte divide un grupo de 60 centros. [Contraste de Can Font](#can-font-en-llarga-1). |
 | A-19 · Cols 1 | 26 | 5,31 m | La revisión excluye A-74 de esta finca. |
 | A-23 · Sant Antoni 13 | 12 | 8,07 m | Recupera el [mirador de Freixedes](Singulares-B01.md). La cifra usa el ráster calibrado. El perfil directo del servicio da 7,96 m. |
 | A-40 · Rambla Principal 65 | 139 | 7,93 m | Afecta a una superficie amplia de la cubierta. |
@@ -98,3 +98,19 @@ Las diferencias son medibles en el modelo territorial. La asociación de cada to
 El nuevo cruce contiene 49 fincas distintas en las mismas 46 fichas con candidato. Ejecutar `python trabajo/patrimonio_b01.py` y `python trabajo/cubiertas_patrimonio_b01.py --revisado`. El segundo control reproduce 15.574 muestras de 228 cuerpos, incluidos los doce del Foment. Se mantienen los seis grupos del filtro de 4 m. Los resultados sin la opción corresponden al contraste literal de 48 fincas.
 
 Las **26 celdas elevadas pertenecen a la finca de Cabanyes**. Diecinueve centros se sitúan en el cuerpo 1 y siete en el 2. Su centro medio en EPSG 25831 es E 393164,31 y N 4564694,96 m. En el cuerpo 1, de 17,65 m², la mediana de la malla es Z 27,565 m frente a los 19,774 m asignados. La diferencia de 7,791 m con su propio plano supera la diferencia de 5,311 m con el plano más alto de la finca. Esta concentración es compatible con la torre descrita. Sus dimensiones exactas quedan pendientes.
+
+### Can Font en Llarga 1
+
+**31 de diciembre de 2026.** La [descripción de Can Font de junio de 2023](https://joandalmaujuscafresa.blogspot.com/2023/06/can-font-vilanova-i-la-geltru-el-garraf.html?m=0) identifica una azotea plana con un mirador sobre la escalera. En la [vista del 1 de septiembre de 2012](https://commons.wikimedia.org/wiki/File:Can_Font_%28Vilanova_i_la_Geltr%C3%BA%29_-_1.jpg) la torre alta de la derecha pertenece al conjunto del Pont del Nin. Los óculos y el frente de ladrillo de Can Font se distinguen en la [vista del 9 de marzo de 2019](https://commons.wikimedia.org/wiki/File:034_Can_Font%2C_pl._Llarga_1_%28Vilanova_i_la_Geltr%C3%BA%29.jpg). Las [ortofotos del ICGC](https://www.icgc.cat/ca/Geoinformacio-i-mapes/Geoinformacio-en-linia-Geoserveis/WMS-Ortoimatges/WMS-Ortofoto-Territorial) de 2020 y 2025 muestran dos formas cuadrangulares contiguas en el interior de la manzana. La posición aparente de sus bordes cambia entre vuelos.
+
+El [control de la huella](../trabajo/font_b01.py) compara el cuerpo `3349806CF9634N_part1` con los polígonos de Catastro INSPIRE BU 08308. El contorno del atlas coincide con el original a menos de 1 mm de diferencia numérica. Se busca la misma agrupación de celdas que supera en 4 m el plano Z 22,254 m, partiendo de E 393241,5 y N 4564736,5 en EPSG 25831.
+
+| Alcance de la búsqueda | Centros conectados por lados |
+|---|---:|
+| Solo dentro de la huella | 12 |
+| Sin cortar la malla en el límite de la finca | 60 |
+| De esos 60, dentro de Can Font | 17 |
+| Dentro de otros cuerpos del archivo BU | 0 |
+| Sin cuerpo asignado en ese archivo | 43 |
+
+La continuidad por fuera del entrante conecta cinco centros adicionales de la misma finca. Solo uno de los doce iniciales está a un metro o más del contorno. El recorte oculta la mayor parte del grupo. No se puede atribuir esa superficie completa al mirador ni a la casa colindante. Quedan pendientes el levantamiento del interior de la manzana y la posición exacta del mirador.
