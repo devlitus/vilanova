@@ -28,6 +28,8 @@ En el paseo central de Blender, las alternativas exteriores de Diana y les Neus 
 
 El ensayo patrimonial reduce de 318,66 a 64,26 m la distancia acumulada fuera de la capa viaria. Solo quedan intervalos en P01 y en las llegadas A-18 y A-68. Los desvíos mantienen los 49 destinos y no se han incorporado al juego. [Ver comprobaciones](Desvios-patrimonio-B01.md).
 
+En las 26 subparcelas se distinguen dos porches, cinco cobertizos y 19 rótulos indeterminados. En Hospital el lindero y la huella construida son referencias diferentes. En la Vila los seis centros de arco quedan entre 2,37 y 2,53 m del polígono catastral. Estas distancias no miden anchuras libres ni desniveles. [Ver comprobaciones](Comprobaciones-campo-B01.md).
+
 ## Inventario y modelos
 
 | Comprobación | Resultado |
