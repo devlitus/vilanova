@@ -71,6 +71,7 @@ La cobertura se comprueba por identificadores además de por totales, para detec
     - [x] Recorrer desde Pasear.cmd las alternativas exteriores de Diana y les Neus con salida y regreso a la Vila. [Resultados](Revision-escritorio-B01.md).
     - [x] Abrir el paseo independiente de B01 en Blender, probar los 13 destinos y cotejar los 702 tramos con el perímetro exacto. [Resultados](Paseo-B01.md).
   - [x] Conciliar la cobertura por identificador con el acta, la guía y el seguimiento por lote. [Balance de los 13 lotes por versión](Cobertura-B01.md).
+  - [x] Actualizar los 13 lotes con las pruebas del Pont y las 54 fincas candidatas. [Resultados](Cobertura-B01.md).
 - [ ] **Verificación final del entregable.** Validar la versión entregada contra las cinco tareas comunes, revisar todas las subtareas y adjuntar el acta de cierre.
 
 ### Fase 02 · Nucli Antic (B02)

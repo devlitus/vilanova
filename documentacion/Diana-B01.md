@@ -4,6 +4,8 @@
 
 ## Entradas y condiciones de acceso
 
+**Comprobación del 1 de enero de 2027.** El [directorio del Ayuntamiento](https://www.vilanova.cat/directori/detall?id=43338) sitúa un local de la galería en Rambla Principal 55, bajos 02. La ficha recoge el horario comercial de ese establecimiento. No especifica la disponibilidad de un paso público hacia Escolapis. Se conserva el rodeo exterior por Col·legi.
+
 En el extracto local de [OpenStreetMap](https://www.openstreetmap.org/copyright), la [vía 699239568](https://www.openstreetmap.org/way/699239568) figura como corredor interior bajo un edificio y de acceso para clientes. Su edición en `centro.osm` es del 14 de enero de 2023. Los nodos de entrada están fechados el 23 de junio de 2019.
 
 | Entrada según el extracto | Nodo | X local (m) | Y local (m) |

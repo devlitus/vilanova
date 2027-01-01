@@ -3,9 +3,12 @@ import argparse
 import base64
 import csv
 import gzip
+import hashlib
 import io
 import json
+import math
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -45,12 +48,45 @@ def indice(registros, *campos):
     return resultado
 
 
-def viario(lotes):
+def marcha(tramos, historico, candidata):
+    juego = ROOT / (PRUEBAS / "patrimonio-web-b01/candidata" if candidata else "explora")
+    carpeta = "chrome-b01" if candidata else "chrome-pont-b01"
+    control = datos(juego / "pruebas" / carpeta / "comparacion.json")
+    def firma(nombre):
+        return hashlib.sha256((juego / nombre).read_bytes()).hexdigest()
+    paquetes = {f"datos/{k}-web-b01.js" for k in ("base", "barrio")}
+    comprobar(control["sha256"] == firma("juego.js") and
+              control["packages"] == {k: firma(k) for k in paquetes}, "Repetir la marcha con el juego actual")
+    resultados = indice(control["tests"], "id", "tipo", "sense")
+    cambios = indice(control["changes"], "id", "tipo", "sense")
+    comprobar(len(resultados) == 1454 and resultados.keys() == historico.keys(), "Marcha incompleta")
+    pont = {"B01-T2011-" + i for i in ("151043682-02", "802728494-01", "802728495-01")}
+    comprobar(cambios.keys() == {(i, "Eje", s) for i in pont for s in ("Ida", "Vuelta")}, "Cambios en la red")
+    for clave, t in resultados.items():
+        i, tipo, sentido = clave
+        anterior = historico[clave]
+        if clave in cambios:
+            linea = tramos[i]["xy"]
+            trozos = [math.dist(a, b) for a, b in zip(linea, linea[1:])]
+            comprobar(t == cambios[clave] and anterior["Estado"] != "Directo" and t["state"] == "Directo"
+                      and t["hits"] == 0 and 0 <= t["jump"] < .0024
+                      and t["steps"] == sum(math.ceil(d / .05) for d in trozos)
+                      and abs(t["metres"] - sum(trozos)) < 1e-8, f"Marcha del Pont {clave}")
+        else:
+            comprobar(t["state"] == anterior["Estado"] and t["steps"] == int(anterior["Pasos"])
+                      and t["hits"] == int(anterior["Pasos con colisión"])
+                      and abs(t["metres"] - float(anterior["Caminado m"])) <= 1e-6
+                      and abs(t["jump"] - float(anterior["Salto máx m"] or 0)) <= 1e-6, f"Marcha {clave}")
+    return pont
+
+
+def viario(lotes, candidata):
     tramos = indice(datos(PRUEBAS / "tramos-b01.json"), "id")
     detalle = indice(filas(PRUEBAS / "detalle-tramos-b01.csv"), "ID")
     perfiles = indice(filas(PRUEBAS / "perfiles-tramos-b01.csv"), "Tramo")
     pruebas = indice(filas(PRUEBAS / "marcha-tramos-b01.csv"), "Tramo", "Prueba", "Sentido")
     comprobar(len(tramos) == 702 and tramos.keys() == detalle.keys() == perfiles.keys(), "Ejes")
+    pont = marcha(tramos, pruebas, candidata)
     comprobar(indice(datos("explora/datos/puntos.json"), "lot").keys() == lotes.keys(), "Llegadas")
     nodos = indice(filas(PRUEBAS / "nodos-b01.csv"), "ID")
     extremos = Counter()
@@ -84,7 +120,8 @@ def viario(lotes):
             comprobar((r["Lote"], r["OSM"], r["Acceso"]) == (lote, str(t["osm"]), t["acceso"]), i)
         comprobar((resultado == "Directo") == (perfil["Ida"] == perfil["Vuelta"] == "Directo"), i)
         cuenta["tramos"] += 1
-        cuenta[resultado] += 1
+        cuenta["anterior_" + resultado] += 1
+        cuenta["Directo" if i in pont else resultado] += 1
         cuenta[detalle[i]["Origen"]] += 1
     comprobar(not pruebas, "Pruebas de marcha sin correspondencia")
 
@@ -162,8 +199,26 @@ def patrimonio(lotes, refs, cantidades):
     comprobar((len(consultas), len({k[0] for k in consultas}), len(fichas)) == (75, 59, 46), "Fichas")
     comprobar(diferencias == {("18", "B01-T2111", "B01-T2011"), ("52", "B01-T2010", "B01-T2110")},
               "Revisar la tesela del portal y la de la finca")
+    comprobar(len(candidatas) == 48, "Cruce histórico de patrimonio")
     for ref in candidatas:
-        lotes[refs[ref]]["candidatas"] += 1
+        lotes[refs[ref]]["anteriores"] += 1
+    revisado = indice(datos(PRUEBAS / "accesos-revisado-b01.json"), "ref")
+    catalogo = indice(datos(PRUEBAS / "accesos-catalogo-b01.json")["results"], "finca")
+    comprobar(revisado.keys() == candidatas | {"3348101CF9634N"}
+              and revisado["3348101CF9634N"]["fichas"] == ["A-74"], "Revisión A-74")
+    comprobar({r["ref"]: ref for ref, r in catalogo.items()} == {
+        "A-31": "3147801CF9634N", "A-62": "3345331CF9634N", "A-64": "3248511CF9634N",
+        "A-66": "3248817CF9634N", "A-76": "3347810CF9634N"
+    } and len(catalogo) == 5 and not revisado.keys() & catalogo.keys(), "Ampliación de catálogo")
+    for ref, r in {**revisado, **catalogo}.items():
+        lote = refs[ref]
+        if ref in revisado:
+            comprobar(lote == r["lote"], f"Lote patrimonial {ref}")
+        for sentido in ("ida", "vuelta"):
+            prueba = r.get("prueba", r)[sentido]
+            comprobar(prueba["pasos"] > 0 and prueba["metros"] > 0 and prueba["choques"] == 0,
+                      f"Acceso {ref} {sentido}")
+        lotes[lote]["candidatas"] += 1
 
 
 def pendientes(lotes, refs):
@@ -203,7 +258,7 @@ def tablas(lotes, total):
             yield "| " + lote.removeprefix("B01-") + " | " + " | ".join(str(c[k]) for k in campos) + " |"
 
 
-def seguimiento(lotes, actualizar):
+def seguimiento(lotes, actualizar, candidata):
     original = SEGUIMIENTO.read_bytes()
     lineas = original.decode("utf-8-sig").splitlines(keepends=True)
     campos = lineas[0].strip().split(";")
@@ -216,40 +271,52 @@ def seguimiento(lotes, actualizar):
         c = lotes[lote]
         comprobar(lote not in vistos and int(r["edificios"]) == c["fincas"], lote)
         vistos.add(lote)
-        cambios = {
+        def calles(prefijo):
+            return (f"Explora simulado: {c[prefijo+'Directo']}/{c['tramos']} directos, "
+                    f"{c[prefijo+'Desvío']} desvíos, "
+                    f"{c[prefijo+'Aproximación'] + c[prefijo+'Sin alternativa local']} sin conexión acreditada")
+        anteriores = {
             "estado": "En revisión",
-            "calles": f"Explora simulado: {c['Directo']}/{c['tramos']} directos, {c['Desvío']} desvíos, "
-                      f"{c['Aproximación'] + c['Sin alternativa local']} sin conexión acreditada",
+            "calles": calles("anterior_"),
             "fachadas": f"{c['frentes']} frentes en {c['modulares']} fincas, {c['excepciones']} sin módulo",
             "evidencias": "../documentacion/Cobertura-B01.md",
             "fecha": "2026-12-27",
-            "revision": f"Documental. {c['candidatas']} fincas candidatas a patrimonio. "
+            "revision": f"Documental. {c['anteriores']} fincas candidatas a patrimonio. "
                         f"{c['dentro']} ejes completos en el recorte central",
             "incidencias": f"Registro B01: {c['Cuerpo']} cuerpos, {c['Local']} locales, {c['Muro']} muros",
         }
-        for campo, valor in cambios.items():
-            inicial = "Cartografiado" if campo == "estado" else ""
-            comprobar(r[campo] in (inicial, valor), f"Conservar revisión manual de {lote} en {campo}")
-            r[campo] = valor
+        cambios = {**anteriores, "calles": calles(""), "fecha": "2027-01-01",
+                   "revision": f"Explora web. {c['candidatas']} fincas candidatas a patrimonio. "
+                               f"{c['dentro']} ejes completos en el recorte central"}
+        comprobar({k: r[k] for k in cambios} in (anteriores, cambios), f"Conservar revisión manual de {lote}")
+        r.update(cambios)
         buf = io.StringIO()
-        csv.DictWriter(buf, fieldnames=campos, delimiter=";").writerow(r)
+        csv.DictWriter(buf, fieldnames=campos, delimiter=";", lineterminator="\r\n" if linea.endswith("\r\n") else "\n").writerow(r)
         lineas[n] = buf.getvalue()
     comprobar(vistos == lotes.keys(), "Lotes en seguimiento")
-    resultado = "".join(lineas).encode("utf-8-sig")
-    if resultado != original:
+    resultado = "".join(lineas).encode("utf-8-sig" if original.startswith(b"\xef\xbb\xbf") else "utf-8")
+    if resultado != original and not candidata:
         comprobar(actualizar, "El seguimiento local requiere actualización")
-        comprobar(SEGUIMIENTO.read_bytes() == original, "El seguimiento ha cambiado durante la lectura")
-        SEGUIMIENTO.write_bytes(resultado)
+        with tempfile.NamedTemporaryFile(dir=SEGUIMIENTO.parent, delete=False) as salida:
+            temporal = Path(salida.name)
+            salida.write(resultado)
+        try:
+            comprobar(SEGUIMIENTO.read_bytes() == original, "El seguimiento ha cambiado durante la lectura")
+            temporal.replace(SEGUIMIENTO)
+        finally:
+            temporal.unlink(missing_ok=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--actualizar", action="store_true", help="Completar solo las filas B01 del seguimiento local")
+    modo = parser.add_mutually_exclusive_group()
+    modo.add_argument("--actualizar", action="store_true", help="Actualizar solo las filas B01 tras instalar")
+    modo.add_argument("--candidata", action="store_true", help="Comprobar la copia de prueba sin escribir")
     args = parser.parse_args()
     atlas = indice((r for r in filas("atlas/datos/lotes.csv") if r["zona"] == "B01"), "id")
     lotes = {lote: Counter() for lote in sorted(atlas)}
     comprobar(len(lotes) == 13, "Lotes")
-    viario(lotes)
+    viario(lotes, args.candidata)
     rejilla(lotes)
     refs, cantidades = edificios(lotes)
     patrimonio(lotes, refs, cantidades)
@@ -263,8 +330,9 @@ def main():
     informe = INFORME.read_text(encoding="utf-8").splitlines()
     comprobar([linea for linea in informe if linea.startswith(("| T1", "| T2", "| Total |"))] == contenido,
               "Las tablas del informe difieren de los controles")
-    seguimiento(lotes, args.actualizar)
-    print("B01: tablas y seguimiento conciliados. Revisión abierta.")
+    seguimiento(lotes, args.actualizar, args.candidata)
+    print("B01: candidata comprobada sin escribir." if args.candidata else
+          "B01: tablas y seguimiento conciliados. Revisión abierta.")
 
 
 if __name__ == "__main__":

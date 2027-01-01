@@ -16,6 +16,8 @@ En la malla `Sector_1_-1` del paquete `centro` se sustituyen 978 triángulos por
 
 La [prueba de vistas](../trabajo/probar_capilla_web_b01.mjs) usa el mismo código del juego para ambas tomas. En la primera sirve la base histórica y en la segunda la base web de la copia combinada. La entrada y el remate se observan a 4,30 m de la fachada. Para la vista oblicua se desplaza la cámara 4,10 m hacia un lateral, a 3,65 m del plano de fachada. El indicador de calle y el minimapa se actualizan en las tres posiciones.
 
+En un [ensayo independiente del menú de Patrimonio](../app/proyecto/pruebas/paseos-patrimonio-b01.mjs), la ruta A-62 recorrió 92,22 m desde la Vila. La imagen de llegada muestra la puerta y el arco en tercera persona, el rótulo «Carrer de Sant Sebastià» y el aviso «Parada exterior · Capella de Sant Sebastià».
+
 Para repetir la comparación con la copia combinada ya preparada, desde la raíz en PowerShell.
 
 ```powershell

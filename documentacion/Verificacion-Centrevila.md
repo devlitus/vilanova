@@ -18,6 +18,8 @@ La portada de A-62 reproduce el arco, el óculo y la espadaña con medidas estim
 
 Se abrió la entrega local d3ff488d en Chrome. Pasaron los cinco paseos, los 13 arranques inmediatos, las guías de lote, los 14 circuitos y la comparación de 1.454 marchas. También se recorrieron el enlace de Cotxes, los rodeos exteriores de Diana y Sant Antoni y cinco aproximaciones a portales. La prueba de restauración se hizo en una copia. [Ver comprobaciones](Paseos-patrimonio-web-B01.md).
 
+El contraste del juego instalado y las tablas de B01 verificó 676 ejes directos, 21 desvíos y cinco tramos pendientes entre sus extremos. Se conciliaron las 13 filas locales de seguimiento y las 54 candidatas. [Ver comprobaciones](Cobertura-B01.md).
+
 ## Verificaciones del 31 de diciembre de 2026
 
 ### Lanzadores web
