@@ -5,6 +5,8 @@
  * --continuidad contrasta enlaces y rodeos generados por continuidad_b01.mjs.
  * --diana recorre el rodeo ampliado de diana_b01.py entre ambas bocas.
  * --circuitos comprueba cada componente sin reiniciar al cambiar de tramo.
+ * --pont exige los seis cambios del Pont del Nin y comprueba las dos bocas.
+ * EXPLORA_JUEGO_B01 permite probar una copia autónoma contra los controles originales.
  * --bolardos verifica los dos laterales de Lleida y el cambio de lote.
  * --desvios comprueba los rodeos de Recreo y Sant Gervasi desde los extremos del eje.
  * --santa compara el desvío de Santa Eulàlia con un inicio 1 cm hacia el interior.
@@ -21,14 +23,18 @@
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
-import {fileURLToPath} from 'node:url'
+import {fileURLToPath,pathToFileURL} from 'node:url'
+import {resolve,sep} from 'node:path'
 import {createHash} from 'node:crypto'
 
-const base=new URL('../../../explora/',import.meta.url)
+const original=new URL('../../../explora/',import.meta.url)
+const pont=process.argv.includes('--pont')
+const copy=process.env.EXPLORA_JUEGO_B01
+const base=copy?pathToFileURL(resolve(copy)+sep):original
 const path=name=>fileURLToPath(new URL(name,base))
-const read=name=>readFileSync(path(name),'utf8').replace(/^\uFEFF/,'')
+const read=name=>readFileSync(new URL(name,name.startsWith('pruebas/')?original:base),'utf8').replace(/^\uFEFF/,'')
 const json=name=>JSON.parse(read('pruebas/'+name+'-b01.json'))
-const dir='pruebas/chrome-b01/'
+const dir=pont&&base.href===original.href?'pruebas/chrome-pont-b01/':'pruebas/chrome-b01/'
 mkdirSync(path(dir),{recursive:true})
 const bundle=read(process.argv.includes('--candidata')?'pruebas/guia-candidata.js':'juego.js')
 const sha256=createHash('sha256').update(bundle).digest('hex')
@@ -53,6 +59,7 @@ const browser=await chromium.launch({channel:'chrome',headless:true,args:['--ena
 try {
  const page=await browser.newPage({viewport:{width:960,height:540}})
  const errors=[]
+ const packages={}
  page.on('pageerror',e=>errors.push(e.message))
  page.on('requestfailed',r=>errors.push(r.url()))
  // Origen ficticio. Playwright resuelve todas las peticiones en memoria.
@@ -61,10 +68,16 @@ try {
    if(url.origin!=='http://127.0.0.1' || !/^(?:Explorar\.html|juego\.js|src\/style\.css|datos\/[\w-]+\.(?:png|js|jpg))$/.test(name))
      return r.abort()
    if(name==='juego.js')return r.fulfill({contentType:'text/javascript',body:probe})
+   if(/^datos\/(base|barrio)(-web-b01)?\.js$/.test(name)){
+     const body=readFileSync(path(name))
+     packages[name]=createHash('sha256').update(body).digest('hex')
+     return r.fulfill({contentType:'text/javascript',body})
+   }
    return r.fulfill({path:path(name)})
  })
  await page.goto('http://127.0.0.1/Explorar.html')
  await page.waitForFunction(()=>window.probe && document.querySelector('#hud')?.hidden===false)
+ if(pont)assert.deepEqual(Object.keys(packages).sort(),['datos/barrio-web-b01.js','datos/base-web-b01.js'])
  const tramos=json('tramos'),alts=json('alternativas')
  const cases=[...tramos.map(r=>({...r,tipo:'Eje'})),...alts]
  const tests=await page.evaluate(routes=>{
@@ -96,6 +109,8 @@ try {
    return routes.flatMap(r=>[test(r,false),test(r,true)])
  },cases)
  const reference=read('pruebas/marcha-tramos-b01.csv').trimEnd().split(/\r?\n/).slice(1).map(l=>l.split(';'))
+ assert.equal(tramos.length,702)
+ assert.equal(reference.length,1454)
  assert.equal(tests.length,reference.length)
  const key=parts=>JSON.stringify(parts)
  const index=new Map(reference.map(r=>[key([r[0],r[5],r[4]]),r]))
@@ -107,10 +122,22 @@ try {
    assert.deepEqual([t.id,t.tipo,t.sense],[r[0],r[5],r[4]])
    return t.state!==r[6] || t.steps!==+r[10] || t.hits!==+r[11] || Math.abs(t.metres-r[12])>1e-6 || Math.abs(t.jump-r[19])>1e-6
  })
- const save=(file,data)=>writeFileSync(path(dir+file+'.json'),JSON.stringify({sha256,chrome:browser.version(),...data},null,2))
+ const save=(file,data)=>writeFileSync(path(dir+file+'.json'),JSON.stringify({sha256,packages,chrome:browser.version(),...data},null,2))
  save('comparacion',{tests,changes})
  console.log('Pruebas',tests.length,'diferencias',changes.length,changes.slice(0,2))
- assert.equal(changes.length,0)
+ if(pont){
+   const ids=['151043682-02','802728494-01','802728495-01'].map(id=>'B01-T2011-'+id)
+   const expected=ids.flatMap(id=>['Ida','Vuelta'].map(sense=>key([id,'Eje',sense])))
+   assert.deepEqual(changes.map(t=>key([t.id,t.tipo,t.sense])).sort(),expected.sort())
+   for(const t of changes){
+     const {xy}=tramos.find(r=>r.id===t.id)
+     const lengths=xy.slice(1).map(([x,y],i)=>Math.hypot(x-xy[i][0],y-xy[i][1]))
+     assert.equal(t.state,'Directo')
+     assert.equal(t.hits,0)
+     assert.equal(t.steps,lengths.reduce((n,d)=>n+Math.ceil(d/.05),0))
+     assert(Math.abs(t.metres-lengths.reduce((a,b)=>a+b))<1e-8 && t.jump<.0024)
+   }
+ }else assert.equal(changes.length,0)
  if(process.argv.includes('--circuitos')){
    const {circuits}=await import('./circuitos-b01.mjs')
    function table(name){
@@ -118,7 +145,7 @@ try {
      const cols=header.split(';')
      return lines.map(l=>Object.fromEntries(l.split(';').map((v,i)=>[cols[i],v])))
    }
-   const data=circuits(tramos,alts,table('perfiles-tramos'),table('nodos'))
+   const data=circuits(tramos,alts,table('perfiles-tramos'),table('nodos'),{pont})
    const summaries=await page.evaluate(({groups,edges})=>{
      const lookup=new Map(edges.map(t=>[t.id,t]))
      return groups.map(({steps,lots,estimated})=>{
@@ -140,7 +167,7 @@ try {
    },data)
    const runs=summaries.flatMap(r=>r.runs)
    assert(summaries.every(r=>r.error<1e-8))
-   assert.equal(new Set(runs.map(r=>r.id+'|'+r.sense)).size,1326)
+   assert.equal(new Set(runs.map(r=>r.id+'|'+r.sense)).size,pont?1332:1326)
    save('circuitos',{summaries,excluded:data.excluded})
    console.log('Circuitos',summaries.length,summaries.map(r=>r.count),runs.length)
  }
@@ -529,6 +556,31 @@ try {
    }
    save('acera',{xy,runs,trials})
  }
+ if(pont){
+   const control=await page.evaluate(xy=>{
+     const p={x:xy[0][0],y:xy[0][1]}
+     const runs=[false,true].map(reverse=>window.runB01({id:'Pont del Nin',tipo:'Ejes',xy},reverse,p))
+     const laterals=[24,25,26.5].flatMap(x=>[318,323].map(y=>
+       window.runB01({id:String([x,y]),tipo:'Jamba',xy:[[x,320.25],[x,y]]},false)))
+     return {runs,laterals,error:Math.hypot(p.x-xy[0][0],p.y-xy[0][1])}
+   },tunnel)
+   assert(control.error<1e-8)
+   assert(control.runs.every(t=>t.state==='Directo' && t.steps===978 && !t.hits))
+   assert(control.laterals.every(t=>t.state==='Bloqueado' && t.metres>.5 && t.metres<1.3))
+   const views=[['sant-antoni',15.25,320.25,Math.PI/2,.26],['placa-llarga',31.15,320.25,-Math.PI/2,.19],
+     ['boveda',24.1,320.25,Math.PI/2,.31],['intrados',26.85,320.25,-Math.PI/2,.36]]
+   for(const point of views){
+     await page.evaluate(([id,x,y,yaw,pitch])=>{
+       const {player,streets,locate,redraw}=window.probe
+       if(!streets.free(x,y))throw Error('Vista ocupada '+id)
+       Object.assign(player,{x,y,yaw,pitch,first:true,fwd:0,side:0})
+       locate();redraw()
+       return new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())))
+     },point)
+     await page.screenshot({path:path(dir+'pont-'+point[0]+'.jpg'),quality:95})
+   }
+   save('pont',{...control,views})
+ }
  const rendered=[]
  for(const [name,route] of Object.entries(samples))for(const reverse of [false,true]){
    const line=reverse?route.toReversed():route
@@ -563,7 +615,11 @@ try {
    console.log(label,result)
    rendered.push({label,...result})
    await page.screenshot({path:path(dir+label+'.jpg'),quality:90})
-   assert.equal(result.complete,name!=='santantoni')
+   assert.equal(result.complete,pont || name!=='santantoni')
+   if(pont && name==='santantoni'){
+     assert(Math.hypot(result.x-line.at(-1)[0],result.y-line.at(-1)[1])<1e-7)
+     assert(Math.abs(result.metres-48.75874)<1e-5)
+   }
    assert(result.frames>1 && result.frames<=1500)
  }
  assert.deepEqual(errors,[])

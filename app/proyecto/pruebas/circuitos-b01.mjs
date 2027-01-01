@@ -1,9 +1,17 @@
 /** Circuitos cerrados a partir de los extremos exactos del inventario B01. */
 import assert from 'node:assert/strict'
 
-export function circuits(tramos,alts,profiles,nodes){
+export function circuits(tramos,alts,profiles,nodes,{pont=false}={}){
   const graph=new Map(),edges=new Map(),used=new Set()
   const profile=new Map(profiles.map(r=>[r.Tramo,r.Resultado]))
+  if(pont){
+    // Los perfiles archivados se mantienen como control de la entrega anterior.
+    for(const [suffix,ref] of [['151043682-02','Aproximación'],['802728494-01','Sin alternativa local'],['802728495-01','Sin alternativa local']]){
+      const id='B01-T2011-'+suffix
+      assert.equal(profile.get(id),ref)
+      profile.set(id,'Directo')
+    }
+  }
   const detours=new Map(alts.filter(r=>r.tipo==='Desvío').map(r=>[r.id,r.xy]))
   const barriers=new Set(nodes.filter(r=>r.Barrera).map(r=>String([+r.X,+r.Y])))
   const excluded=[]
@@ -45,7 +53,7 @@ export function circuits(tramos,alts,profiles,nodes){
     groups.push({origin,lots,steps,estimated:items.filter(r=>r.acceso==='estimado').length/2})
   }
   assert.equal(used.size,edges.size)
-  assert.equal(edges.size,663)
+  assert.equal(edges.size,pont?666:663)
   groups.sort((a,b)=>b.steps.length-a.steps.length)
   return {groups,excluded,edges:[...edges.values()]}
 }

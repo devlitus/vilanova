@@ -12,6 +12,8 @@ La revisión de 15 vistas en escritorio detectó una fachada residencial en Sant
 
 La variante aislada de Sant Antoni permitió recorrer 48,759 m por sentido con los dos arcos y la bóveda modelados. Las dimensiones son estimaciones. El paso sigue cerrado en la aplicación web y en el paseo estándar. [Ver comprobaciones](Ensayo-Pont-B01.md).
 
+En la web de prueba el Pont del Nin permite recorrer 48,759 m en cada sentido. La comparación de 1.454 marchas confirmó las seis mejoras previstas y ningún otro cambio de resultado. Las dimensiones siguen estimadas. [Ver comprobaciones](Pont-web-B01.md).
+
 ## Verificaciones del 31 de diciembre de 2026
 
 ### Lanzadores web
