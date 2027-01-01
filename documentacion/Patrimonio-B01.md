@@ -1,5 +1,7 @@
 # Centrevila · Direcciones del catálogo histórico
 
+**Revisión del 31 de diciembre de 2026.** El [contraste de las trece fichas sin coincidencia](Catalogo-revisado-B01.md) sitúa cinco en Centrevila y ocho fuera del ámbito. Junto con la separación del Foment y Casa Cabanyes, la selección histórica suma ahora 51 fichas y 54 fincas candidatas en el barrio. Se conservan abajo los cálculos iniciales.
+
 27 de diciembre de 2026. Se cotejó una selección de **59 fichas arquitectónicas** del [Pla especial i catàleg del patrimoni històric-artístic i natural de Vilanova i la Geltrú](https://www.espaiinternet.org/unescogarraf/attachments/109_pla_especial_edificis_catalogats_r.pdf) con las direcciones del atlas. La copia escaneada muestra los códigos A-1 a A-137. Esta selección usa las vías y portales legibles susceptibles de corresponder a B01. Se debe consultar también el catálogo municipal vigente, revisar los cambios de numeración y localizar los inmuebles sin portal. La fecha es la del cotejo.
 
 El [script de contraste](../trabajo/patrimonio_b01.py) conserva los sufijos y busca los extremos de cada intervalo por separado. De 75 consultas de portal, 49 tienen una coincidencia en B01, ocho solo fuera del barrio y 18 carecen de coincidencia exacta. Los candidatos de B01 corresponden a **46 fichas y 48 fincas distintas**. Los resultados detallados se guardan en la copia local en `explora/pruebas/patrimonio-b01.csv`.

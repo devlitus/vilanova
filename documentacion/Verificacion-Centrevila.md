@@ -2,6 +2,10 @@
 
 **27 de diciembre de 2026.** El responsable del proyecto confirma que B01 está implementado. El inventario da cuenta de las 953 referencias del atlas. Se ha recuperado y probado la versión web de trabajo. La revisión de campo sigue abierta.
 
+## Verificaciones del 1 de enero de 2027
+
+El contraste de las 13 fichas pendientes identificó cinco fincas adicionales dentro de B01 y descartó ocho exteriores. El cruce del 31 de diciembre abarca ahora 51 fichas y 54 fincas candidatas entre las 59 fichas históricas seleccionadas. Falta validar los exteriores y el inventario vigente. [Ver comprobaciones](Catalogo-revisado-B01.md).
+
 ## Verificaciones del 31 de diciembre de 2026
 
 ### Lanzadores web
