@@ -228,7 +228,7 @@ def preparar(carpeta):
     print("B01", {k: len(v) for k,v in objetos.items()}, "Suelo", len(modelos["Suelo/f"]), flush=True)
 
 
-def probar(destino):
+def probar(destino, catalogo=False):
     """Ejecutar el CMD en un escritorio alternativo sin cambiar el escritorio activo."""
     import win32service
     import win32process
@@ -249,6 +249,7 @@ def probar(destino):
     si.wShowWindow = win32con.SW_HIDE
     entorno = dict(os.environ, B01_ENSAYO=str(carpeta), BLENDER_USER_CONFIG=str(carpeta),
                    TEMP=str(carpeta), TMP=str(carpeta))
+    entorno["B01_CATALOGO"] = "1" if catalogo else "0"
     job = win32job.CreateJobObject(None, nombre + "_job")
     try:
         proceso, hilo, _, _ = win32process.CreateProcess(
@@ -270,6 +271,9 @@ def probar(destino):
     if (carpeta / "error.txt").exists():
         raise RuntimeError((carpeta / "error.txt").read_text("utf8"))
     informe = json.loads((carpeta / "control.json").read_bytes())
+    if catalogo:
+        from vistas_catalogo_b01 import montar
+        return montar(carpeta, informe)
     comprobar(informe["salida"] == "FINISHED" and len(informe["puntos"]) == 13, "Revisar controles")
     for nombre in ["inicio", "mapa", "marcha", *[p[0] for p in informe["puntos"]]]:
         with Image.open(carpeta / (nombre+".png")) as imagen:
@@ -291,6 +295,8 @@ def main():
     destino.mkdir(exist_ok=True, parents=True)
     if sys.argv[1:] == ["--probar"]:
         return probar(destino)
+    if sys.argv[1:] == ["--catalogo"]:
+        return probar(destino, catalogo=True)
     with tempfile.TemporaryDirectory(prefix="b01-", dir=destino) as folder:
         carpeta = Path(folder)
         preparar(carpeta)

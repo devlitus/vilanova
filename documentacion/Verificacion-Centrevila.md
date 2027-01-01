@@ -8,6 +8,8 @@ El contraste de las 13 fichas pendientes identificó cinco fincas adicionales de
 
 En las cinco fincas adicionales, Chrome completó diez trayectos y 1.914,03 m sin colisiones. Las llegadas se sitúan a 1,50 m del borde catastral. En la capilla y Can Jenaro la referencia sitúa el inmueble, sin identificar su umbral. [Ver comprobaciones](Accesos-catalogo-B01.md).
 
+La revisión de 15 vistas en escritorio detectó una fachada residencial en Sant Sebastià 7B y escaparates repetidos en Casa Escofet y Casa Boix. La presencia de volumen no demuestra fidelidad. Falta comparar la representación en Explora. [Ver comprobaciones](Vistas-catalogo-B01.md).
+
 ## Verificaciones del 31 de diciembre de 2026
 
 ### Lanzadores web

@@ -281,6 +281,15 @@ def pruebas(op):
         yield 1.
         informe = dict(version=bpy.app.version_string,gpu=gpu.platform.renderer_get(),puntos=[],
                        triangulos={k:len(piezas[k].polygons) for k in ("Suelo","Casas","Centro","Perímetro")})
+        if os.getenv("B01_CATALOGO") == "1":
+            from vistas_catalogo_b01 import revisar
+            yield from revisar(op, calles, informe, foto)
+            if tecla("ESC") != {"FINISHED"}:
+                raise RuntimeError("Sin salida")
+            informe["salida"] = "FINISHED"
+            (ensayo/"control.json").write_text(json.dumps(informe,indent=2),"utf8")
+            yield .3
+            return
         foto("inicio")
         tecla("M")
         yield .35
