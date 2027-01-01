@@ -6,6 +6,8 @@
 
 El contraste de las 13 fichas pendientes identificó cinco fincas adicionales dentro de B01 y descartó ocho exteriores. El cruce del 31 de diciembre abarca ahora 51 fichas y 54 fincas candidatas entre las 59 fichas históricas seleccionadas. Falta validar los exteriores y el inventario vigente. [Ver comprobaciones](Catalogo-revisado-B01.md).
 
+En las cinco fincas adicionales, Chrome completó diez trayectos y 1.914,03 m sin colisiones. Las llegadas se sitúan a 1,50 m del borde catastral. En la capilla y Can Jenaro la referencia sitúa el inmueble, sin identificar su umbral. [Ver comprobaciones](Accesos-catalogo-B01.md).
+
 ## Verificaciones del 31 de diciembre de 2026
 
 ### Lanzadores web
