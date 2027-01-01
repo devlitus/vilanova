@@ -14,6 +14,8 @@ La variante aislada de Sant Antoni permitió recorrer 48,759 m por sentido con l
 
 En la web de prueba el Pont del Nin permite recorrer 48,759 m en cada sentido. La comparación de 1.454 marchas confirmó las seis mejoras previstas y ningún otro cambio de resultado. Las dimensiones siguen estimadas. [Ver comprobaciones](Pont-web-B01.md).
 
+La portada de A-62 reproduce el arco, el óculo y la espadaña con medidas estimadas. En Chrome se comprobaron tres encuadres y 184,435 m de ida y vuelta sin bloqueos. [Ver comprobaciones](Capilla-web-B01.md).
+
 ## Verificaciones del 31 de diciembre de 2026
 
 ### Lanzadores web
