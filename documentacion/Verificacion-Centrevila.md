@@ -10,6 +10,8 @@ En las cinco fincas adicionales, Chrome completó diez trayectos y 1.914,03 m si
 
 La revisión de 15 vistas en escritorio detectó una fachada residencial en Sant Sebastià 7B y escaparates repetidos en Casa Escofet y Casa Boix. La presencia de volumen no demuestra fidelidad. Falta comparar la representación en Explora. [Ver comprobaciones](Vistas-catalogo-B01.md).
 
+La variante aislada de Sant Antoni permitió recorrer 48,759 m por sentido con los dos arcos y la bóveda modelados. Las dimensiones son estimaciones. El paso sigue cerrado en la aplicación web y en el paseo estándar. [Ver comprobaciones](Ensayo-Pont-B01.md).
+
 ## Verificaciones del 31 de diciembre de 2026
 
 ### Lanzadores web
