@@ -16,6 +16,8 @@ En la web de prueba el Pont del Nin permite recorrer 48,759 m en cada sentido. L
 
 La portada de A-62 reproduce el arco, el óculo y la espadaña con medidas estimadas. En Chrome se comprobaron tres encuadres y 184,435 m de ida y vuelta sin bloqueos. [Ver comprobaciones](Capilla-web-B01.md).
 
+Se abrió la entrega local d3ff488d en Chrome. Pasaron los cinco paseos, los 13 arranques inmediatos, las guías de lote, los 14 circuitos y la comparación de 1.454 marchas. También se recorrieron el enlace de Cotxes, los rodeos exteriores de Diana y Sant Antoni y cinco aproximaciones a portales. La prueba de restauración se hizo en una copia. [Ver comprobaciones](Paseos-patrimonio-web-B01.md).
+
 ## Verificaciones del 31 de diciembre de 2026
 
 ### Lanzadores web

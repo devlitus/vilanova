@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
+import {resolve} from 'node:path'
 import {createHash} from 'node:crypto'
 import {chromium} from 'playwright-core'
 import {dist,file} from '../../../trabajo/accesos_b01.mjs'
 
 // Instrumentar exclusivamente la respuesta en memoria. Comprobar ida y regreso sin reinicio.
 export async function verificarMarcha(cases){
-  const bundle=readFileSync(file('explora/juego.js'),'utf8')
+  const dir=resolve(process.env.EXPLORA_JUEGO_B01 || fileURLToPath(file('explora/')))
+  const bundle=readFileSync(resolve(dir,'juego.js'),'utf8')
   const sha256=createHash('sha256').update(bundle).digest('hex')
   const unique=pattern=>{
     const matches=[...bundle.matchAll(pattern)]
@@ -28,7 +30,7 @@ export async function verificarMarcha(cases){
       if(url.origin!=='http://127.0.0.1' || !/^(?:Explorar\.html|juego\.js|src\/style\.css|datos\/[\w-]+\.(?:png|js|jpg))$/.test(name))
         return r.abort()
       if(name==='juego.js')return r.fulfill({contentType:'text/javascript',body:probe})
-      return r.fulfill({path:fileURLToPath(file('explora/'+name))})
+      return r.fulfill({path:resolve(dir,name)})
     })
     await page.goto('http://127.0.0.1/Explorar.html')
     await page.waitForFunction(()=>window.paseo && document.querySelector('#hud')?.hidden===false)

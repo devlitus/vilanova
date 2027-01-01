@@ -4,6 +4,8 @@ El objetivo del juego es explorar a pie todo el municipio de Vilanova i la Geltr
 
 ## Jugar
 
+Para jugar a **Centrevila en la web**, abre [Explorar.html](../explora/Explorar.html) en la instalación local. Pulsa **B** para elegir un paseo. Puedes [cruzar el Pont del Nin](Pont-web-B01.md) y [seguir la guía hasta la capilla](Paseos-patrimonio-web-B01.md).
+
 Abre [el juego web](../app/Vilanova.html) con doble clic. También puedes ejecutar [el servidor local](<../app/Iniciar web local.cmd>) con Node y abrir http://127.0.0.1:4178/. Consulta los [controles y destinos](Juego-web.md) y las [fuentes del modelo web](Fidelidad-web.md).
 
 Para recorrer el centro en Blender 5.3, inicia [Pasear.cmd](../Pasear.cmd). La [guía del paseo en Blender](Paseo-Blender.txt) recoge sus controles. Las escenas Centre i Mar de la raíz tienen sus propios lanzadores.

@@ -1,19 +1,23 @@
 /** Prueba del HTML local sin instrumentación ni sustitución del paquete. */
 import {chromium} from 'playwright-core'
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs'
-import {fileURLToPath} from 'node:url'
+import {fileURLToPath,pathToFileURL} from 'node:url'
+import {resolve,sep} from 'node:path'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import os from 'node:os'
-const base=new URL('../../../explora/',import.meta.url)
+const base=process.env.EXPLORA_JUEGO_B01
+  ? pathToFileURL(resolve(process.env.EXPLORA_JUEGO_B01)+sep)
+  : new URL('../../../explora/',import.meta.url)
 const path=n=>fileURLToPath(new URL(n,base))
 const read=n=>JSON.parse(readFileSync(path(n),'utf8').replace(/^\uFEFF/,''))
 const original=process.argv.includes('--original')
 const immediate=process.argv.includes('--inmediata')
-const output=immediate?'pruebas/lanzadores/inmediata/':original?'pruebas/lanzadores/lotes/':'pruebas/lanzadores/interior/'
+const pont=!process.env.EXPLORA_JUEGO_B01 && readFileSync(path('Explorar.html'),'utf8').includes('id="patrimonio"')
+const output=(pont?'pruebas/lanzadores-pont/':'pruebas/lanzadores/')+(immediate?'inmediata/':original?'lotes/':'interior/')
 mkdirSync(path(output),{recursive:true})
 const hash=createHash('sha256').update(readFileSync(path('juego.js'))).digest('hex')
-const check=original?null:read('pruebas/chrome-b01/interior.json')
+const check=original?null:read(pont?'pruebas/chrome-pont-b01/interior.json':'pruebas/chrome-b01/interior.json')
 if(check)assert.equal(check.sha256,hash,'Ejecutar marcha-chrome-b01.mjs --interior con el paquete actual')
 const plans=original?read('pruebas/guia-lotes-b01.json'):check.routes
 const lots=read('datos/puntos.json').filter(p=>p.lot.startsWith('B01-')).sort((a,b)=>b.walk[1]-a.walk[1])

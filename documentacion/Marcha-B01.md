@@ -1,5 +1,7 @@
 # Centrevila · Marcha por tramo en Explora
 
+**Actualización del 1 de enero de 2027.** El [Pont del Nin](Pont-web-B01.md) ya se cruza en Explora. La web completa [697 de 702 tramos](Cobertura-B01.md). Se conservan a continuación los ensayos de la versión anterior.
+
 **27 de diciembre de 2026.** El controlador web completó 673 de 702 ejes sin colisiones en ambos sentidos. En otros 21 se encontró un desvío que une los mismos extremos. **Ocho tramos siguen sin conexión acreditada entre sus extremos**. Dos son peatonales, tres tienen acceso estimado y tres figuran como restringidos.
 
 Esta simulación usa los datos locales de Explora y su controlador en Node. Quedan fuera el recorrido visual desde los lanzadores, las áreas sin eje, la entrada a cada edificio, la validación en calle y las vías ausentes del inventario de partida. Para la versión de escritorio, consultar [Escritorio B01](Escritorio-B01.md).

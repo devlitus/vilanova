@@ -1,5 +1,7 @@
 # Centrevila · Cotxes, Santa Eulàlia y Sant Antoni
 
+**Actualización del 1 de enero de 2027.** El [Pont del Nin](Pont-web-B01.md) ya se cruza en Explora. La web completa [697 de 702 tramos](Cobertura-B01.md). Se conservan a continuación los ensayos de la versión anterior.
+
 **27 de diciembre de 2026.** La simulación en Explora permite enlazar Cotxes y Santa Eulàlia sobre la superficie viaria. **En Sant Antoni sigue pendiente el paso bajo el edificio.** Estas pruebas complementan la [marcha por tramo](Marcha-B01.md). Conservan la geometría, los obstáculos y los resultados anteriores.
 
 | Encuentro | Metros por sentido | Pasos por sentido | Fuera de la capa viaria, ida y vuelta | Mayor cambio de cota por paso |
